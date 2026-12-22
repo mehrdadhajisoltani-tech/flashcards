@@ -60,9 +60,9 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 <button class="chip" id="theme" style="float:left"></button>
 <h1>واژگان حقوقی · بخش A</h1>
 <div class="sub"><span id="days"></span> <span id="goal"></span></div>
-<div class="chips"><button class="chip" id="accountOpen">👤 ثبت‌نام / ورود</button></div>
+
 <dialog id="accountDialog" dir="rtl" style="max-width: min(92vw,400px);width:100%;max-height:85vh;overflow-y:auto;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);padding:20px">
-<div style="display:flex;justify-content:space-between;align-items:center"><strong>حساب کاربری</strong><button class="chip" id="accountClose" type="button">بستن</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><strong>👤 نمایهٔ من</strong><button class="chip" id="accountClose" type="button">بستن</button></div>
 <form id="accountForm">
 <label>ایمیل</label><input id="accEmail" type="email" required autocomplete="email" dir="ltr">
 <label>رمز عبور</label><input id="accPass" type="password" minlength="6" required autocomplete="current-password" dir="ltr">
@@ -74,15 +74,19 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 <div class="row"><button class="btn p" type="submit">ذخیره نمایه</button><button class="btn" type="button" id="accLogout">خروج</button></div>
 </form>
 <p id="accMsg" role="status" style="font-size:.85rem"></p>
-</dialog>
-<div class="tabs"><button class="tab on" id="tS">📚 مرور</button><button class="tab" id="tQ">🎯 آزمون</button><button class="tab" id="tP">👤 نمایه</button></div>
-<section id="vP" class="hid"><div class="qbox"><strong>👤 نمایهٔ من</strong><p id="pIdentity" class="sub">برای همگام‌سازی وارد شوید.</p><button class="btn p" id="pAccount">مدیریت حساب</button></div><div class="qbox" style="margin-top:12px"><strong>📈 آمار یادگیری</strong><div id="pStats"></div></div><div id="profileExtras">
+<details id="accountStats" style="margin-top:12px"><summary>آمار و پیشرفت</summary><section id="vP"><div class="qbox"><strong>👤 نمایهٔ من</strong><p id="pIdentity" class="sub">برای همگام‌سازی وارد شوید.</p></div><div class="qbox" style="margin-top:12px"><strong>📈 آمار یادگیری</strong><div id="pStats"></div></div><div id="profileExtras">
 <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">📊 نمودار پیشرفت (۷ روز اخیر)</summary><div id="chart" style="display:flex;gap:6px;margin-top:10px"></div><div class="sub" style="text-align:center"><span class="okc">■</span> درست &nbsp; <span class="badc">■</span> غلط</div></details>
 <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">🕘 تاریخچهٔ آزمون</summary><div id="hist"></div><button class="chip" id="hclear" style="margin-top:8px">پاک کردن تاریخچه</button></details>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">🏅 مدال‌ها</summary><div id="medals" class="chips" style="margin-top:10px"></div></details>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">🎯 تسلط بر واژه‌ها</summary><div id="masteryList" class="sub"></div></details>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">↩ بازیابی پیشرفت حذف‌شده</summary><p class="sub">آخرین وضعیت پیش از پاک کردن پیشرفت، در همین مرورگر نگهداری می‌شود.</p><button class="btn" id="restoreDeleted" type="button">بازیابی آخرین وضعیت</button><p id="restoreMsg" role="status" class="sub"></p></details>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">📤 اشتراک‌گذاری آمار فردی</summary><p class="sub">فقط آمار کلی؛ بدون ایمیل، نام یا پاسخ‌های فردی.</p><textarea id="shareText" rows="4" readonly style="width:100%" hidden></textarea><button class="btn" id="shareStats" type="button">اشتراک‌گذاری آمار</button><p id="shareMsg" role="status" class="sub"></p></details>
 <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">💾 پشتیبان‌گیری از پیشرفت</summary><textarea id="bk" rows="4" dir="ltr" placeholder="کد پشتیبان" style="width:100%;margin-top:8px"></textarea><div class="row"><button class="btn" id="bkGet">ساخت و کپی کد</button><button class="btn" id="bkPut">بازیابی از کد</button></div><div class="sub" id="bkMsg"></div></details>
 </div>
-</section><div id="studyMeta"><div class="prog"><div id="bar"></div></div>
+</section></details>
+</dialog>
+<div class="tabs"><button class="tab on" id="tS">📚 مرور</button><button class="tab" id="tQ">🎯 آزمون</button><button class="tab" id="accountOpen">👤 نمایهٔ من</button></div>
+<div id="studyMeta"><div class="prog"><div id="bar"></div></div>
 <div class="meta"><span id="kn"></span><span id="pos"></span></div>
 </div><div class="chips"><button class="chip" id="cSmart">🧠 مرور هوشمند</button><button class="chip" id="cOnly">فقط ناآشنا</button><button class="chip" id="cHard">⭐ سخت‌ها</button><button class="chip" id="cShuf">🔀 بُر زدن</button><button class="chip" id="cAuto">🗣 پخش خودکار تلفظ</button><button class="chip on" id="cSnd">🔔 صدا</button></div>
 <section id="vS">
@@ -90,6 +94,7 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 <div id="card"></div>
 <div class="row"><button class="btn" id="prev">→ قبلی</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">بعدی ←</button></div>
 <div class="row"><button class="btn good" id="mark">✓ بلدم</button><button class="btn" id="star">☆ سخت</button></div>
+<div class="row"><button class="btn" id="undoStudy" disabled>↶ بازگردانی آخرین تغییر</button></div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
 <div class="hint">روی کارت بزنید تا برگردد • کشیدن به چپ و راست یا کلیدهای ← → • فاصله: برگرداندن • K: بلدم • S: سخت</div>
 </section>
 <section id="vQ" class="hid">
@@ -102,7 +107,7 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <div class="src">ساخته شده توسط: مهرداد حاجی‌سلطانی</div>
 <div class="src">منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</div>
-<div class="hint">نسخه ۲.۰</div>
+<div class="hint">نسخه ۲.۱</div>
 </main>
 <script>
 var KEY="flashcards-v2";
@@ -459,6 +464,7 @@ try{var pk=localStorage.getItem(PK);if(pk)known=JSON.parse(pk)}catch(e){}
 try{hard=JSON.parse(localStorage.getItem("fc-hard-v1"))||{};snd=localStorage.getItem("fc-snd")!=="0";auto=localStorage.getItem("fc-auto")==="1"}catch(e){}
 var $=function(i){return document.getElementById(i)};
 var st={view:"study",i:0,flip:false,only:false,rev:false,hard:false,smart:false,q:"",order:null};
+try{var last=localStorage.getItem("fc-last-card");var idx=cards.findIndex(function(c){return c.q===last});if(idx>=0)st.i=idx;}catch(e){}
 var qz={n:0,score:0,streak:0,best:0,cur:null,done:false,mode:"mc",left:60,tid:null,over:false};
 function fa(n){return Number(n).toLocaleString("fa-IR")}
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
@@ -481,8 +487,8 @@ function side(t,en,c){return '<div dir="auto" class="'+(en?"en":"fa")+'">'+esc(t
 function renderStudy(){var l=list(),area=$("card");stats();
 if(!l.length){area.innerHTML='<div class="empty">'+(st.smart&&!st.q?"مرور امروز تمام شد! 🧠 فردا برگردید.":st.hard&&!st.q?"هنوز واژهٔ سختی علامت نزده‌اید ⭐":st.only&&!st.q?"آفرین! همه را یاد گرفته‌اید 🎉":"موردی پیدا نشد.")+'</div>';$("pos").textContent="";return}
 if(st.i>=l.length)st.i=0;
-var c=cards[l[st.i]],k=known[c.q],f=st.rev?c.a:c.q,b=st.rev?c.q:c.a;
-$("pos").textContent=fa(st.i+1)+" / "+fa(l.length);
+var c=cards[l[st.i]];try{localStorage.setItem("fc-last-card",c.q)}catch(e){}var k=known[c.q],f=st.rev?c.a:c.q,b=st.rev?c.q:c.a;
+$("pos").textContent="کارت "+fa(st.i+1)+" از "+fa(l.length);
 area.innerHTML='<div class="flip'+(st.flip?' on':'')+(k?' ok':'')+(hard[c.q]?' hard':'')+'" id="fl"><div class="in"><div class="face"><span class="tag">'+(st.rev?"چم":"واژه")+'</span>'+side(f,!st.rev,c)+'</div><div class="face back"><span class="tag">'+(st.rev?"واژه":"چم")+'</span>'+side(b,st.rev,c)+(c.s?'<div class="syn" dir="ltr"><span>مترادف:</span> '+esc(c.s)+'</div>':'')+'</div></div></div>';
 $("fl").onclick=function(){st.flip=!st.flip;this.classList.toggle("on");SFX.flip()};
 $("mark").textContent=k?"↺ هنوز یاد نگرفته‌ام":"✓ بلدم";$("mark").className=k?"btn":"btn good";$("star").textContent=hard[c.q]?"★ سخت":"☆ سخت"}
@@ -524,7 +530,10 @@ var wrong={},days={};
 try{wrong=JSON.parse(localStorage.getItem("fc-wrong"));days=JSON.parse(localStorage.getItem("fc-stats"))}catch(e){}
 if(!wrong){wrong={};var seen={};hist.forEach(function(h){if(!h.sp&&!seen[h.q]){seen[h.q]=1;if(!h.ok)wrong[h.q]=1}})}
 if(!days){days={};hist.forEach(function(h){if(!h.sp){var k=dayKey(new Date(h.t));days[k]=days[k]||[0,0];days[k][h.ok?0:1]++}})}
-function track(w,ok){if(ok)delete wrong[w];else wrong[w]=1;var k=dayKey(new Date());days[k]=days[k]||[0,0];days[k][ok?0:1]++;
+var mastery={};try{mastery=JSON.parse(localStorage.getItem("fc-mastery")||"{}")||{}}catch(e){}
+function trackMastery(w,ok){var r=mastery[w]||[0,0];r[ok?0:1]++;mastery[w]=r;try{localStorage.setItem("fc-mastery",JSON.stringify(mastery))}catch(e){}}
+function renderMastery(){var box=$("masteryList");if(!box)return;var entries=Object.keys(mastery).filter(function(w){return Array.isArray(mastery[w])});if(!entries.length){box.textContent="هنوز پاسخی برای سنجش تسلط ثبت نشده است.";return;}entries.sort(function(a,b){return mastery[b][1]-mastery[a][1]});box.innerHTML=entries.map(function(w){var r=mastery[w],n=r[0]+r[1];return '<div class="rw"><span class="nm"><bdi>'+esc(w)+'</bdi></span><small>'+fa(r[0])+' درست · '+fa(r[1])+' غلط · '+fa(n?Math.round(r[0]/n*100):0)+'٪</small></div>'}).join("");}
+function track(w,ok){trackMastery(w,ok);if(ok)delete wrong[w];else wrong[w]=1;var k=dayKey(new Date());days[k]=days[k]||[0,0];days[k][ok?0:1]++;
 try{localStorage.setItem("fc-wrong",JSON.stringify(wrong));localStorage.setItem("fc-stats",JSON.stringify(days))}catch(e){}renderChart()}
 function renderChart(){var l=[],max=1;for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var v=days[dayKey(d)]||[0,0];l.push([d,v]);max=Math.max(max,v[0]+v[1])}
 $("chart").innerHTML=l.map(function(x){var v=x[1];function bar(n,c){return '<div style="height:'+(n/max*100)+'px;background:var(--'+c+')"></div>'}
@@ -556,9 +565,9 @@ qz.over=true;SFX.win();$("qword").className="qw fa";$("qword").textContent="زم
 $("opts").innerHTML='<div class="qbox" dir="auto">'+fa(qz.score)+" پاسخ درست از "+fa(qz.n)+'</div>';$("qnext").textContent="دوباره";$("qnext").style.visibility="visible"}
 function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===10){SFX.win();confetti()}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,10))+" از "+fa(10)}catch(e){}}
 function refresh(){clearInterval(qz.tid);if(st.view==="study")renderStudy();else if(qz.mode==="sprint")startSprint();else newQ()}
-function profileStats(){var k=cards.filter(function(c){return known[c.q]}).length, total=0, right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var pct=cards.length?Math.round(k/cards.length*100):0;var xp=right*10+k*5;var level=Math.floor(xp/100)+1;var streak=0;try{streak=JSON.parse(localStorage.getItem('fc-days')||'{}').n||0}catch(e){};$("pStats").innerHTML='<p>واژه‌های یادگرفته‌شده: '+fa(k)+' از '+fa(cards.length)+' ('+fa(pct)+'٪)</p><div class="prog"><div style="width:'+pct+'%"></div></div><p>پاسخ درست: '+fa(right)+' از '+fa(total)+' · دقت: '+fa(total?Math.round(right/total*100):0)+'٪</p><p>🔥 روزهای پیاپی: '+fa(streak)+'</p><p>⭐ سطح '+fa(level)+' · '+fa(xp)+' امتیاز تجربه</p><div class="prog"><div style="width:'+(xp%100)+'%"></div></div><small>'+fa(100-xp%100)+' امتیاز تا سطح بعد</small>';renderChart();renderHist();renderMedals()}
-function view(v){if(v==='profile'){st.view=v;$("vS").classList.add('hid');$("vQ").classList.add('hid');$("vP").classList.remove('hid');$("studyMeta").classList.add('hid');$("cOnly").parentNode.classList.add('hid');$("reset").parentNode.classList.add('hid');["tS","tQ","tP"].forEach(function(id){$(id).classList.toggle('on',id==='tP')});clearInterval(qz.tid);profileStats();return;}$("vP").classList.add('hid');$("studyMeta").classList.remove('hid');$("tP").classList.remove('on');st.view=v;$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");refresh()}
-$("tP").onclick=function(){view("profile")};$("pAccount").onclick=function(){$("accountOpen").click()};$("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
+function profileStats(){var k=cards.filter(function(c){return known[c.q]}).length, total=0, right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var pct=cards.length?Math.round(k/cards.length*100):0;var xp=right*10+k*5;var level=Math.floor(xp/100)+1;var streak=0;try{streak=JSON.parse(localStorage.getItem('fc-days')||'{}').n||0}catch(e){};$("pStats").innerHTML='<p>واژه‌های یادگرفته‌شده: '+fa(k)+' از '+fa(cards.length)+' ('+fa(pct)+'٪)</p><div class="prog"><div style="width:'+pct+'%"></div></div><p>پاسخ درست: '+fa(right)+' از '+fa(total)+' · دقت: '+fa(total?Math.round(right/total*100):0)+'٪</p><p>🔥 روزهای پیاپی: '+fa(streak)+'</p><p>⭐ سطح '+fa(level)+' · '+fa(xp)+' امتیاز تجربه</p><div class="prog"><div style="width:'+(xp%100)+'%"></div></div><small>'+fa(100-xp%100)+' امتیاز تا سطح بعد</small>';renderChart();renderHist();renderMedals();renderMastery()}
+function view(v){st.view=v;$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");refresh()}
+$("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
 $("cOnly").onclick=function(){st.only=!st.only;st.i=0;st.flip=false;chips();refresh()};
 $("cSmart").onclick=function(){st.smart=!st.smart;st.i=0;st.flip=false;chips();refresh()};
 $("cHard").onclick=function(){st.hard=!st.hard;st.i=0;st.flip=false;chips();refresh()};
@@ -570,11 +579,16 @@ $("next").onclick=function(){go(1)};$("prev").onclick=function(){go(-1)};$("say"
 $("hclear").onclick=function(){hist=[];saveHist()};
 $("qnext").onclick=function(){$("qnext").style.visibility="hidden";if(qz.mode==="sprint"&&qz.over)startSprint();else newQ()};
 Array.prototype.forEach.call($("qm").children,function(b){b.onclick=function(){qz.mode=b.dataset.m;exam={n:0,ok:0,bad:[]};Array.prototype.forEach.call($("qm").children,function(x){x.classList.toggle("on",x===b)});qz.n=0;qz.score=0;qz.streak=0;qz.over=false;$("tm").textContent="";refresh()}});
-$("mark").onclick=function(){var l=list();if(!l.length)return;var c=cards[l[st.i]];if(known[c.q]){delete known[c.q];SFX.unknow();grade(c,false)}else{known[c.q]=1;SFX.know();goal(true);grade(c,true)}save();st.flip=false;
+$("restoreDeleted").onclick=function(){var raw=localStorage.getItem("fc-deleted-backup"),msg=$("restoreMsg");if(!raw){msg.textContent="پشتیبان حذف‌شده‌ای در این مرورگر نیست.";return;}if(!this.dataset.confirm){this.dataset.confirm="1";msg.textContent="بازیابی، پیشرفت فعلی را جایگزین می‌کند. دوباره بزنید تا تأیید شود.";return;}try{var o=JSON.parse(raw);if(!o||typeof o!=="object")throw 0;var keys=Object.keys(o).filter(function(k){return k.indexOf("fc-")===0&&k!=="fc-deleted-backup"&&typeof o[k]==="string"});if(!keys.length)throw 0;keys.forEach(function(k){localStorage.setItem(k,o[k])});location.reload();}catch(e){msg.textContent="بازیابی انجام نشد.";} };
+$("shareStats").onclick=async function(){var k=cards.filter(function(c){return known[c.q]}).length,total=0,right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var txt="آمار یادگیری واژگان حقوقی\nواژه‌های یادگرفته‌شده: "+fa(k)+" از "+fa(cards.length)+"\nپاسخ درست: "+fa(right)+" از "+fa(total)+"\nدقت: "+fa(total?Math.round(right/total*100):0)+"٪";var field=$("shareText"),m=$("shareMsg");field.value=txt;field.hidden=false;try{if(navigator.share){await navigator.share({title:"آمار یادگیری",text:txt});m.textContent="پنجره اشتراک‌گذاری بسته شد.";}else if(navigator.clipboard){await navigator.clipboard.writeText(txt);m.textContent="آمار کپی شد.";}else{field.select();m.textContent="متن را دستی کپی کنید.";}}catch(e){m.textContent="می‌توانید متن را دستی کپی کنید.";}};
+var undoState=null;
+function rememberStudy(){undoState={known:JSON.stringify(known),hard:JSON.stringify(hard),srs:JSON.stringify(srs),goal:localStorage.getItem("fc-goal"),i:st.i};$("undoStudy").disabled=false;}
+$("undoStudy").onclick=function(){if(!undoState)return;var u=undoState;undoState=null;known=JSON.parse(u.known);hard=JSON.parse(u.hard);srs=JSON.parse(u.srs);save();saveH();try{localStorage.setItem("fc-srs",u.srs);if(u.goal===null)localStorage.removeItem("fc-goal");else localStorage.setItem("fc-goal",u.goal);}catch(e){}$("undoStudy").disabled=true;st.i=u.i;st.flip=false;goal(false);renderStudy();};
+$("mark").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(known[c.q]){delete known[c.q];SFX.unknow();grade(c,false)}else{known[c.q]=1;SFX.know();goal(true);grade(c,true)}save();st.flip=false;
 if(known[c.q]&&cards.every(function(x){return known[x.q]})){SFX.win();confetti()}
 if(known[c.q]&&!st.only&&!st.smart)go(1);else renderStudy()};
-$("star").onclick=function(){var l=list();if(!l.length)return;var c=cards[l[st.i]];if(hard[c.q])delete hard[c.q];else{hard[c.q]=1;SFX.star()}saveH();renderStudy()};
-var rt;$("reset").onclick=function(){var b=this;if(b.dataset.s){known={};hard={};save();saveH();delete b.dataset.s;b.textContent="پاک کردن پیشرفت";clearTimeout(rt);qz.n=0;qz.score=0;qz.streak=0;refresh();return}
+$("star").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(hard[c.q])delete hard[c.q];else{hard[c.q]=1;SFX.star()}saveH();renderStudy()};
+var rt;$("reset").onclick=function(){var b=this;if(b.dataset.s){try{var backup={};for(var j=0;j<localStorage.length;j++){var key=localStorage.key(j);if(key.indexOf("fc-")===0&&key!=="fc-deleted-backup")backup[key]=localStorage.getItem(key)}localStorage.setItem("fc-deleted-backup",JSON.stringify(backup));}catch(e){b.textContent="پشتیبان ساخته نشد؛ پاک نشد";delete b.dataset.s;return;}undoState=null;$("undoStudy").disabled=true;known={};hard={};save();saveH();delete b.dataset.s;b.textContent="پاک کردن پیشرفت";clearTimeout(rt);qz.n=0;qz.score=0;qz.streak=0;refresh();return}
 b.dataset.s=1;b.textContent="مطمئنید؟ دوباره بزنید";rt=setTimeout(function(){delete b.dataset.s;b.textContent="پاک کردن پیشرفت"},3500)};
 document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"||st.view!=="study")return;
 if(e.key==="ArrowLeft")go(1);else if(e.key==="ArrowRight")go(-1);
@@ -595,7 +609,7 @@ try { if(window.supabase) client=window.supabase.createClient("https://ofifpxeiv
 function message(t){msg.textContent=t||'';}
 function error(e){message(e && e.message ? e.message : 'خطا در اتصال؛ دوباره تلاش کنید.');}
 // Cloud progress: only the signed-in user's row is accessed.
-const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal'];
+const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal','fc-mastery','fc-last-card'];
 const originalSet=Storage.prototype.setItem;
 const originalRemove=Storage.prototype.removeItem;
 let syncUser=null, syncReady=false, syncTimer=null, pending=Promise.resolve(), generation=0;
@@ -603,27 +617,29 @@ const syncStatus=document.createElement('p');
 syncStatus.setAttribute('role','status');
 syncStatus.style.cssText='font-size:.85rem;margin:8px 0';
 $a('profileExtras').prepend(syncStatus);
+function setSync(t){syncStatus.textContent=t;$a('syncStudy').textContent=t;}
+setSync('همگام‌سازی: وارد نشده‌اید');
 function snapshot(){const o={};for(const k of progressKeys){const v=localStorage.getItem(k);if(v!==null)o[k]=v;}return o;}
 function applyProgress(o){let changed=false;for(const k of progressKeys){const v=typeof o[k]==='string'?o[k]:null;if(localStorage.getItem(k)!==v){changed=true;if(v===null)originalRemove.call(localStorage,k);else originalSet.call(localStorage,k,v);}}return changed;}
-function schedule(){if(!syncReady||!syncUser)return;clearTimeout(syncTimer);syncStatus.textContent='در انتظار ذخیره در فضای ابری…';syncTimer=setTimeout(()=>{saveCloud();},900);}
+function schedule(){if(!syncReady||!syncUser)return;clearTimeout(syncTimer);setSync('در انتظار ذخیره در فضای ابری…');syncTimer=setTimeout(()=>{saveCloud();},900);}
 function saveCloud(){if(!syncReady||!syncUser)return pending;const uid=syncUser, data=snapshot(), gen=generation;
  pending=pending.catch(()=>{}).then(async()=>{if(gen!==generation)return;
  const {error:e}=await client.from('user_progress').upsert({user_id:uid,progress:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
- if(gen!==generation)return;if(e){syncStatus.textContent='ذخیره ابری ناموفق بود؛ اتصال را بررسی کنید.';return;}
- syncStatus.textContent='✓ پیشرفت در فضای ابری ذخیره شد.';
- }).catch(()=>{syncStatus.textContent='خطا در ذخیره ابری.';});return pending;
+ if(gen!==generation)return;if(e){setSync('ذخیره ابری ناموفق بود؛ پیشرفت روی دستگاه باقی است.');return;}
+ setSync('✓ پیشرفت در فضای ابری ذخیره شد.');
+ }).catch(()=>{setSync('خطا در ذخیره ابری.');});return pending;
 }
 Storage.prototype.setItem=function(k,v){const r=originalSet.call(this,k,v);if(this===localStorage&&progressKeys.includes(k))schedule();return r;};
 Storage.prototype.removeItem=function(k){const r=originalRemove.call(this,k);if(this===localStorage&&progressKeys.includes(k))schedule();return r;};
 async function loadCloud(uid){
  const gen=++generation;syncReady=false;syncUser=uid;clearTimeout(syncTimer);
- syncStatus.textContent='در حال دریافت پیشرفت…';
+ setSync('در حال دریافت پیشرفت…');
  const {data,error:e}=await client.from('user_progress').select('progress').eq('user_id',uid).maybeSingle();
  if(gen!==generation)return;
- if(e){syncStatus.textContent='دریافت پیشرفت ناموفق بود؛ دوباره وارد شوید.';return;}
+ if(e){setSync('دریافت پیشرفت ناموفق بود؛ '+(e.message||'اتصال را بررسی کنید.'));return;}
  if(data&&data.progress&&typeof data.progress==='object'){
    const changed=applyProgress(data.progress);
-   syncReady=true;syncStatus.textContent='✓ پیشرفت از فضای ابری دریافت شد.';
+   syncReady=true;setSync('✓ پیشرفت از فضای ابری دریافت شد.');
    if(changed){location.reload();return;}
  }else{syncReady=true;await saveCloud();}
 }
@@ -632,8 +648,8 @@ async function showUser(u){
  $a('accountForm').hidden=!!user;
  $a('profileForm').hidden=!user;
  $a('pIdentity').textContent=user?('وارد شده با: '+user.email):'برای همگام‌سازی وارد شوید.';
- $a('accountOpen').textContent=user?'👤 نمایه من':'👤 ثبت‌نام / ورود';
- if(!user){$a('accName').value='';$a('accUsername').value='';return;}
+ $a('accountOpen').textContent='👤 نمایهٔ من';
+ if(!user){setSync('همگام‌سازی: وارد نشده‌اید');$a('accName').value='';$a('accUsername').value='';return;}
  const uid=user.id;
  if(syncUser!==uid||!syncReady)await loadCloud(uid);
  if(!user||user.id!==uid)return;
@@ -644,7 +660,7 @@ async function showUser(u){
  $a('accUsername').value=data?.username||'';
  if(!data)message('نمایه پیدا نشد؛ با مدیر برنامه تماس بگیرید.');
 }
-$a('accountOpen').onclick=()=>{message('');dialog.showModal();if(!client)message('اتصال به سرویس برقرار نشد. اینترنت را بررسی کنید.');};
+$a('accountOpen').onclick=()=>{message('');dialog.showModal();profileStats();if(!client)message('اتصال به سرویس برقرار نشد. اینترنت را بررسی کنید.');};
 $a('accountClose').onclick=()=>dialog.close();
 dialog.addEventListener('keydown',e=>e.stopPropagation());
 async function run(fn){
@@ -673,6 +689,8 @@ $a('profileForm').onsubmit=e=>{e.preventDefault();run(async()=>{
  const {error:e}=await client.from('profiles').update({full_name:$a('accName').value.trim()||null,username:$a('accUsername').value.trim()||null}).eq('id',user.id);
  if(e)throw e;message('نمایه ذخیره شد.');
 });};
+window.addEventListener('offline',()=>setSync('آفلاین؛ پیشرفت روی این دستگاه ذخیره می‌شود.'));
+window.addEventListener('online',()=>{if(syncReady&&syncUser)saveCloud();else setSync('آنلاین؛ برای همگام‌سازی وارد شوید یا صفحه را تازه کنید.');});
 if(client){
  client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showUser(session?.user).catch(error),0);});
 }
