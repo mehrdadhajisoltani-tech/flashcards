@@ -611,7 +611,31 @@ const $a=id=>document.getElementById(id);
 const dialog=$a('accountDialog'), msg=$a('accMsg');
 let client=null, user=null;
 try { if(window.supabase) client=window.supabase.createClient("https://ofifpxeivujqflkkdkmp.supabase.co","sb_publishable__csxKqAX65GJd3VPMJrC-g_J2q7ZR6g"); } catch(e) {}
+function mergeProgress(L,C,B,today){
+var P=function(v){try{return v==null?undefined:JSON.parse(v)}catch(e){return v}},S=JSON.stringify,out={},noBase=!Object.keys(B).length;
+var keys=Object.keys(Object.assign({},L,C));
+keys.forEach(function(k){var l=L[k],c=C[k],b=B[k];
+ if(l===c){out[k]=l;return}
+ var x=P(l),y=P(c),z=P(b),r;
+ if(k==="fc-hist"){var had={},mine={};(z||[]).forEach(function(h){had[h.t]=1});(x||[]).forEach(function(h){mine[h.t]=1});var seen={};
+  r=(x||[]).concat(y||[]).filter(function(h){if(seen[h.t]||(had[h.t]&&!mine[h.t]))return false;return seen[h.t]=1}).sort(function(a,b){return b.t-a.t}).slice(0,100)}
+ else if(k==="fc-medals")r=Array.from(new Set((x||[]).concat(y||[])));
+ else if(k==="fc-exam")r=Math.max(+x||0,+y||0);
+ else if((k==="fc-days"||k==="fc-goal")&&x&&y){var f=k==="fc-days"?"last":"d",n=function(o){for(var i in o)if(typeof o[i]==="number")return o[i];return 0};
+  var day=function(s){return new Date(String(s).replace(/-/g,"/")).getTime()||0};
+  r=x[f]===y[f]?(n(x)>=n(y)?x:y):(day(x[f])>day(y[f])?x:y)}
+ else if(x&&y&&typeof x==="object"&&typeof y==="object"){r={};Object.keys(Object.assign({},x,y)).forEach(function(i){
+   var a=x[i],d=y[i],o=(z||{})[i],v;
+   if((k==="fc-stats"||k==="fc-mastery")&&a&&d)v=[0,1].map(function(j){return noBase?Math.max(a[j],d[j]):Math.max(0,d[j]+a[j]-(o?o[j]:0))});
+   else v=S(a)!==S(o)?a:d;
+   if(v!==undefined)r[i]=v})}
+ else{out[k]=l!==b&&l!==undefined?l:c;return}
+ out[k]=S(r)===S(y)?c:S(r)});
+Object.keys(out).forEach(function(k){if(out[k]===undefined)delete out[k]});
+return out}
 function message(t){msg.textContent=t||'';}
+function getBase(uid){try{if(localStorage.getItem('fc-sync-uid')===uid)return JSON.parse(localStorage.getItem('fc-sync-base'))||{};}catch(e){}return {};}
+function setBase(uid,data){try{originalSet.call(localStorage,'fc-sync-uid',uid);originalSet.call(localStorage,'fc-sync-base',JSON.stringify(data));}catch(e){}}
 function error(e){message(e && e.message ? e.message : 'خطا در اتصال؛ دوباره تلاش کنید.');}
 // Cloud progress: only the signed-in user's row is accessed.
 const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal','fc-mastery','fc-last-card'];
@@ -631,7 +655,7 @@ function saveCloud(){if(!syncReady||!syncUser)return pending;const uid=syncUser,
  pending=pending.catch(()=>{}).then(async()=>{if(gen!==generation)return;
  const {error:e}=await client.from('user_progress').upsert({user_id:uid,progress:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
  if(gen!==generation)return;if(e){setSync('ذخیره ابری ناموفق بود؛ پیشرفت روی دستگاه باقی است.');return;}
- setSync('✓ پیشرفت در فضای ابری ذخیره شد.');
+ setBase(uid,data);setSync('✓ پیشرفت در فضای ابری ذخیره شد.');
  }).catch(()=>{setSync('خطا در ذخیره ابری.');});return pending;
 }
 Storage.prototype.setItem=function(k,v){const r=originalSet.call(this,k,v);if(this===localStorage&&progressKeys.includes(k))schedule();return r;};
@@ -643,11 +667,28 @@ async function loadCloud(uid){
  if(gen!==generation)return;
  if(e){setSync('دریافت پیشرفت ناموفق بود؛ '+(e.message||'اتصال را بررسی کنید.'));return;}
  if(data&&data.progress&&typeof data.progress==='object'){
-   const changed=applyProgress(data.progress);
-   syncReady=true;setSync('✓ پیشرفت از فضای ابری دریافت شد.');
+   const cloud=data.progress, owner=localStorage.getItem('fc-sync-uid');
+   const merged=(owner&&owner!==uid)?cloud:mergeProgress(snapshot(),cloud,getBase(uid),dayKey(new Date()));
+   const changed=applyProgress(merged);
+   syncReady=true;
+   if(progressKeys.some(k=>merged[k]!==cloud[k]))await saveCloud();
+   else{setBase(uid,merged);setSync('✓ پیشرفت همگام است.');}
    if(changed){location.reload();return;}
  }else{syncReady=true;await saveCloud();}
 }
+window.addEventListener('online',()=>{if(!user||!client)return;if(syncReady)saveCloud();else loadCloud(user.id).catch(error);});
+const forgot=document.createElement('button');
+forgot.type='button';forgot.className='chip';forgot.textContent='فراموشی رمز';
+$a('accountForm').appendChild(forgot);
+forgot.onclick=()=>{if(!$a('accEmail').value.trim()||!$a('accEmail').checkValidity()){message('اول ایمیل خود را وارد کنید.');return;}
+ run(async()=>{const {error:e}=await client.auth.resetPasswordForEmail($a('accEmail').value.trim(),{redirectTo:location.origin+location.pathname});
+ if(e)throw e;message('اگر این ایمیل حساب داشته باشد، لینک بازیابی برایش فرستاده می‌شود.');});};
+if(client)client.auth.onAuthStateChange(event=>{if(event!=='PASSWORD_RECOVERY'||$a('newPassForm'))return;
+ const f=document.createElement('form');f.id='newPassForm';
+ f.innerHTML='<label>رمز عبور جدید</label><input type="password" minlength="6" required autocomplete="new-password" dir="ltr"><button class="btn p" type="submit">ثبت رمز جدید</button>';
+ msg.before(f);view('profile');
+ f.onsubmit=ev=>{ev.preventDefault();run(async()=>{const {error:e}=await client.auth.updateUser({password:f.querySelector('input').value});if(e)throw e;f.remove();message('رمز عوض شد.');});};
+});
 async function showUser(u){
  user=u||null;
  $a('accountForm').hidden=!!user;
