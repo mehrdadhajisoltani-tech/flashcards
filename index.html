@@ -123,6 +123,15 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 :where(button,input,textarea,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+#lb{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+#lb h3{margin:0 0 6px;font-size:1rem}
+#lbMe{margin:0 0 8px;font-weight:600;font-size:.88rem}
+#lbList{list-style:none;margin:0;padding:0}
+#lbList li{display:grid;grid-template-columns:2.4em 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--border);font-size:.9rem}
+#lbList li.me{background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:10px;font-weight:700}
+#lbList li bdi{overflow-wrap:anywhere}
+#lbList small{opacity:.75}
+.lbNote{font-size:.75rem;opacity:.75;margin:8px 0}
 </style>
 </head>
 <body>
@@ -183,6 +192,13 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="chTop"><span>شما <b id="chYou"></b></span><span class="chLine"><i id="chFill"></i></span><span><b id="chFoe"></b> حریف</span></div>
 <p id="chInfo"></p><p id="chMsg" role="status"></p>
 <div class="chBtns"><button type="button" id="chHalf">حذف دو گزینه</button><button type="button" id="chShare">اشتراک نتیجه</button><button type="button" id="chReset">آغاز دوباره</button></div>
+<div id="lb">
+<h3>🏆 برترین رکوردداران</h3>
+<p id="lbMe" role="status"></p>
+<ol id="lbList"></ol>
+<p class="lbNote">رتبه بر پایهٔ دورهای برده است؛ در برابری، باختِ کمتر جلوتر است. نام شما همان «نام کاربری» در نمایهٔ من است.</p>
+<button type="button" class="chip" id="lbRefresh">به‌روزرسانی</button>
+</div>
 </section>
 <div class="qbox"><div id="qword" class="qw" dir="auto"></div><div id="qph" class="ph" dir="ltr"></div></div>
 <div id="opts"></div>
@@ -402,7 +418,7 @@ var chOn=false,chS={y:0,f:0,w:0,l:0},chUsed=false;
 try{var cs=JSON.parse(localStorage.getItem("fc-challenge"));if(cs)chS={y:+cs.y||0,f:+cs.f||0,w:+cs.w||0,l:+cs.l||0}}catch(e){}
 function chRank(){return chS.w>=10?"مستشار":chS.w>=5?"قاضی":chS.w>=2?"وکیل":"کارآموز"}
 function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۱۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();$("chHalf").disabled=chUsed;try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
-function chAnswer(ok){if(ok)chS.y++;else chS.f++;var m="";if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}chS.y=0;chS.f=0;chUsed=false}$("chMsg").textContent=m;chDraw()}
+function chAnswer(ok){if(ok)chS.y++;else chS.f++;var m="";if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0;chUsed=false}$("chMsg").textContent=m;chDraw()}
 function chSet(on){chOn=on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw()}}
 $("chBtn").onclick=function(){chSet(!chOn)};
 $("rvBtn").addEventListener("click",function(){if(rvOn&&chOn)chSet(false)});
@@ -648,6 +664,39 @@ $a('profileForm').onsubmit=e=>{e.preventDefault();run(async()=>{
 });};
 window.addEventListener('offline',()=>setSync('آفلاین؛ پیشرفت روی این دستگاه ذخیره می‌شود.'));
 window.addEventListener('online',()=>{if(syncReady&&syncUser)saveCloud();else setSync('آنلاین؛ برای همگام‌سازی وارد شوید یا صفحه را تازه کنید.');});
+// Online leaderboard for the challenge
+let lbBusy=false;
+async function lbLoad(){
+  if(!client||lbBusy)return;lbBusy=true;
+  try{
+    const {data,error:e}=await client.rpc('fc_board');
+    const me=$a('lbMe'),list=$a('lbList');
+    if(e){me.textContent=e.code==='PGRST202'?'جدول رکورد هنوز فعال نشده است.':'دریافت جدول ناموفق بود. دوباره «به‌روزرسانی» را بزنید.';return;}
+    list.replaceChildren();
+    const rows=data||[],mine=rows.find(r=>r.is_me);
+    for(const r of rows){
+      const li=document.createElement('li');if(r.is_me)li.className='me';
+      const pos=document.createElement('span');pos.textContent=['🥇','🥈','🥉'][r.pos-1]||fa(r.pos);
+      const name=document.createElement('bdi');name.textContent=r.name+(r.is_me?' (شما)':'');
+      const score=document.createElement('span');score.textContent=fa(r.wins)+' برد ';
+      const lost=document.createElement('small');lost.textContent=fa(r.losses)+' باخت';score.append(lost);
+      li.append(pos,name,score);list.append(li);
+    }
+    if(!rows.length)me.textContent='هنوز رکوردی ثبت نشده. نخستین دور را ببرید و صدرنشین شوید.';
+    else if(!mine)me.textContent='هنوز در جدول نیستید. یک دور چالش را کامل کنید.';
+    else if(mine.pos===1)me.textContent='👑 شما صدرنشین هستید.';
+    else me.textContent='رتبهٔ شما '+fa(mine.pos)+' است · '+(mine.gap>0?fa(mine.gap)+' برد تا رسیدن به نفر بالاتر':'با نفر بالاتر هم‌امتیازید');
+  }finally{lbBusy=false;}
+}
+window.addEventListener('fc-round',async ev=>{
+  if(!client)return;
+  const {error:e}=await client.rpc('fc_board_round',{won:ev.detail});
+  if(e){$a('lbMe').textContent='نتیجهٔ این دور در جدول ثبت نشد.';return;}
+  await lbLoad();
+});
+$a('chBtn').addEventListener('click',()=>{if(!$a('ch').hidden)lbLoad();});
+$a('lbRefresh').onclick=()=>lbLoad();
+setInterval(()=>{if(!document.hidden&&!$a('ch').hidden)lbLoad();},30000);
 if(client){
  client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showUser(session?.user).catch(error),0);});
 }
