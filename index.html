@@ -187,7 +187,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="desktopKeys">میان‌برها: فاصله: برگرداندن کارت · ← کارت بعدی · → کارت قبلی · K آشنا شدم · S سخت</div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
 </section>
 <section id="vQ" class="hid">
-<div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
+<div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="fast">⚡ سرعتی</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
 <div class="chTime" id="chTimeBox" aria-hidden="true" hidden><i id="chTimer"></i></div>
 <div class="qbox"><div id="qword" class="qw" dir="auto"></div><div id="qph" class="ph" dir="ltr"></div></div>
 <div id="opts"></div>
@@ -328,7 +328,7 @@ if(!Object.keys(o).length){$("bkMsg").textContent="چیزی برای پشتیب�
 $("bk").value=JSON.stringify(o);$("bk").select();var done=false;try{done=document.execCommand("copy")}catch(e){}$("bkMsg").textContent=done?"کد کپی شد؛ جایی امن نگهش دارید.":"کد را دستی کپی کنید."};
 $("bkPut").onclick=function(){try{var o=JSON.parse($("bk").value),ks=Object.keys(o).filter(function(k){return k.indexOf("fc-")===0&&typeof o[k]==="string"});if(!ks.length)throw 0;
 ks.forEach(function(k){if(k!=="fc-theme"&&k!=="fc-snd"&&k!=="fc-auto"&&k!=="fc-goal")JSON.parse(o[k]);});ks.forEach(function(k){localStorage.setItem(k,o[k])});location.reload()}catch(e){$("bkMsg").textContent="بازیابی نشد؛ کد ناقص است یا حافظهٔ مرورگر در دسترس نیست."}};
-function answer(ok,btn){if(qz.done||qz.over)return;qz.done=true;var q=qz.cur;qz.n++;grade(q.c,ok);track(q.c.q,ok);if(ok&&window.fcPts)fcPts(window.fcFast&&window.fcFast()?"fast":qz.mode);addHist({ok:ok?1:0,q:q.c.q,a:q.syn?q.right.q:q.c.a});if(qz.mode==="exam"){exam.n++;if(ok)exam.ok++;else exam.bad.push([q.c.q,q.syn?q.right.q:q.c.a])}renderMedals();
+function answer(ok,btn){if(qz.done||qz.over)return;qz.done=true;var q=qz.cur;qz.n++;grade(q.c,ok);track(q.c.q,ok);if(window.fcAns)fcAns(ok);addHist({ok:ok?1:0,q:q.c.q,a:q.syn?q.right.q:q.c.a});if(qz.mode==="exam"){exam.n++;if(ok)exam.ok++;else exam.bad.push([q.c.q,q.syn?q.right.q:q.c.a])}renderMedals();
 if(ok){qz.score++;qz.streak++;if(qz.streak>qz.best)qz.best=qz.streak;SFX.good()}else{qz.streak=0;SFX.bad();hard[q.c.q]=1;saveH();if(known[q.c.q]){delete known[q.c.q];save();stats()}}
 var bs=$("opts").children;for(var i=0;i<bs.length;i++){if(q.opts[i]===q.right)bs[i].classList.add("right")}if(!ok&&btn)btn.classList.add("wrong");
 qline();rv(ok?"right":"wrong");if(chOn)chAnswer(ok);
@@ -822,7 +822,7 @@ Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if
 board();send("ans",{n:i,sc:sc});msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
 function next(){if(!playing)return;if(i+1<N)show(i+1);else{send("end",{sc:sc});end()}}
-function end(){playing=false;clear();board();if(window.fcPts&&sc>=fsc)fcPts("duel",sc>fsc?20:10);msg(sc>fsc?"🏆 تو بردی!":sc<fsc?"این بار حریف برد.":"🤝 مساوی شد.");$("duAgain").hidden=!host}
+function end(){playing=false;clear();board();msg(sc>fsc?"🏆 تو بردی!":sc<fsc?"این بار حریف برد.":"🤝 مساوی شد.");if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,sc,fsc);if(window.fcPts&&sc>=fsc)fcPts("duel",sc>fsc?20:10);$("duAgain").hidden=!host}
 function gone(){if(!foe)return;playing=false;clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
@@ -857,7 +857,7 @@ var inv=new URLSearchParams(location.search).get("duel");if(inv){$("duCode").val
 </script>
 <style>
 #qTabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#qTabs button{flex:1;font:inherit;font-weight:700;padding:11px 4px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
-#qTabs button[aria-selected="true"],#qTabs #spBtn[aria-pressed="true"]{border:2px solid var(--accent);color:var(--accent)}#qTabs [hidden]{display:none}
+#qTabs button[aria-selected="true"]{border:2px solid var(--accent);color:var(--accent)}#qTabs [hidden]{display:none}
 #vQ:not(.tq) #qm,#vQ:not(.tr) #modes,#vQ:not(.tr) #rankBtn,#vQ:not(.tr) #rankBox,#vQ.noq>.qbox,#vQ.noq>#opts,#vQ.noq>.meta,#vQ.noq>#qnext,#vQ.noq>#resMsg,#vQ.noq>#qshare,#vQ #ch{display:none!important}
 #rankBtn{width:100%;padding:14px;font:inherit;font-weight:700;border-radius:99px;border:2px solid var(--accent);background:var(--surface);color:var(--text);cursor:pointer}
 #modes #chBtn:disabled{opacity:.6;cursor:default}#modes #soonMulti{flex:1;min-width:0;font:inherit;padding:14px 4px;border-radius:99px;border:1px dashed var(--border);background:none;color:var(--text);opacity:.6}
@@ -866,23 +866,22 @@ var inv=new URLSearchParams(location.search).get("duel");if(inv){$("duCode").val
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$("vQ");
-var SEC={mc:["چهارگزینه‌ای",1],learned:["آشناشده‌ها",1],rev:["برعکس",2],syn:["مترادف",3],wrong:["اشتباه‌ها",2],exam:["آزمون جامع",3],sprint:["۶۰ ثانیه",2],fast:["چالش سرعتی",2],duel:["رقابت دونفره (برد)",20]};
+var SEC={mc:["چهارگزینه‌ای",1],learned:["آشناشده‌ها",1],rev:["برعکس",2],syn:["مترادف",3],wrong:["اشتباه‌ها",2],exam:["آزمون جامع",3],sprint:["۶۰ ثانیه",2],fast:["سرعتی",2],duel:["رقابت دونفره (برد)",20]};
 var RANKS=[[0,"🌱 نوآموز"],[50,"📘 کارآموز"],[150,"🎓 دانش‌پژوه"],[400,"⚖️ کارشناس"],[1000,"🏅 استاد"],[2500,"👑 علّامه"]];
 function get(){try{return JSON.parse(localStorage.getItem("fc-points"))||{}}catch(e){return{}}}
 function total(p){return Object.keys(SEC).reduce(function(t,k){return t+(+p[k]||0)},0)}
 function rank(t){return RANKS.filter(function(r){return t>=r[0]}).pop()[1]}
-window.fcPts=function(k,n){if(!SEC[k])return;var p=get();p[k]=(+p[k]||0)+(n||SEC[k][1]);try{localStorage.setItem("fc-points",JSON.stringify(p))}catch(e){}if(!$("rankBox").hidden)draw()};
+window.fcPts=function(k,n){if(!SEC[k])return;var p=get(),old=rank(total(p));p[k]=(+p[k]||0)+(n||SEC[k][1]);try{localStorage.setItem("fc-points",JSON.stringify(p))}catch(e){}if(!$("rankBox").hidden)draw();if(rank(total(p))!==old&&window.fcRankUp)fcRankUp(rank(total(p)),total(p))};
 function el(tag,id,text){var e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;if(tag==="button")e.type="button";return e}
 function row(a,b){var li=el("li");li.append(el("bdi","",a),el("span","",b));return li}
-var tabs=el("div","qTabs"),tq=el("button","","📝 آزمونک‌ها"),tr=el("button","","⚔️ رقابت"),tc=el("button","","🔥 چالش‌ها"),sp=el("button","spBtn","⏱ سرعتی"),fast=false;
-tabs.append(tq,tc,sp,tr);v.prepend(tabs);
+var tabs=el("div","qTabs"),tq=el("button","","📝 آزمونک‌ها"),tr=el("button","","⚔️ رقابت");
+tabs.append(tq,tr);v.prepend(tabs);
 $("chBtn").textContent="🕒 تک‌نفره (به زودی)";$("chBtn").disabled=true;
 var rb=el("button","rankBtn","🏆 تابلو رتبه‌بندی"),multi=el("button","soonMulti","👥 چندنفره (به زودی)"),box=el("div","rankBox");multi.disabled=true;box.hidden=true;
 $("modes").append(multi);$("modes").after(rb,box);
-function tab(t){v.classList.toggle("tq",t===tq);v.classList.toggle("tr",t===tr);v.classList.toggle("noq",t!==tq);fast=false;sp.hidden=t!==tc;sp.setAttribute("aria-pressed","false");
-[tq,tc,tr].forEach(function(x){x.setAttribute("aria-selected",String(x===t))});box.hidden=true;}
-tq.onclick=function(){tab(tq)};tc.onclick=function(){tab(tc)};
-sp.onclick=function(){fast=true;last=null;v.classList.remove("noq");sp.setAttribute("aria-pressed","true");$("qm").querySelector('[data-m="mc"]').click()};tr.onclick=function(){tab(tr)};
+function tab(t){v.classList.toggle("tq",t===tq);v.classList.toggle("tr",t===tr);v.classList.toggle("noq",t!==tq);
+[tq,tr].forEach(function(x){x.setAttribute("aria-selected",String(x===t))});box.hidden=true;}
+tq.onclick=function(){tab(tq)};
 function draw(){var p=get(),t=total(p),next=RANKS.filter(function(r){return r[0]>t})[0],ul=el("ul"),ol=el("ol"),note=el("p","","");
 Object.keys(SEC).forEach(function(k){ul.append(row(SEC[k][0]+" (هر "+(k==="duel"?"برد ":"پاسخ درست ")+fa(SEC[k][1])+")",fa(+p[k]||0)))});
 box.replaceChildren(el("h3","",rank(t)),el("p","","امتیاز کل: "+fa(t)+(next?" · "+fa(next[0]-t)+" امتیاز تا "+next[1]:"")),ul,el("h3","","جدول همگانی"),note,ol);
@@ -892,13 +891,77 @@ c.rpc("fc_points_board",{p_points:t,p_name:nm}).then(function(r){if(r.error){not
 if(!(r.data||[]).some(function(x){return x.is_me}))note.textContent="برای ثبت در جدول وارد حساب شوید.";
 (r.data||[]).forEach(function(x){ol.append(row(fa(x.pos)+". "+x.name+(x.is_me?" (شما)":""),rank(x.points)+" · "+fa(x.points)))})})}
 rb.onclick=function(){box.hidden=!box.hidden;if(!box.hidden)draw()};
-window.fcFast=function(){return fast};tab(tq);
-var bx=$("chTimeBox"),bi=$("chTimer"),last=null,t0=0;
-setInterval(function(){var on=fast&&st.view==="quiz"&&!qz.done&&!qz.over&&qz.cur&&$("opts").children.length&&!document.hidden&&!document.querySelector("dialog[open]");
+tab(tq);
+var bx=$("chTimeBox"),bi=$("chTimer"),last=null,t0=0,tk=0;
+setInterval(function(){var fast=qz.mode==="fast"&&v.classList.contains("tq"),on=fast&&st.view==="quiz"&&!qz.done&&!qz.over&&qz.cur&&$("opts").children.length&&!document.hidden&&!document.querySelector("dialog[open]");
 bx.hidden=!fast;
 if(!on){last=null;return}
-if(qz.cur!==last){last=qz.cur;t0=Date.now();bi.style.transition="none";bi.style.width="100%";void bi.offsetWidth;bi.style.transition="width 5s linear";bi.style.width="0";return}
-if(Date.now()-t0>=5000){answer(false,null);$("resMsg").textContent="⏰ وقت تمام شد!"}},100);
+if(qz.cur!==last){tk=0;last=qz.cur;t0=Date.now();bi.style.transition="none";bi.style.width="100%";void bi.offsetWidth;bi.style.transition="width 5s linear";bi.style.width="0";return}
+var sec=Math.ceil((Date.now()-t0)/1000);if(sec>=4&&sec!==tk){tk=sec;fcTick()}if(Date.now()-t0>=5000){answer(false,null);$("resMsg").textContent="⏰ وقت تمام شد!"}},100);
+})();
+</script>
+<style>
+#fxTop{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+#fxTop button,#dyOpen,.fx button{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+#dyOpen{width:100%;margin-bottom:8px;border:2px solid var(--accent)}#vQ:not(.tq) #dyOpen,#vQ:not(.tq) #lives{display:none}#lives{text-align:center;margin:0}
+.fx{width:min(420px,94vw);max-height:90vh;overflow:auto;border-radius:18px;border:2px solid var(--accent);background:var(--surface);color:var(--text);text-align:center;padding:18px}.fx::backdrop{background:#0008}
+.fx button{width:100%;margin-top:8px}.fx button.ok{background:#15803d;color:#fff}.fx button.no{background:#b91c1c;color:#fff}.fx canvas{max-width:100%;border-radius:12px}
+</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},v=$("vQ");
+function el(t,id,x){var e=document.createElement(t);if(id)e.id=id;if(x)e.textContent=x;if(t==="button")e.type="button";return e}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
+function day(off){var d=new Date();d.setDate(d.getDate()-(off||0));return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dialog(label){var d=el("dialog");d.className="fx";d.dir="rtl";d.setAttribute("aria-label",label);d.addEventListener("keydown",function(e){if(e.key!=="Escape")e.stopPropagation()});document.body.append(d);return d}
+/* sound, vibration */
+var mute=load("fc-mute",false),ac;
+function beep(f,s){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+s)}catch(e){}}
+function feel(ok){beep(ok?880:200,ok?.12:.3);if(!mute&&navigator.vibrate)navigator.vibrate(ok?30:[80,60,80])}
+window.fcTick=function(){beep(1200,.04)};
+/* day streak */
+var top=el("div","fxTop"),days=el("span"),mb=el("button");top.append(days,mb);v.prepend(top);
+function streak(){var d=load("fc-days",{}),n=d.last===day()||d.last===day(1)?d.n:0;days.textContent="🔥 زنجیرهٔ روزها: "+fa(n)}
+function touch(){var d=load("fc-days",{});if(d.last!==day()){save("fc-days",{last:day(),n:d.last===day(1)?d.n+1:1});streak()}}
+function sound(){mb.textContent=mute?"🔇 صدا خاموش":"🔊 صدا روشن"}
+mb.onclick=function(){mute=!mute;save("fc-mute",mute);sound()};streak();sound();
+/* three lives */
+var hearts=3,lv=el("p","lives");$("chTimeBox").before(lv);
+function showLives(){lv.textContent=qz.mode==="fast"?"❤️".repeat(hearts)+"🖤".repeat(3-hearts)+" · رکورد: "+fa(load("fc-fastrec",0)):""}
+var right=0;
+$("qm").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;qz.over=false;hearts=3;right=0;$("qnext").textContent="پرسش پس";setTimeout(showLives)},true);
+var nx=$("qnext").onclick;$("qnext").onclick=function(e){if(qz.mode==="fast"&&qz.over)$("qm").querySelector('[data-m="fast"]').click();else nx.call(this,e)};
+window.fcAns=function(ok){feel(ok);touch();if(ok)fcPts(qz.mode);if(qz.mode!=="fast")return;
+if(ok)right++;else hearts--;
+if(!hearts){qz.over=true;var rec=right>load("fc-fastrec",0);if(rec)save("fc-fastrec",right);setTimeout(function(){$("resMsg").textContent="💔 پایان بازی: "+fa(right)+" پاسخ درست"+(rec?" · 🎉 رکورد تازه!":"");$("qnext").textContent="بازی دوباره"})}
+showLives()};
+/* head to head */
+window.fcH2H=function(n,a,b){var h=load("fc-h2h",{}),r=Object.prototype.hasOwnProperty.call(h,n)?h[n]:[0,0];if(a>b)r[0]++;if(a<b)r[1]++;h[n]=r;save("fc-h2h",h);return" · نتیجهٔ کل با "+n+": "+fa(r[0])+" بر "+fa(r[1])};
+/* rank-up card */
+var up=dialog("ارتقای رتبه");
+window.fcRankUp=function(name,pts){var c=el("canvas"),x;c.width=c.height=600;x=c.getContext("2d");x.fillStyle="#1b2238";x.fillRect(0,0,600,600);x.strokeStyle="#f59e0b";x.lineWidth=12;x.strokeRect(20,20,560,560);x.fillStyle="#f4efe2";x.textAlign="center";x.direction="rtl";
+[["🎉 رتبهٔ تازه",44,160],[name,70,310],["امتیاز: "+fa(pts),38,420],["واژگان حقوقی",32,520]].forEach(function(t){x.font="bold "+t[1]+"px Tahoma, sans-serif";x.fillText(t[0],300,t[2])});
+var sh=el("button","","📤 اشتراک کارت"),cl=el("button","","ادامه");cl.onclick=function(){up.close()};
+sh.onclick=function(){c.toBlob(function(b){var f=new File([b],"rank.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else{var a=el("a");a.href=URL.createObjectURL(b);a.download="rank.png";a.click()}})};
+up.replaceChildren(c,sh,cl);if(!up.open)up.showModal();beep(660,.15);setTimeout(function(){beep(990,.3)},160)};
+/* daily challenge */
+var dy=dialog("چالش روزانه"),db=el("button","dyOpen","📅 چالش روزانه");$("qm").before(db);
+function questions(){var h=0,key=day();for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+function rnd(){h=(h*1664525+1013904223)>>>0;return h/4294967296}
+function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(rnd()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,10).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,r:c.a,o:mix(o)}})}
+function closer(){var b=el("button","","بستن");b.onclick=function(){dy.close()};return b}
+function result(){var d=load("fc-daily",{}),note=el("p"),ol=el("div");dy.replaceChildren(el("h2","","📅 چالش امروز"),el("h3","","امتیاز تو: "+fa(d.score)),note,ol,closer());
+var c=window.fcClient;if(!c){note.textContent="جدول امروز در دسترس نیست.";return}
+c.rpc("fc_daily_board",{p_day:d.date,p_score:d.score,p_name:($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}).then(function(r){if(r.error){note.textContent=r.error.code==="PGRST202"?"جدول روزانه هنوز فعال نشده است.":"دریافت جدول ناموفق بود.";return}
+note.textContent="جدول امروز (برای ثبت، وارد حساب شو)";(r.data||[]).forEach(function(x){ol.append(el("p","",fa(x.pos)+". "+x.name+" · "+fa(x.score)))})})}
+db.onclick=function(){dy.showModal();var d=load("fc-daily",{});if(d.date===day()){result();return}
+var date=day(),qs=questions(),i=0,sc=0;save("fc-daily",{date:date,score:0});
+function show(){if(i>=qs.length){touch();result();return}var q=qs[i],t0=Date.now(),done=false;
+dy.replaceChildren(el("p","","پرسش "+fa(i+1)+" از "+fa(qs.length)),el("h2","",q.q));
+q.o.forEach(function(o){var b=el("button","",o);b.onclick=function(){if(done)return;done=true;var ok=o===q.r;if(ok){sc+=10+Math.max(0,5-Math.floor((Date.now()-t0)/2000));b.className="ok"}else b.className="no";feel(ok);save("fc-daily",{date:date,score:sc});i++;setTimeout(function(){if(dy.open)show()},700)};dy.append(b)});dy.append(closer())}
+show()};
 })();
 </script>
 </body>
