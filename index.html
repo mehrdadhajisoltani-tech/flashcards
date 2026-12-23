@@ -159,14 +159,11 @@ main.shake{animation:shake .45s}
 <div class="meta"><span id="qs"></span><span id="tm"></span></div>
 <button class="btn p" id="qnext" style="width:100%;visibility:hidden">پرسش پس</button>
 <p id="resMsg" class="sub" role="status"></p>
-<p class="sub">اگر وارد حساب باشید، نتیجهٔ آزمون جامع و ۶۰ ثانیه همراه نام و ایمیل‌تان برای سازندهٔ برنامه ثبت می‌شود.</p>
-<div class="row" id="qshare" hidden><button type="button" class="btn" id="qShare">📤 اشتراک نتیجه</button><button type="button" class="btn" id="qSend">✉️ ارسال برای سازنده</button></div>
+<div class="row" id="qshare" hidden><button type="button" class="btn" id="qShare">📤 اشتراک نتیجه</button></div>
 </section>
 <section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section>
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
-<a class="btn p" href="https://t.me/Me_HSi" target="_blank" rel="noopener">✉️ ارتباط با من در تلگرام</a>
-<p>ساخته شده توسط: مهرداد حاجی‌سلطانی</p>
 <p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p>
 <p>نسخه ۲.۱</p>
 </footer>
@@ -226,7 +223,7 @@ var used={},lastQ="";function wk(c){return c.q.trim().toLowerCase()}
 var exam={n:0,ok:0,bad:[]};
 function report(){var pc=Math.round(exam.ok/20*100);qz.cur=null;$("qword").className="qw fa";$("qword").textContent="📝 کارنامه: "+fa(pc)+"٪";$("qph").textContent="";
 $("opts").innerHTML='<div class="qbox">'+fa(exam.ok)+" درست، "+fa(20-exam.ok)+" غلط<br><b>"+(pc>=85?"عالی":pc>=60?"خوب":"نیاز به تمرین")+"</b></div>"+exam.bad.map(function(b){return '<div class="rw"><span class="rk">❌</span><span class="nm" style="white-space:normal"><bdi>'+esc(b[0])+"</bdi><br><small>"+esc(b[1])+"</small></span></div>"}).join("");
-var r=0;try{r=+localStorage.getItem("fc-exam")||0;localStorage.setItem("fc-exam",Math.max(r,pc))}catch(e){}renderMedals(pc);rv(pc>=60?"win":"lose");if(window.fcResult)window.fcResult("exam",exam.ok,20);lastExam=fa(exam.ok)+" درست از "+fa(20)+" ("+fa(pc)+"٪)";shareRow();
+var r=0;try{r=+localStorage.getItem("fc-exam")||0;localStorage.setItem("fc-exam",Math.max(r,pc))}catch(e){}renderMedals(pc);rv(pc>=60?"win":"lose");lastExam=fa(exam.ok)+" درست از "+fa(20)+" ("+fa(pc)+"٪)";shareRow();
 $("qnext").textContent="آزمون دوباره";$("qnext").style.visibility="visible";exam={n:0,ok:0,bad:[]}}
 function newQ(){if(qz.mode==="exam"&&exam.n>=20){report();return}lastExam=null;$("resMsg").textContent="";var syn=qz.mode==="syn"||(qz.mode==="exam"&&exam.n%2===1);
 var pool=cards.filter(function(c){return (!syn||c.s)});if(qz.mode==="wrong"){pool=cards.filter(function(c){return wrong[c.q]});
@@ -290,7 +287,7 @@ qline();rv(ok?"right":"wrong");if(chOn)chAnswer(ok);
 if(qz.mode==="sprint")setTimeout(function(){if(!qz.over)newQ()},650);else $("qnext").style.visibility="visible"}
 function startSprint(){clearInterval(qz.tid);qz.n=0;qz.score=0;qz.streak=0;qz.left=60;qz.over=false;$("tm").textContent="⏱ "+fa(60);qz.tid=setInterval(function(){qz.left--;$("tm").textContent="⏱ "+fa(Math.max(qz.left,0));if(qz.left<=0){clearInterval(qz.tid);endSprint()}},1000);newQ()}
 function endSprint(){addHist({sp:1,s:qz.score,n:qz.n});
-qz.over=true;shareRow();rv(qz.score>=15?"win":"lose");if(qz.n&&window.fcResult)window.fcResult("sprint",qz.score,qz.n);SFX.win();$("qword").className="qw fa";$("qword").textContent="زمان تمام شد! ⏱";$("qph").textContent="";$("opts").classList.remove("hid");
+qz.over=true;shareRow();rv(qz.score>=15?"win":"lose");SFX.win();$("qword").className="qw fa";$("qword").textContent="زمان تمام شد! ⏱";$("qph").textContent="";$("opts").classList.remove("hid");
 $("opts").innerHTML='<div class="qbox" dir="auto">'+fa(qz.score)+" پاسخ درست از "+fa(qz.n)+'</div>';$("qnext").textContent="دوباره";$("qnext").style.visibility="visible"}
 function target(){var n=0;try{n=+localStorage.getItem("fc-target")}catch(e){}return n===5||n===20?n:10}
 function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===target()){SFX.win();confetti()}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,target()))+" از "+fa(target())}catch(e){}}
@@ -299,7 +296,6 @@ function profileStats(){var k=cards.filter(function(c){return known[c.q]}).lengt
 function view(v){st.view=v;$("accountDialog").classList.toggle("hid",v!=="profile");$("accountOpen").classList.toggle("on",v==="profile");$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("sections").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");if(v!=="profile")refresh()}
 function tg(u){window.open(u,"_blank","noopener")}
 $("qShare").onclick=function(){var t=resultText();if(!t)return;var url=location.origin+location.pathname;if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t))};
-$("qSend").onclick=function(){var t=resultText();if(t)tg("https://t.me/Me_HSi?text="+encodeURIComponent(t+"\nنام: "))};
 $("goal").onclick=function(){var t=target();try{localStorage.setItem("fc-target",t===5?10:t===10?20:5)}catch(e){}goal(false)};
 var ut;$("upTo").onclick=function(){var b=this,l=list();if(!l.length)return;var n=l[st.i];
 if(b.dataset.w!==cards[n].q){b.dataset.w=cards[n].q;b.textContent=fa(n+1)+" واژه تا «"+cards[n].q+"»؟ دوباره بزنید";clearTimeout(ut);ut=setTimeout(function(){delete b.dataset.w;b.textContent="📍 تا این واژه آشنا شدم"},4000);return}
@@ -350,7 +346,7 @@ var n=0;Array.prototype.forEach.call($("opts").children,function(b,i){if(n<2&&qz
 $("rvShield").onclick=function(){rvSh=true;this.disabled=true;big("🛡 سپر فعال شد؛ غلط بعدی مجانیه")};
 $("rvBomb").onclick=function(){rvX2=true;this.disabled=true;big("💣 پرسش بعدی دو امتیازیه… برای هر دو طرف!")};
 $("rvDuel").onclick=function(){rvD=!rvD;this.setAttribute("aria-pressed",String(rvD));big(rvD?"⏱ دوئل! هر پرسش فقط ۸ ثانیه":"😮‍💨 نفس بکش، دوئل تمام شد");if(st.view==="quiz")rvTimer()};
-$("rvShare").onclick=function(){var t="⚔️ دوئل واژگان حقوقی\nدورهای خانم آب‌باریکی: "+fa(rvHerW)+"\nدورهای سازنده: "+fa(rvMeW)+"\nلقب: "+rvTitle();if(navigator.share)navigator.share({text:t}).catch(function(){});else tg("https://t.me/Me_HSi?text="+encodeURIComponent(t))};
+$("rvShare").onclick=function(){var t="⚔️ دوئل واژگان حقوقی\nدورهای خانم آب‌باریکی: "+fa(rvHerW)+"\nدورهای سازنده: "+fa(rvMeW)+"\nلقب: "+rvTitle();if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){})};
 $("rvBox").onclick=function(){rvS.box=0;var r=Math.floor(Math.random()*5);
 if(r===0){rvHer=Math.min(9,rvHer+2);big("🎁 دو امتیاز هدیه گرفتی!")}else if(r===1){rvMe=Math.max(0,rvMe-2);big("🦹 دو امتیاز از سازنده کش رفتی!")}else if(r===2){rvPower();big("⚡ سپر و تقلب و دوبرابر دوباره شارژ شد")}else if(r===3){rvMe=Math.min(9,rvMe+1);big("🤡 جعبه خالی بود… سازنده یه امتیاز گرفت!")}else{rvX2=true;big("💣 پرسش بعدی دوبرابر!")}
 burst(["🎁","✨","🎈"]);SFX.star();rvScore()};
