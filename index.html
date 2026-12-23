@@ -781,5 +781,77 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 })();
 </script>
 
+<style>
+#duOpen{display:block;width:100%;margin:0 0 8px;padding:13px;font:inherit;font-weight:700;border-radius:99px;border:2px solid var(--accent);background:var(--surface);color:var(--text);cursor:pointer}
+#duel{width:min(440px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:18px;padding:18px;background:var(--surface);color:var(--text);text-align:center}
+#duel::backdrop{background:#0008}
+#duel button,#duel input{font:inherit;width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+#duel button{cursor:pointer}#duel button:disabled{cursor:default}
+#duel #duOpts button.ok{background:#15803d;color:#fff}#duel #duOpts button.no{background:#b91c1c;color:#fff}
+#duQ{font-size:1.4rem;font-weight:700;margin:10px 0}
+</style>
+<dialog id="duel" dir="rtl" aria-label="دوئل آنلاین">
+<h2>⚔️ دوئل آنلاین</h2>
+<div id="duLobby"><button type="button" id="duHost">ساخت اتاق</button>
+<input id="duCode" dir="ltr" maxlength="5" placeholder="کد اتاق" aria-label="کد اتاق"><button type="button" id="duJoin">پیوستن</button></div>
+<p id="duMsg" role="status"></p>
+<button type="button" id="duInvite" hidden>📤 ارسال دعوت</button>
+<p id="duScore"></p><div id="duQ" dir="auto"></div><div id="duOpts"></div>
+<button type="button" id="duAgain" hidden>دوباره</button>
+<button type="button" id="duClose">خروج</button>
+</dialog>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},N=10,ch=null,host,code,me,foe,qs,i,sc,fsc,mine,theirs,t0,timer,wait,playing;
+var open=document.createElement("button");open.type="button";open.id="duOpen";open.textContent="⚔️ دوئل آنلاین با دوست";$("chBtn").before(open);
+function msg(t){$("duMsg").textContent=t}
+function name(){return($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}
+function send(e,p){if(ch)ch.send({type:"broadcast",event:e,payload:p||{}})}
+function clear(){clearTimeout(timer);$("duOpts").replaceChildren();$("duQ").textContent=""}
+function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");client.removeChannel(ch);ch=null}foe=null;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
+function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[j];a[j]=x}return a}
+function make(){var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,N).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,o:mix(o),r:c.a}})}
+function board(){$("duScore").textContent=name()+": "+fa(sc)+" ⚔️ "+foe.name+": "+fa(fsc)}
+function begin(list){qs=list;sc=fsc=0;playing=true;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
+function start(){begin(make());send("start",{to:foe.id,hid:me,name:name(),qs:qs});show(0)}
+function show(n){i=n;mine=theirs=false;clear();msg("پرسش "+fa(n+1)+" از "+fa(N)+" · ۱۵ ثانیه");var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();
+q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=function(){answer(o,b)};$("duOpts").appendChild(b)});
+if(host){send("q",{n:n});timer=setTimeout(next,15500)}else timer=setTimeout(function(){answer(null)},15000)}
+function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?10+Math.max(0,Math.ceil((10000-(Date.now()-t0))/2000)):0;sc+=p;
+Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if(x.textContent===q.r)x.className="ok"});if(b&&!ok)b.className="no";
+board();send("ans",{n:i,sc:sc});msg("منتظر حریف…");check()}
+function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
+function next(){if(!playing)return;if(i+1<N)show(i+1);else{send("end",{sc:sc});end()}}
+function end(){playing=false;clear();board();msg(sc>fsc?"🏆 تو بردی!":sc<fsc?"این بار حریف برد.":"🤝 مساوی شد.");$("duAgain").hidden=!host}
+function gone(){if(!foe)return;playing=false;clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
+function connect(c,isHost){
+if(typeof client==="undefined"||!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
+leave();host=isHost;code=c;me=Math.random().toString(36).slice(2);$("duLobby").hidden=true;msg("در حال اتصال…");
+ch=client.channel("duel-"+c,{config:{presence:{key:me}}});
+var on=function(e,f){ch.on("broadcast",{event:e},function(m){f(m.payload)})};
+on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.id});return}if(foe)return;foe={id:p.id,name:String(p.name).slice(0,30)};start()});
+on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs)});
+on("full",function(p){if(p.to===me){leave();msg("این اتاق پر است.")}});
+on("q",function(p){if(!host&&playing){if(!mine&&p.n>0)answer(null);show(p.n)}});
+on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;board();if(p.n===i){theirs=true;check()}});
+on("end",function(p){if(!host&&playing){fsc=+p.sc||0;end()}});
+on("bye",gone);
+ch.on("presence",{event:"leave"},function(e){if(foe&&(host?e.key===foe.id:e.key===foe.key))gone()});
+ch.on("presence",{event:"join"},function(e){if(!host&&foe&&e.newPresences[0]&&e.newPresences[0].host)foe.key=e.key});
+ch.on("presence",{event:"sync"},function(){if(host||!foe)return;var st=ch.presenceState();Object.keys(st).forEach(function(k){if(st[k][0].host)foe.key=k})});
+var mineCh=ch;ch.subscribe(function(st){if(ch!==mineCh)return;
+if(st==="SUBSCRIBED"){ch.track({host:host});if(host){msg("کد اتاق: "+code+" · منتظر حریف…");$("duInvite").hidden=false}else{send("join",{id:me,name:name()});wait=setTimeout(function(){leave();msg("اتاقی با این کد پیدا نشد.")},8000)}}
+else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")msg("اتصال برقرار نشد. خارج شو و دوباره امتحان کن.")})}
+open.onclick=function(){$("duel").showModal()};
+$("duHost").onclick=function(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";for(var k=0;k<5;k++)c+=a[Math.floor(Math.random()*a.length)];connect(c,true)};
+$("duJoin").onclick=function(){var c=$("duCode").value.trim().toUpperCase();if(c.length!==5){msg("کد ۵ نویسه‌ای را وارد کن.");return}connect(c,false)};
+$("duInvite").onclick=function(){var u=location.origin+location.pathname+"?duel="+code,t="بیا دوئل واژگان حقوقی! کد اتاق: "+code;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else navigator.clipboard.writeText(t+"\n"+u).then(function(){msg("دعوت کپی شد. کد: "+code)},function(){msg("کد اتاق: "+code)})};
+$("duAgain").onclick=function(){if(foe)start()};
+$("duClose").onclick=function(){$("duel").close()};
+$("duel").addEventListener("close",leave);
+$("duel").addEventListener("keydown",function(e){if(e.key!=="Escape")e.stopPropagation()});
+var inv=new URLSearchParams(location.search).get("duel");if(inv){$("duCode").value=inv.slice(0,5);$("duel").showModal()}
+})();
+</script>
 </body>
 </html>
