@@ -195,8 +195,8 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <button class="btn p" id="qnext" style="width:100%;visibility:hidden">پرسش پس</button>
 <p id="resMsg" class="sub" role="status"></p>
 <div class="row" id="qshare" hidden><button type="button" class="btn" id="qShare">📤 اشتراک نتیجه</button></div>
-<button type="button" id="chBtn" aria-pressed="false">🔥 حالت چالش 🔥</button>
-<section id="ch" hidden aria-label="حالت چالش">
+<button type="button" id="chBtn" aria-pressed="false">🔥 رقابت تک‌نفره</button>
+<section id="ch" hidden aria-label="رقابت تک‌نفره">
 <div class="chTop"><span>شما <b id="chYou"></b></span><span class="chLine"><i id="chFill"></i></span><span><b id="chFoe"></b> حریف</span></div>
 <div class="chTime" aria-hidden="true"><i id="chTimer"></i></div>
 <p id="chCombo"></p><p id="chInfo"></p><p id="chMsg" role="status"></p>
@@ -438,7 +438,7 @@ function chSet(on){chOn=on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pres
 $("chBtn").onclick=function(){chSet(!chOn)};
 $("rvBtn").addEventListener("click",function(){if(rvOn&&chOn)chSet(false)});
 $("chHalf").onclick=function(){if(!qz.cur||qz.done||qz.over)return;var n=0;Array.prototype.forEach.call($("opts").children,function(b,i){if(n<2&&qz.cur.opts[i]!==qz.cur.right){b.style.visibility="hidden";n++}});chUsed=true;this.disabled=true};
-$("chShare").onclick=function(){var t="حالت چالش واژگان حقوقی\nدورهای برده: "+fa(chS.w)+"\nدورهای باخته: "+fa(chS.l)+"\nرتبه: "+chRank();if(navigator.share)navigator.share({text:t}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(location.origin+location.pathname)+"&text="+encodeURIComponent(t))};
+$("chShare").onclick=function(){var t="رقابت تک‌نفرهٔ واژگان حقوقی\nدورهای برده: "+fa(chS.w)+"\nدورهای باخته: "+fa(chS.l)+"\nرتبه: "+chRank();if(navigator.share)navigator.share({text:t}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(location.origin+location.pathname)+"&text="+encodeURIComponent(t))};
 var chT;$("chReset").onclick=function(){var b=this;if(!b.dataset.s){b.dataset.s=1;b.textContent="برای تأیید دوباره بزنید";chT=setTimeout(function(){delete b.dataset.s;b.textContent="آغاز دوباره"},3000);return}clearTimeout(chT);delete b.dataset.s;b.textContent="آغاز دوباره";chS={y:0,f:0,w:0,l:0};chCombo=0;chNewRound();$("chMsg").textContent="";chDraw()};
 $("secA").onclick=function(){view("study");window.scrollTo({top:0,behavior:"smooth"})};
 $("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
@@ -480,6 +480,7 @@ const $a=id=>document.getElementById(id);
 const dialog=$a('accountDialog'), msg=$a('accMsg');
 let client=null, user=null;
 try { if(window.supabase) client=window.supabase.createClient("https://ofifpxeivujqflkkdkmp.supabase.co","sb_publishable__csxKqAX65GJd3VPMJrC-g_J2q7ZR6g"); } catch(e) {}
+window.fcClient=client;
 function mergeProgress(L,C,B,today){
 var P=function(v){try{return v==null?undefined:JSON.parse(v)}catch(e){return v}},S=JSON.stringify,out={},noBase=!Object.keys(B).length;
 var keys=Object.keys(Object.assign({},L,C));
@@ -698,7 +699,7 @@ async function lbLoad(){
       li.append(pos,name,score);list.append(li);
     }
     if(!rows.length)me.textContent='هنوز رکوردی ثبت نشده. نخستین دور را ببرید و صدرنشین شوید.';
-    else if(!mine)me.textContent='هنوز در جدول نیستید. یک دور چالش را کامل کنید.';
+    else if(!mine)me.textContent='هنوز در جدول نیستید. یک دور رقابت تک‌نفره را کامل کنید.';
     else if(mine.pos===1)me.textContent='👑 شما صدرنشین هستید.';
     else me.textContent='رتبهٔ شما '+fa(mine.pos)+' است · '+(mine.gap>0?fa(mine.gap)+' برد تا رسیدن به نفر بالاتر':'با نفر بالاتر هم‌امتیازید');
   }finally{lbBusy=false;}
@@ -783,6 +784,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 
 <style>
 #duOpen{display:block;width:100%;margin:0 0 8px;padding:13px;font:inherit;font-weight:700;border-radius:99px;border:2px solid var(--accent);background:var(--surface);color:var(--text);cursor:pointer}
+#modes{display:flex;gap:8px;margin:14px 0 8px}#modes #chBtn,#modes #duOpen{flex:1;min-width:0;margin:0;padding:14px 6px;font-size:1rem}
 #duel{width:min(440px,94vw);max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:18px;padding:18px;background:var(--surface);color:var(--text);text-align:center}
 #duel::backdrop{background:#0008}
 #duel button,#duel input{font:inherit;width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
@@ -790,8 +792,8 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 #duel #duOpts button.ok{background:#15803d;color:#fff}#duel #duOpts button.no{background:#b91c1c;color:#fff}
 #duQ{font-size:1.4rem;font-weight:700;margin:10px 0}
 </style>
-<dialog id="duel" dir="rtl" aria-label="دوئل آنلاین">
-<h2>⚔️ دوئل آنلاین</h2>
+<dialog id="duel" dir="rtl" aria-label="رقابت دونفره">
+<h2>⚔️ رقابت دونفره</h2>
 <div id="duLobby"><button type="button" id="duHost">ساخت اتاق</button>
 <input id="duCode" dir="ltr" maxlength="5" placeholder="کد اتاق" aria-label="کد اتاق"><button type="button" id="duJoin">پیوستن</button></div>
 <p id="duMsg" role="status"></p>
@@ -803,12 +805,12 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},N=10,ch=null,host,code,me,foe,qs,i,sc,fsc,mine,theirs,t0,timer,wait,playing;
-var open=document.createElement("button");open.type="button";open.id="duOpen";open.textContent="⚔️ دوئل آنلاین با دوست";$("chBtn").before(open);
+var open=document.createElement("button");open.type="button";open.id="duOpen";open.textContent="⚔️ رقابت دونفره";var row=document.createElement("div");row.id="modes";$("chBtn").before(row);row.append($("chBtn"),open);
 function msg(t){$("duMsg").textContent=t}
 function name(){return($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}
 function send(e,p){if(ch)ch.send({type:"broadcast",event:e,payload:p||{}})}
 function clear(){clearTimeout(timer);$("duOpts").replaceChildren();$("duQ").textContent=""}
-function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");client.removeChannel(ch);ch=null}foe=null;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
+function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
 function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[j];a[j]=x}return a}
 function make(){var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,N).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,o:mix(o),r:c.a}})}
 function board(){$("duScore").textContent=name()+": "+fa(sc)+" ⚔️ "+foe.name+": "+fa(fsc)}
@@ -825,7 +827,7 @@ function next(){if(!playing)return;if(i+1<N)show(i+1);else{send("end",{sc:sc});e
 function end(){playing=false;clear();board();msg(sc>fsc?"🏆 تو بردی!":sc<fsc?"این بار حریف برد.":"🤝 مساوی شد.");$("duAgain").hidden=!host}
 function gone(){if(!foe)return;playing=false;clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
-if(typeof client==="undefined"||!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
+var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
 leave();host=isHost;code=c;me=Math.random().toString(36).slice(2);$("duLobby").hidden=true;msg("در حال اتصال…");
 ch=client.channel("duel-"+c,{config:{presence:{key:me}}});
 var on=function(e,f){ch.on("broadcast",{event:e},function(m){f(m.payload)})};
@@ -845,7 +847,7 @@ else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")msg("اتصال برقرار نش
 open.onclick=function(){$("duel").showModal()};
 $("duHost").onclick=function(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";for(var k=0;k<5;k++)c+=a[Math.floor(Math.random()*a.length)];connect(c,true)};
 $("duJoin").onclick=function(){var c=$("duCode").value.trim().toUpperCase();if(c.length!==5){msg("کد ۵ نویسه‌ای را وارد کن.");return}connect(c,false)};
-$("duInvite").onclick=function(){var u=location.origin+location.pathname+"?duel="+code,t="بیا دوئل واژگان حقوقی! کد اتاق: "+code;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else navigator.clipboard.writeText(t+"\n"+u).then(function(){msg("دعوت کپی شد. کد: "+code)},function(){msg("کد اتاق: "+code)})};
+$("duInvite").onclick=function(){var u=location.origin+location.pathname+"?duel="+code,t="بیا رقابت دونفرهٔ واژگان حقوقی! کد اتاق: "+code;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else navigator.clipboard.writeText(t+"\n"+u).then(function(){msg("دعوت کپی شد. کد: "+code)},function(){msg("کد اتاق: "+code)})};
 $("duAgain").onclick=function(){if(foe)start()};
 $("duClose").onclick=function(){$("duel").close()};
 $("duel").addEventListener("close",leave);
