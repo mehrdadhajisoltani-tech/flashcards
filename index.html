@@ -100,11 +100,34 @@ main.shake{animation:shake .45s}
 :root[data-theme="dark"]{--bg1:#161827;--bg2:#201b2d;--surface:#222438;--border:#383a50;--shadow:0 4px 16px rgba(0,0,0,.2)}
 main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bottom:12px}.tabs{padding:3px;margin-bottom:12px;border-radius:13px}.tab{padding:8px 4px;font-size:.92rem}.chip{padding:5px 10px}.btn{box-shadow:none;border-radius:12px;padding:10px}.qbox,.face{border-width:1px;border-radius:18px}.qbox{padding:20px}.opt{border-width:1px;border-radius:12px;padding:10px}.row{margin-top:10px}.flip,.empty{height:240px}.face{box-shadow:var(--shadow)}.foot{margin-top:14px;padding-top:10px}.letters{gap:5px}.let{border-radius:9px}.profile-nav{gap:6px;margin:10px 0}#profileExtras>details{padding:12px}.en{font-size:1.8rem}
 @media(max-width:380px){.tab{font-size:.82rem}.btn{padding:8px 5px}.qbox{padding:14px}}
+
+/* Desktop / Chrome: responsive layout, without changing mobile controls */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+ main{max-width:900px;padding:32px 32px 56px}
+ h1{font-size:1.65rem}
+ .tabs{position:sticky;top:8px;z-index:5;box-shadow:0 3px 14px rgba(0,0,0,.08)}
+ .tab{padding:10px 16px;font-size:1rem}
+ .flip,.empty{height:320px}
+ .face{padding:32px}
+ .en{font-size:2.2rem}
+ .btn,.chip,.tab,.opt,.let{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .15s}
+ .btn:hover,.chip:hover,.tab:hover,.opt:hover,.let:hover{border-color:var(--accent);box-shadow:0 2px 9px rgba(0,0,0,.10)}
+ .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+ .row{gap:12px}
+ .letters{grid-template-columns:repeat(13,minmax(0,1fr))}
+ .profile-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #qm{gap:8px}
+ #desktopKeys{display:block}
+}
+#desktopKeys{display:none;color:var(--muted);font-size:.8rem;margin:10px 0;text-align:center}
+:where(button,input,textarea,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <main>
-<button class="chip" id="theme" style="float:left"></button>
+<button class="chip" id="theme" style="float:left">⚙ تنظیمات</button>
 <h1 id="title" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">واژگان حقوقی · بخش A</h1>
 <div class="sub"><span id="days"></span> <button type="button" class="chip" id="goal" title="تغییر هدف روزانه"></button></div>
 
@@ -151,7 +174,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="card"></div>
 <div class="row"><button class="btn" id="prev">→ پیش</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">پس ←</button></div>
 <div class="row"><button class="btn good" id="mark">✓ آشنا شدم</button></div>
-<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
+<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="desktopKeys">میان‌برها: فاصله: برگرداندن کارت · ← کارت بعدی · → کارت قبلی · K آشنا شدم · S سخت</div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
@@ -434,6 +457,7 @@ keys.forEach(function(k){var l=L[k],c=C[k],b=B[k];
  var x=P(l),y=P(c),z=P(b),r;
  if(k==="fc-hist"){var had={},mine={};(z||[]).forEach(function(h){had[h.t]=1});(x||[]).forEach(function(h){mine[h.t]=1});var seen={};
   r=(x||[]).concat(y||[]).filter(function(h){if(seen[h.t]||(had[h.t]&&!mine[h.t]))return false;return seen[h.t]=1}).sort(function(a,b){return b.t-a.t}).slice(0,100)}
+ else if(k==="fc-records"&&x&&y){r={};Object.keys(Object.assign({},x,y)).forEach(function(i){r[i]=Math.max(+x[i]||0,+y[i]||0)})}
  else if(k==="fc-medals")r=Array.from(new Set((x||[]).concat(y||[])));
  else if(k==="fc-exam")r=Math.max(+x||0,+y||0);
  else if((k==="fc-days"||k==="fc-goal")&&x&&y){var f=k==="fc-days"?"last":"d",n=function(o){for(var i in o)if(typeof o[i]==="number")return o[i];return 0};
@@ -454,7 +478,7 @@ function getBase(uid){try{if(localStorage.getItem('fc-sync-uid')===uid)return JS
 function setBase(uid,data){try{originalSet.call(localStorage,'fc-sync-uid',uid);originalSet.call(localStorage,'fc-sync-base',JSON.stringify(data));}catch(e){}}
 function error(e){message(e && e.message ? e.message : 'خطا در اتصال؛ دوباره تلاش کنید.');}
 // Cloud progress: only the signed-in user's row is accessed.
-const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal','fc-mastery','fc-last-card'];
+const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal','fc-mastery','fc-last-card','fc-notes','fc-records'];
 const originalSet=Storage.prototype.setItem;
 const originalRemove=Storage.prototype.removeItem;
 let syncUser=null, syncReady=false, syncTimer=null, pending=Promise.resolve(), generation=0;
@@ -529,21 +553,32 @@ async function accessCheck(u){
  if(e){gateMessage('بررسی دسترسی ناموفق بود. صفحه را تازه کنید.');return false;}
  if(data?.status!=='approved'){gateMessage(data?.status==='blocked'?'دسترسی شما مسدود شده است.':'در انتظار تأیید مدیر هستید. پس از تأیید صفحه را تازه کنید.');return false;}
  gate.style.display='none';
+ startAdminExtras();
  if(data.is_admin){const b=$a('manageAccess');if(b)b.hidden=false;}
  return true;
 }
+
+let extrasStarted=false;
+const noticeBar=document.createElement('div');noticeBar.className='qbox';noticeBar.hidden=true;noticeBar.setAttribute('role','status');document.querySelector('main').prepend(noticeBar);
+async function touchActivity(){if(!client)return;const {data,error:e}=await client.rpc('fc_touch');if(e)return;const t=[data?.notice,data?.personal].filter(Boolean).join(' · ');noticeBar.textContent=t;noticeBar.hidden=!t;}
+function startAdminExtras(){if(extrasStarted)return;extrasStarted=true;touchActivity();setInterval(()=>{if(!document.hidden)touchActivity()},120000);}
+const adminExtras=document.createElement('div');adminExtras.innerHTML=`<hr><h3>تنظیمات مدیریت</h3><p id="adminActivity"></p><label>سقف کاربران تأییدشده (خالی = بدون سقف)</label><input id="adminCap" type="number" min="1"><label>اطلاعیهٔ عمومی</label><textarea id="adminNotice" maxlength="1000" rows="2"></textarea><button class="chip" id="adminSave" type="button">ذخیره تنظیمات</button><p id="adminStatus" role="status"></p><h3>گزارش خطاها</h3><div id="adminReports"></div>`;ga.appendChild(adminExtras);
+async function loadAdminExtras(){const {data,error:e}=await client.rpc('fc_admin_info');if(e){$a('adminActivity').textContent='برای این امکانات، SQL مدیریت را اجرا کنید.';return;}$a('adminActivity').textContent='کاربران فعال در ۱۵ دقیقهٔ اخیر: '+data.active;$a('adminCap').value=data.max_users??'';$a('adminNotice').value=data.notice||'';const box=$a('adminReports');box.replaceChildren();for(const r of data.reports||[]){const p=document.createElement('p');p.textContent=r.created_at+' — '+r.message;box.append(p);}if(!box.childNodes.length)box.textContent='گزارشی نیست.';}
+$a('adminSave').onclick=async()=>{const v=$a('adminCap').value;if(v&&(!Number.isInteger(+v)||+v<1)){$a('adminStatus').textContent='سقف معتبر وارد کنید.';return;}const {error:e}=await client.rpc('fc_admin_config_set',{cap:v?+v:null,announcement:$a('adminNotice').value});$a('adminStatus').textContent=e?e.message:'ذخیره شد.';};
+const reportButton=document.createElement('button');reportButton.className='chip';reportButton.type='button';reportButton.textContent='گزارش خطا';$a('profileExtras').append(reportButton);
+reportButton.onclick=async()=>{const msg=prompt('شرح خطا را بدون اطلاعات شخصی بنویسید:');if(!msg)return;const {error:e}=await client.rpc('fc_report_error',{msg});alert(e?e.message:'گزارش ثبت شد.');};
 const manage=document.createElement('button');manage.id='manageAccess';manage.className='chip';manage.textContent='⚙ مدیریت دسترسی';manage.hidden=true;
 $a('accountOpen').after(manage);
-manage.onclick=async()=>{gate.style.display='grid';gf.hidden=true;gl.hidden=false;ga.hidden=false;gateMessage('پنل مدیر');await listAccess();};
+manage.onclick=async()=>{gate.style.display='grid';gf.hidden=true;gl.hidden=false;ga.hidden=false;gateMessage('پنل مدیر');await listAccess();await loadAdminExtras();};
 async function listAccess(){
  const list=$a('gateList');list.replaceChildren();const {data,error:e}=await client.rpc('fc_access_list');
  if(e){gateMessage('خطا در دریافت کاربران');return;}
  for(const r of data||[]){const line=document.createElement('p');line.textContent=r.email+' — '+r.status+' '; 
  for(const [label,status] of [['تأیید','approved'],['مسدود','blocked'],['در انتظار','pending']]){
  const b=document.createElement('button');b.className='chip';b.textContent=label;b.onclick=async()=>{const {error:e}=await client.rpc('fc_access_set',{target_id:r.id,new_status:status});if(e)gateMessage('خطا در تغییر دسترسی');else await listAccess();};line.appendChild(b);}
- list.appendChild(line);}
+ const notice=document.createElement('button');notice.type='button';notice.className='chip';notice.textContent='اطلاعیهٔ شخصی';notice.onclick=async()=>{const msg=prompt('متن اطلاعیه (خالی برای حذف):');if(msg===null)return;const {error:e}=await client.rpc('fc_notice_set',{target_id:r.id,msg});gateMessage(e?e.message:'اطلاعیه ذخیره شد.');};line.appendChild(notice);list.appendChild(line);}
 }
-$a('gateRefresh').onclick=listAccess;
+$a('gateRefresh').onclick=async()=>{await listAccess();await loadAdminExtras();};
 $a('gateClose').onclick=()=>{gate.style.display='none';};
 gl.onclick=async()=>{if(client){await client.auth.signOut();location.reload();}};
 gf.onsubmit=async e=>{e.preventDefault();await gateAuth(false);};
@@ -634,5 +669,40 @@ if(client){
  overview.before(nav);show('overview');
 })();
 </script>
+
+<style>
+#prefs{border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);width:min(440px,94vw);max-height:85vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}#prefs::backdrop{background:#0007}#prefs label{display:block;margin:12px 0 4px}#prefs select,#prefs input[type=range]{width:100%;padding:8px}#prefs .chips{justify-content:start}#noteArea{margin:12px 0}#noteArea textarea{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px;font:inherit}#card{min-height:var(--cardheight,220px);font-size:var(--cardfont,1rem)}#card .en,#card .fa{font-size:inherit}body.focus #studyMeta,body.focus #help,body.focus #rvMenu,body.focus #rvBox,body.focus #rvBtn,body.focus #rvFace,body.focus #rvScore,body.focus #rvTug,body.focus #rvDare,body.focus #title,body.focus .tabs,body.focus main>.sub,body.focus #vS>.chips,body.focus #desktopKeys,body.focus #syncStudy{display:none!important}body.focus #theme{display:block!important}body.focus main{padding-top:48px}#recordsBox{margin:12px 0;border:1px solid var(--border);border-radius:12px;padding:12px}.theme-ocean{--accent:#087eaa!important;--accent2:#18a6a0!important}.theme-rose{--accent:#be4679!important;--accent2:#e07754!important}.theme-forest{--accent:#27845e!important;--accent2:#68a846!important}
+</style>
+<dialog id="prefs" dir="rtl"><h2>⚙ تنظیمات</h2><label>حالت نمایش</label><select id="prefMode"><option value="system">همگام با سیستم</option><option value="light">روشن</option><option value="dark">تاریک</option></select><label>رنگ برنامه</label><select id="prefColor"><option value="">بنفش</option><option value="theme-ocean">اقیانوسی</option><option value="theme-rose">رز</option><option value="theme-forest">جنگلی</option></select><label>اندازهٔ نوشتهٔ کارت</label><input id="prefFont" type="range" min="80" max="160" step="10"><label>ارتفاع کارت</label><input id="prefHeight" type="range" min="160" max="440" step="20"><div class="chips"><button class="chip" id="focusBtn" type="button">حالت تمرکز</button><button class="chip" id="fullBtn" type="button">تمام‌صفحه</button></div><p class="sub">میان‌برها: ۱ تا ۴ پاسخ، Enter پرسش بعد، F یادداشت، M تلفظ، Esc خروج از تمرکز یا تمام‌صفحه. در آموزبرگ: فاصله برگرداندن، ← و → جابه‌جایی، K آشنا، S سخت.</p><button class="btn p" id="prefClose" type="button">بستن</button></dialog>
+<script>
+(function(){
+const el=id=>document.getElementById(id), root=document.documentElement;
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let pref=read('fc-ui-prefs',{mode:'system',color:'',font:100,height:220});
+function apply(){if(pref.mode==='system')root.removeAttribute('data-theme');else root.dataset.theme=pref.mode;['theme-ocean','theme-rose','theme-forest'].forEach(c=>root.classList.remove(c));if(pref.color)root.classList.add(pref.color);root.style.setProperty('--cardfont',pref.font+'%');root.style.setProperty('--cardheight',pref.height+'px');el('prefMode').value=pref.mode;el('prefColor').value=pref.color;el('prefFont').value=pref.font;el('prefHeight').value=pref.height;}
+apply();el('theme').onclick=()=>el('prefs').showModal();el('prefClose').onclick=()=>el('prefs').close();
+['prefMode','prefColor','prefFont','prefHeight'].forEach(id=>el(id).oninput=()=>{pref={mode:el('prefMode').value,color:el('prefColor').value,font:+el('prefFont').value,height:+el('prefHeight').value};write('fc-ui-prefs',pref);apply()});
+function focus(on){document.body.classList.toggle('focus',on);el('focusBtn').textContent=on?'خروج از تمرکز':'حالت تمرکز';}
+el('focusBtn').onclick=()=>{focus(!document.body.classList.contains('focus'));el('prefs').close()};
+el('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen();el('prefs').close()}catch{el('fullBtn').textContent='تمام‌صفحه در دسترس نیست'}};
+const note=document.createElement('div');note.id='noteArea';note.innerHTML='<button class="chip" id="noteToggle" type="button">📝 یادداشت واژه</button><div id="noteBody" hidden><textarea id="noteText" rows="3" placeholder="یادداشت شخصی این واژه…"></textarea><small id="noteStatus" role="status"></small></div>';el('card').after(note);
+function current(){const l=list();return l.length?cards[l[st.i]]?.q:null}
+let noteWord=null;function openNote(){const w=current();if(!w)return;noteWord=w;el('noteBody').hidden=false;el('noteText').value=read('fc-notes',{})[w]||'';el('noteText').focus()}
+el('noteToggle').onclick=()=>{if(!el('noteBody').hidden){el('noteBody').hidden=true;return}openNote()};
+el('noteText').oninput=()=>{if(!noteWord)return;const n=read('fc-notes',{});if(el('noteText').value.trim())n[noteWord]=el('noteText').value;else delete n[noteWord];write('fc-notes',n);el('noteStatus').textContent='ذخیره شد'};
+setInterval(()=>{if(!el('noteBody').hidden&&current()!==noteWord)el('noteBody').hidden=true},300);
+const records=document.createElement('div');records.id='recordsBox';el('pStats').parentElement.appendChild(records);
+const labels={mc:'چهارگزینه‌ای',learned:'آشناشده‌ها',rev:'برعکس',syn:'مترادف',sprint:'۶۰ ثانیه',wrong:'اشتباه‌ها',exam:'جامع'};
+function record(mode,value){const r=read('fc-records',{});if(value>(r[mode]||0)){r[mode]=value;write('fc-records',r)} }
+function draw(){const r=read('fc-records',{}), k=cards.filter(c=>known[c.q]).length, g=read('fc-goal',{}), remaining=cards.length-k, rate=g.n||0;records.replaceChildren();const h=document.createElement('b');h.textContent='🏆 بهترین رکورد آزمون‌ها';records.append(h);for(const [m,label] of Object.entries(labels)){const p=document.createElement('div');p.textContent=label+': '+(r[m]===undefined?'هنوز ثبت نشده':fa(r[m])+(m==='exam'?'٪':' درست'));records.append(p)}const p=document.createElement('p');p.textContent='⏳ زمان تقریبی اتمام: '+(remaining===0?'تمام شد':rate?'حدود '+fa(Math.ceil(remaining/rate))+' روز با سرعت امروز':'پس از شروع مطالعه برآورد می‌شود');records.append(p)}
+// Record completed attempts, without sending results to the creator.
+const oldEnd=endSprint;endSprint=function(){record('sprint',qz.score);return oldEnd()};
+const oldReport=report;report=function(){record('exam',Math.round(exam.ok/20*100));return oldReport()};
+const oldAnswer=answer;answer=function(ok,b){const before=qz.done;const ret=oldAnswer(ok,b);if(!before&&qz.done&&!['exam','sprint'].includes(qz.mode))record(qz.mode,qz.score);return ret};
+setInterval(()=>{if(st.view==='profile')draw()},2500);
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('prefs').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='Escape'){focus(false);return}if(st.view==='quiz'){const n=Number(e.key);if(n>=1&&n<=4&&!qz.done&&!qz.over&&el('opts').children[n-1]?.matches('button')){e.preventDefault();el('opts').children[n-1].click()}else if(e.key==='Enter'&&el('qnext').style.visibility==='visible'&&e.target.tagName!=='BUTTON'){e.preventDefault();el('qnext').click()}}else if(st.view==='study'&&e.target.tagName!=='BUTTON'){if(e.key.toLowerCase()==='f'){e.preventDefault();openNote()}if(e.key.toLowerCase()==='m'){e.preventDefault();el('say').click()}}});
+})();
+</script>
+
 </body>
 </html>
