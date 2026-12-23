@@ -93,6 +93,13 @@ main.shake{animation:shake .45s}
 #rvFace{font-size:1.5rem!important}#rvFace small{display:inline!important;margin-inline-start:6px}#rvScore{font-size:.85rem;margin-bottom:6px!important}#rvTug{margin-bottom:10px!important;height:8px!important}
 #rvMenu{text-align:center;font-size:.85rem;margin-bottom:8px}#rvMenu summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 [hidden]{display:none!important}
+
+/* Subtle visual refresh — v2.2 */
+:root{--bg1:#f3f5fc;--bg2:#f8f5fb;--accent:#5558cf;--accent2:#7962cf;--border:#e3e5ef;--shadow:0 4px 16px rgba(48,49,94,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#161827;--bg2:#201b2d;--surface:#222438;--border:#383a50;--shadow:0 4px 16px rgba(0,0,0,.2)}}
+:root[data-theme="dark"]{--bg1:#161827;--bg2:#201b2d;--surface:#222438;--border:#383a50;--shadow:0 4px 16px rgba(0,0,0,.2)}
+main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bottom:12px}.tabs{padding:3px;margin-bottom:12px;border-radius:13px}.tab{padding:8px 4px;font-size:.92rem}.chip{padding:5px 10px}.btn{box-shadow:none;border-radius:12px;padding:10px}.qbox,.face{border-width:1px;border-radius:18px}.qbox{padding:20px}.opt{border-width:1px;border-radius:12px;padding:10px}.row{margin-top:10px}.flip,.empty{height:240px}.face{box-shadow:var(--shadow)}.foot{margin-top:14px;padding-top:10px}.letters{gap:5px}.let{border-radius:9px}.profile-nav{gap:6px;margin:10px 0}#profileExtras>details{padding:12px}.en{font-size:1.8rem}
+@media(max-width:380px){.tab{font-size:.82rem}.btn{padding:8px 5px}.qbox{padding:14px}}
 </style>
 </head>
 <body>
@@ -165,7 +172,7 @@ main.shake{animation:shake .45s}
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p>
-<p>نسخه ۲.۱</p>
+<p>نسخه ۲.۲</p>
 </footer>
 </main>
 <div id="rvToast" role="status" hidden></div>
@@ -442,9 +449,7 @@ keys.forEach(function(k){var l=L[k],c=C[k],b=B[k];
 Object.keys(out).forEach(function(k){if(out[k]===undefined)delete out[k]});
 return out}
 function message(t){msg.textContent=t||'';}
-window.fcResult=async(kind,score,total)=>{const out=$a('resMsg');if(!client||!user){out.textContent='برای ثبت نتیجه، وارد حساب شوید.';return;}
- out.textContent='در حال ثبت نتیجه…';
- try{const {error:e}=await client.from('quiz_results').insert({kind,score,total});out.textContent=e?'نتیجه ثبت نشد.':'✓ نتیجه برای سازنده ثبت شد.';}catch(e){out.textContent='نتیجه ثبت نشد.';}};
+
 function getBase(uid){try{if(localStorage.getItem('fc-sync-uid')===uid)return JSON.parse(localStorage.getItem('fc-sync-base'))||{};}catch(e){}return {};}
 function setBase(uid,data){try{originalSet.call(localStorage,'fc-sync-uid',uid);originalSet.call(localStorage,'fc-sync-base',JSON.stringify(data));}catch(e){}}
 function error(e){message(e && e.message ? e.message : 'خطا در اتصال؛ دوباره تلاش کنید.');}
