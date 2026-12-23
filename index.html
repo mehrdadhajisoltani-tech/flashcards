@@ -881,7 +881,7 @@ var rb=el("button","rankBtn","🏆 تابلو رتبه‌بندی"),multi=el("bu
 $("modes").append(multi);$("modes").after(rb,box);
 function tab(t){v.classList.toggle("tq",t===tq);v.classList.toggle("tr",t===tr);v.classList.toggle("noq",t!==tq);
 [tq,tr].forEach(function(x){x.setAttribute("aria-selected",String(x===t))});box.hidden=true;}
-tq.onclick=function(){tab(tq)};
+tq.onclick=function(){tab(tq)};tr.onclick=function(){tab(tr)};
 function draw(){var p=get(),t=total(p),next=RANKS.filter(function(r){return r[0]>t})[0],ul=el("ul"),ol=el("ol"),note=el("p","","");
 Object.keys(SEC).forEach(function(k){ul.append(row(SEC[k][0]+" (هر "+(k==="duel"?"برد ":"پاسخ درست ")+fa(SEC[k][1])+")",fa(+p[k]||0)))});
 box.replaceChildren(el("h3","",rank(t)),el("p","","امتیاز کل: "+fa(t)+(next?" · "+fa(next[0]-t)+" امتیاز تا "+next[1]:"")),ul,el("h3","","جدول همگانی"),note,ol);
@@ -901,9 +901,8 @@ var sec=Math.ceil((Date.now()-t0)/1000);if(sec>=4&&sec!==tk){tk=sec;fcTick()}if(
 })();
 </script>
 <style>
-#fxTop{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
-#fxTop button,#dyOpen,.fx button{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
-#dyOpen{width:100%;margin-bottom:8px;border:2px solid var(--accent)}#vQ:not(.tq) #dyOpen,#vQ:not(.tq) #lives{display:none}#lives{text-align:center;margin:0}
+.fx button{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+#vQ:not(.tq) #lives{display:none}#lives{text-align:center;margin:0}
 .fx{width:min(420px,94vw);max-height:90vh;overflow:auto;border-radius:18px;border:2px solid var(--accent);background:var(--surface);color:var(--text);text-align:center;padding:18px}.fx::backdrop{background:#0008}
 .fx button{width:100%;margin-top:8px}.fx button.ok{background:#15803d;color:#fff}.fx button.no{background:#b91c1c;color:#fff}.fx canvas{max-width:100%;border-radius:12px}
 </style>
@@ -918,21 +917,21 @@ function dialog(label){var d=el("dialog");d.className="fx";d.dir="rtl";d.setAttr
 /* sound, vibration */
 var mute=load("fc-mute",false),ac;
 function beep(f,s){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+s)}catch(e){}}
-function feel(ok){beep(ok?880:200,ok?.12:.3);if(!mute&&navigator.vibrate)navigator.vibrate(ok?30:[80,60,80])}
+function feel(ok){beep(ok?880:200,ok?.12:.3);if(vib&&navigator.vibrate)navigator.vibrate(ok?30:[80,60,80])}
 window.fcTick=function(){beep(1200,.04)};
-/* day streak */
-var top=el("div","fxTop"),days=el("span"),mb=el("button");top.append(days,mb);v.prepend(top);
-function streak(){var d=load("fc-days",{}),n=d.last===day()||d.last===day(1)?d.n:0;days.textContent="🔥 زنجیرهٔ روزها: "+fa(n)}
-function touch(){var d=load("fc-days",{});if(d.last!==day()){save("fc-days",{last:day(),n:d.last===day(1)?d.n+1:1});streak()}}
-function sound(){mb.textContent=mute?"🔇 صدا خاموش":"🔊 صدا روشن"}
-mb.onclick=function(){mute=!mute;save("fc-mute",mute);sound()};streak();sound();
+/* sound and vibration settings */
+var vib=load("fc-vib",true),box=$("prefs"),h=el("div");
+function opt(label,on,set){var l=el("label"),c=el("input");c.type="checkbox";c.checked=on;c.onchange=function(){set(c.checked)};l.style.display="block";l.append(c," "+label);h.append(l)}
+opt("🔊 صدا",!mute,function(x){mute=!x;save("fc-mute",mute)});
+opt("📳 لرزش",vib,function(x){vib=x;save("fc-vib",x)});
+if(box)box.insertBefore(h,box.lastElementChild);
 /* three lives */
 var hearts=3,lv=el("p","lives");$("chTimeBox").before(lv);
 function showLives(){lv.textContent=qz.mode==="fast"?"❤️".repeat(hearts)+"🖤".repeat(3-hearts)+" · رکورد: "+fa(load("fc-fastrec",0)):""}
 var right=0;
 $("qm").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;qz.over=false;hearts=3;right=0;$("qnext").textContent="پرسش پس";setTimeout(showLives)},true);
 var nx=$("qnext").onclick;$("qnext").onclick=function(e){if(qz.mode==="fast"&&qz.over)$("qm").querySelector('[data-m="fast"]').click();else nx.call(this,e)};
-window.fcAns=function(ok){feel(ok);touch();if(ok)fcPts(qz.mode);if(qz.mode!=="fast")return;
+window.fcAns=function(ok){feel(ok);if(ok)fcPts(qz.mode);if(qz.mode!=="fast")return;
 if(ok)right++;else hearts--;
 if(!hearts){qz.over=true;var rec=right>load("fc-fastrec",0);if(rec)save("fc-fastrec",right);setTimeout(function(){$("resMsg").textContent="💔 پایان بازی: "+fa(right)+" پاسخ درست"+(rec?" · 🎉 رکورد تازه!":"");$("qnext").textContent="بازی دوباره"})}
 showLives()};
@@ -945,23 +944,6 @@ window.fcRankUp=function(name,pts){var c=el("canvas"),x;c.width=c.height=600;x=c
 var sh=el("button","","📤 اشتراک کارت"),cl=el("button","","ادامه");cl.onclick=function(){up.close()};
 sh.onclick=function(){c.toBlob(function(b){var f=new File([b],"rank.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else{var a=el("a");a.href=URL.createObjectURL(b);a.download="rank.png";a.click()}})};
 up.replaceChildren(c,sh,cl);if(!up.open)up.showModal();beep(660,.15);setTimeout(function(){beep(990,.3)},160)};
-/* daily challenge */
-var dy=dialog("چالش روزانه"),db=el("button","dyOpen","📅 چالش روزانه");$("qm").before(db);
-function questions(){var h=0,key=day();for(var i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
-function rnd(){h=(h*1664525+1013904223)>>>0;return h/4294967296}
-function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(rnd()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
-var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,10).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,r:c.a,o:mix(o)}})}
-function closer(){var b=el("button","","بستن");b.onclick=function(){dy.close()};return b}
-function result(){var d=load("fc-daily",{}),note=el("p"),ol=el("div");dy.replaceChildren(el("h2","","📅 چالش امروز"),el("h3","","امتیاز تو: "+fa(d.score)),note,ol,closer());
-var c=window.fcClient;if(!c){note.textContent="جدول امروز در دسترس نیست.";return}
-c.rpc("fc_daily_board",{p_day:d.date,p_score:d.score,p_name:($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}).then(function(r){if(r.error){note.textContent=r.error.code==="PGRST202"?"جدول روزانه هنوز فعال نشده است.":"دریافت جدول ناموفق بود.";return}
-note.textContent="جدول امروز (برای ثبت، وارد حساب شو)";(r.data||[]).forEach(function(x){ol.append(el("p","",fa(x.pos)+". "+x.name+" · "+fa(x.score)))})})}
-db.onclick=function(){dy.showModal();var d=load("fc-daily",{});if(d.date===day()){result();return}
-var date=day(),qs=questions(),i=0,sc=0;save("fc-daily",{date:date,score:0});
-function show(){if(i>=qs.length){touch();result();return}var q=qs[i],t0=Date.now(),done=false;
-dy.replaceChildren(el("p","","پرسش "+fa(i+1)+" از "+fa(qs.length)),el("h2","",q.q));
-q.o.forEach(function(o){var b=el("button","",o);b.onclick=function(){if(done)return;done=true;var ok=o===q.r;if(ok){sc+=10+Math.max(0,5-Math.floor((Date.now()-t0)/2000));b.className="ok"}else b.className="no";feel(ok);save("fc-daily",{date:date,score:sc});i++;setTimeout(function(){if(dy.open)show()},700)};dy.append(b)});dy.append(closer())}
-show()};
 })();
 </script>
 </body>
