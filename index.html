@@ -86,7 +86,6 @@ main.shake{animation:shake .45s}
 :root.arena.arena{--bg1:#14061f;--bg2:#2a0a2e;--surface:#241238;--text:#fff4ff;--muted:#c9a8d8;--accent:#d6247f;--accent2:#7c3aed;--ok:#15803d;--bad:#dc2626;--border:#6b2a7a}
 #chBtn{display:block;width:100%;margin:14px 0 8px;padding:16px;font:inherit;font-size:1.15rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#b91c1c,#c2410c,#b91c1c);border:2px solid #f59e0b;border-radius:99px;cursor:pointer}#chBtn[aria-pressed="true"]{background:#1b2238;color:#ffd28a}
 .chTime{height:6px;background:#4a5270;border-radius:9px;margin:4px 0;overflow:hidden}.chTime i{display:block;height:100%;width:0;background:#f97316}
-.chPow{display:flex;gap:8px;margin:6px 0}.chPow button{flex:1;font:inherit;padding:8px;background:none;color:#f4efe2;border:1px solid #b99a5b;border-radius:10px;cursor:pointer}.chPow button[aria-pressed="true"]{background:#c2410c;border-color:#f59e0b}.chPow button:disabled{opacity:.4}
 #ch{background:#1b2238;color:#f4efe2;border:1px solid #b99a5b;border-radius:8px;padding:6px 12px;margin-bottom:8px;text-align:center;font-size:.78rem}
 .chTop{display:flex;align-items:center;gap:10px}.chTop b{font-size:1.15rem;color:#d8bd82}
 .chLine{flex:1;height:2px;background:#4a5270}.chLine i{display:block;height:100%;width:50%;background:#d8bd82;transition:width .4s}
@@ -189,6 +188,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
+<div class="chTime" id="chTimeBox" aria-hidden="true" hidden><i id="chTimer"></i></div>
 <div class="qbox"><div id="qword" class="qw" dir="auto"></div><div id="qph" class="ph" dir="ltr"></div></div>
 <div id="opts"></div>
 <div class="meta"><span id="qs"></span><span id="tm"></span></div>
@@ -198,10 +198,8 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <button type="button" id="chBtn" aria-pressed="false">🔥 رقابت تک‌نفره</button>
 <section id="ch" hidden aria-label="رقابت تک‌نفره">
 <div class="chTop"><span>شما <b id="chYou"></b></span><span class="chLine"><i id="chFill"></i></span><span><b id="chFoe"></b> حریف</span></div>
-<div class="chTime" aria-hidden="true"><i id="chTimer"></i></div>
 <p id="chCombo"></p><p id="chInfo"></p><p id="chMsg" role="status"></p>
-<div class="chPow"><button type="button" id="chDbl" aria-pressed="false">🎲 دوبل یا هیچ</button><button type="button" id="chShield" aria-pressed="false">🛡 سپر</button></div>
-<div class="chBtns"><button type="button" id="chHalf">حذف دو گزینه</button><button type="button" id="chShare">اشتراک نتیجه</button><button type="button" id="chReset">آغاز دوباره</button></div>
+<div class="chBtns"><button type="button" id="chShare">اشتراک نتیجه</button><button type="button" id="chReset">آغاز دوباره</button></div>
 <div id="lb">
 <h3>🏆 برترین رکوردداران</h3>
 <p id="lbMe" role="status"></p>
@@ -421,25 +419,22 @@ $("rvLater").onclick=function(){$("rvModal").hidden=true};
 var chOn=false,chS={y:0,f:0,w:0,l:0},chUsed=false;
 try{var cs=JSON.parse(localStorage.getItem("fc-challenge"));if(cs)chS={y:+cs.y||0,f:+cs.f||0,w:+cs.w||0,l:+cs.l||0}}catch(e){}
 function chRank(){return chS.w>=10?"مستشار":chS.w>=5?"قاضی":chS.w>=2?"وکیل":"کارآموز"}
-function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۱۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();$("chHalf").disabled=chUsed;chPowers();try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
-var chCombo=0,chT0=0,chDbl=false,chSh=false,chDblUsed=false,chShUsed=false;
-function chPowers(){[["chDbl",chDbl,chDblUsed],["chShield",chSh,chShUsed]].forEach(function(p){var b=$(p[0]);b.setAttribute("aria-pressed",String(p[1]));b.disabled=p[2]&&!p[1]});$("chCombo").textContent=chCombo>=3?"🔥 آتشین! "+fa(chCombo)+" درست پیاپی، امتیازها دوبرابر":chCombo?"زنجیرهٔ درست: "+fa(chCombo):"زیر ۵ ثانیه پاسخ بده تا یک امتیاز جایزه بگیری"}
+function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۱۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();chPowers();try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
+var chCombo=0,chT0=0;
+function chPowers(){$("chCombo").textContent=chCombo>=3?"🔥 آتشین! "+fa(chCombo)+" درست پیاپی، امتیازها دوبرابر":chCombo?"زنجیرهٔ درست: "+fa(chCombo):"۵ ثانیه وقت داری · پاسخ درست زیر ۲ ثانیه یک امتیاز جایزه دارد"}
 function chClock(){var e=$("chTimer");e.style.transition="none";e.style.width="100%";void e.offsetWidth;chT0=Date.now();e.style.transition="width 5s linear";e.style.width="0"}
 function chStop(){var e=$("chTimer"),w=getComputedStyle(e).width;e.style.transition="none";e.style.width=w}
-function chNewRound(){chUsed=chDbl=chSh=chDblUsed=chShUsed=false}
+setInterval(function(){if(!chOn||qz.done||qz.over||!qz.cur)return;if(st.view!=="quiz"||document.hidden||document.querySelector("dialog[open]")){chClock();return}if(Date.now()-chT0>=5000){answer(false,null);$("chMsg").textContent="⏰ وقت تمام شد. "+$("chMsg").textContent}},100);
 new MutationObserver(function(){if(chOn&&!qz.done)chClock()}).observe($("opts"),{childList:true});
-$("chDbl").onclick=function(){if(qz.done||qz.over||chDblUsed)return;chDbl=chDblUsed=true;chPowers()};
-$("chShield").onclick=function(){if(qz.done||qz.over||chShUsed)return;chSh=chShUsed=true;chPowers()};
-function chAnswer(ok){var m="",p=1,fast=Date.now()-chT0<5000;chStop();
-if(ok){chCombo++;if(chCombo>=3)p=2;if(chDbl)p*=2;if(fast)p++;chS.y+=p;if(p>1)m="+"+fa(p)+" امتیاز"+(fast?" ⚡":"")}
-else{chCombo=0;if(chSh){chSh=false;m="🛡 سپر نجاتت داد."}else chS.f+=chDbl?2:1}
-chDbl=false;if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0;chNewRound()}$("chMsg").textContent=m;chDraw()}
-function chSet(on){chOn=on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw();if(!qz.done)chClock()}}
+function chAnswer(ok){var m="",p=1,fast=Date.now()-chT0<2000;chStop();
+if(ok){chCombo++;if(chCombo>=3)p=2;if(fast)p++;chS.y+=p;if(p>1)m="+"+fa(p)+" امتیاز"+(fast?" ⚡":"")}
+else{chCombo=0;chS.f++}
+if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0}$("chMsg").textContent=m;chDraw()}
+function chSet(on){chOn=on;$("chTimeBox").hidden=!on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw();if(!qz.done)chClock()}}
 $("chBtn").onclick=function(){chSet(!chOn)};
 $("rvBtn").addEventListener("click",function(){if(rvOn&&chOn)chSet(false)});
-$("chHalf").onclick=function(){if(!qz.cur||qz.done||qz.over)return;var n=0;Array.prototype.forEach.call($("opts").children,function(b,i){if(n<2&&qz.cur.opts[i]!==qz.cur.right){b.style.visibility="hidden";n++}});chUsed=true;this.disabled=true};
 $("chShare").onclick=function(){var t="رقابت تک‌نفرهٔ واژگان حقوقی\nدورهای برده: "+fa(chS.w)+"\nدورهای باخته: "+fa(chS.l)+"\nرتبه: "+chRank();if(navigator.share)navigator.share({text:t}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(location.origin+location.pathname)+"&text="+encodeURIComponent(t))};
-var chT;$("chReset").onclick=function(){var b=this;if(!b.dataset.s){b.dataset.s=1;b.textContent="برای تأیید دوباره بزنید";chT=setTimeout(function(){delete b.dataset.s;b.textContent="آغاز دوباره"},3000);return}clearTimeout(chT);delete b.dataset.s;b.textContent="آغاز دوباره";chS={y:0,f:0,w:0,l:0};chCombo=0;chNewRound();$("chMsg").textContent="";chDraw()};
+var chT;$("chReset").onclick=function(){var b=this;if(!b.dataset.s){b.dataset.s=1;b.textContent="برای تأیید دوباره بزنید";chT=setTimeout(function(){delete b.dataset.s;b.textContent="آغاز دوباره"},3000);return}clearTimeout(chT);delete b.dataset.s;b.textContent="آغاز دوباره";chS={y:0,f:0,w:0,l:0};chCombo=0;$("chMsg").textContent="";chDraw()};
 $("secA").onclick=function(){view("study");window.scrollTo({top:0,behavior:"smooth"})};
 $("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
 $("cOnly").onclick=function(){st.only=!st.only;st.i=0;st.flip=false;chips();refresh()};
@@ -790,6 +785,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 #duel button,#duel input{font:inherit;width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
 #duel button{cursor:pointer}#duel button:disabled{cursor:default}
 #duel #duOpts button.ok{background:#15803d;color:#fff}#duel #duOpts button.no{background:#b91c1c;color:#fff}
+#duReact:not([hidden]){display:flex;gap:6px}#duLive{min-height:1.5em;font-weight:700}
 #duQ{font-size:1.4rem;font-weight:700;margin:10px 0}
 </style>
 <dialog id="duel" dir="rtl" aria-label="رقابت دونفره">
@@ -798,28 +794,30 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 <input id="duCode" dir="ltr" maxlength="5" placeholder="کد اتاق" aria-label="کد اتاق"><button type="button" id="duJoin">پیوستن</button></div>
 <p id="duMsg" role="status"></p>
 <button type="button" id="duInvite" hidden>📤 ارسال دعوت</button>
-<p id="duScore"></p><div id="duQ" dir="auto"></div><div id="duOpts"></div>
+<p id="duScore"></p><div class="chTime" id="duTug" hidden><i></i></div><div class="chTime"><i id="duBar"></i></div><p id="duLive" role="status"></p><div id="duQ" dir="auto"></div><div id="duOpts"></div>
+<div id="duReact" hidden><button type="button">🔥</button><button type="button">😂</button><button type="button">👏</button><button type="button">😱</button></div>
 <button type="button" id="duAgain" hidden>دوباره</button>
 <button type="button" id="duClose">خروج</button>
 </dialog>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},N=10,ch=null,host,code,me,foe,qs,i,sc,fsc,mine,theirs,t0,timer,wait,playing;
+var $=function(i){return document.getElementById(i)},N=10,ch=null,host,code,me,foe,qs,i,sc,fsc,mine,theirs,t0,timer,wait,playing,row3=0;
+function bar(sec){var e=$("duBar");e.style.transition="none";e.style.width=sec?"100%":"0";if(sec){void e.offsetWidth;e.style.transition="width "+sec+"s linear";e.style.width="0"}}
 var open=document.createElement("button");open.type="button";open.id="duOpen";open.textContent="⚔️ رقابت دونفره";var row=document.createElement("div");row.id="modes";$("chBtn").before(row);row.append($("chBtn"),open);
 function msg(t){$("duMsg").textContent=t}
 function name(){return($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}
 function send(e,p){if(ch)ch.send({type:"broadcast",event:e,payload:p||{}})}
-function clear(){clearTimeout(timer);$("duOpts").replaceChildren();$("duQ").textContent=""}
-function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
+function clear(){clearTimeout(timer);bar(0);$("duLive").textContent="";$("duOpts").replaceChildren();$("duQ").textContent=""}
+function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duTug").hidden=$("duReact").hidden=true;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
 function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[j];a[j]=x}return a}
 function make(){var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,N).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,o:mix(o),r:c.a}})}
-function board(){$("duScore").textContent=name()+": "+fa(sc)+" ⚔️ "+foe.name+": "+fa(fsc)}
-function begin(list){qs=list;sc=fsc=0;playing=true;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
+function board(){$("duScore").textContent=name()+": "+fa(sc)+" ⚔️ "+foe.name+": "+fa(fsc);$("duTug").firstChild.style.width=(sc+fsc?sc/(sc+fsc)*100:50)+"%"}
+function begin(list){qs=list;sc=fsc=row3=0;playing=true;$("duTug").hidden=$("duReact").hidden=false;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
 function start(){begin(make());send("start",{to:foe.id,hid:me,name:name(),qs:qs});show(0)}
-function show(n){i=n;mine=theirs=false;clear();msg("پرسش "+fa(n+1)+" از "+fa(N)+" · ۱۵ ثانیه");var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();
+function show(n){i=n;mine=theirs=false;clear();msg("پرسش "+fa(n+1)+" از "+fa(N)+" · ۱۵ ثانیه"+(n===N-1?" · 💥 پرسش طلایی: امتیاز دوبرابر":""));bar(15);var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();
 q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=function(){answer(o,b)};$("duOpts").appendChild(b)});
 if(host){send("q",{n:n});timer=setTimeout(next,15500)}else timer=setTimeout(function(){answer(null)},15000)}
-function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?10+Math.max(0,Math.ceil((10000-(Date.now()-t0))/2000)):0;sc+=p;
+function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?10+Math.max(0,Math.ceil((10000-(Date.now()-t0))/2000)):0;row3=ok?row3+1:0;if(row3>=3)p+=5;if(i===N-1)p*=2;sc+=p;$("duLive").textContent=(ok?"+"+fa(p)+" امتیاز":"امتیازی نگرفتی")+(row3>=3?" · 🔥 آتشین!":"");
 Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if(x.textContent===q.r)x.className="ok"});if(b&&!ok)b.className="no";
 board();send("ans",{n:i,sc:sc});msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
@@ -835,8 +833,9 @@ on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.i
 on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs)});
 on("full",function(p){if(p.to===me){leave();msg("این اتاق پر است.")}});
 on("q",function(p){if(!host&&playing){if(!mine&&p.n>0)answer(null);show(p.n)}});
-on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;board();if(p.n===i){theirs=true;check()}});
+on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;board();if(p.n===i){theirs=true;if(!mine)$("duLive").textContent="⚡ حریف پاسخ داد، عجله کن!";check()}});
 on("end",function(p){if(!host&&playing){fsc=+p.sc||0;end()}});
+on("emo",function(p){if(foe)$("duLive").textContent=foe.name+": "+String(p.e).slice(0,4)});
 on("bye",gone);
 ch.on("presence",{event:"leave"},function(e){if(foe&&(host?e.key===foe.id:e.key===foe.key))gone()});
 ch.on("presence",{event:"join"},function(e){if(!host&&foe&&e.newPresences[0]&&e.newPresences[0].host)foe.key=e.key});
@@ -848,6 +847,7 @@ open.onclick=function(){$("duel").showModal()};
 $("duHost").onclick=function(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";for(var k=0;k<5;k++)c+=a[Math.floor(Math.random()*a.length)];connect(c,true)};
 $("duJoin").onclick=function(){var c=$("duCode").value.trim().toUpperCase();if(c.length!==5){msg("کد ۵ نویسه‌ای را وارد کن.");return}connect(c,false)};
 $("duInvite").onclick=function(){var u=location.origin+location.pathname+"?duel="+code,t="بیا رقابت دونفرهٔ واژگان حقوقی! کد اتاق: "+code;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else navigator.clipboard.writeText(t+"\n"+u).then(function(){msg("دعوت کپی شد. کد: "+code)},function(){msg("کد اتاق: "+code)})};
+var lastEmo=0;Array.prototype.forEach.call($("duReact").children,function(b){b.onclick=function(){if(foe&&Date.now()-lastEmo>1500){lastEmo=Date.now();send("emo",{e:b.textContent})}}});
 $("duAgain").onclick=function(){if(foe)start()};
 $("duClose").onclick=function(){$("duel").close()};
 $("duel").addEventListener("close",leave);
