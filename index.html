@@ -504,7 +504,63 @@ if(client)client.auth.onAuthStateChange(event=>{if(event!=='PASSWORD_RECOVERY'||
  msg.before(f);view('profile');
  f.onsubmit=ev=>{ev.preventDefault();run(async()=>{const {error:e}=await client.auth.updateUser({password:f.querySelector('input').value});if(e)throw e;f.remove();message('رمز عوض شد.');});};
 });
+
+// Access control: the database is the authority; the overlay is only a UI.
+const gate=document.createElement('div');
+gate.id='accessGate';gate.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#f4f4fa;color:#202034;display:grid;place-items:center;overflow:auto;padding:16px;box-sizing:border-box;font-family:Vazirmatn,sans-serif';
+gate.innerHTML=`<div style="background:white;border-radius:20px;padding:22px;width:min(420px,100%);box-sizing:border-box;box-shadow:0 8px 32px #0002" dir="rtl">
+<h2>ورود به واژگان حقوقی</h2><p id="gateMsg">در حال بررسی دسترسی…</p>
+<form id="gateForm"><label>ایمیل</label><input id="gateEmail" type="email" required dir="ltr" style="width:100%;padding:10px;box-sizing:border-box"><label>رمز عبور</label><input id="gatePass" type="password" minlength="6" required dir="ltr" style="width:100%;padding:10px;box-sizing:border-box"><p><button class="btn p" type="submit">ورود</button> <button class="chip" type="button" id="gateSignup">ثبت‌نام</button></p></form>
+<button class="chip" id="gateLogout" hidden>خروج</button>
+<div id="gateAdmin" hidden><h3>مدیریت دسترسی</h3><button class="chip" id="gateClose">بازگشت به برنامه</button><button class="chip" id="gateRefresh">به‌روزرسانی</button><div id="gateList"></div></div></div>`;
+document.body.appendChild(gate);
+const gm=$a('gateMsg'), gf=$a('gateForm'), gl=$a('gateLogout'), ga=$a('gateAdmin');
+let gateVersion=0;
+function gateMessage(t){gm.textContent=t;}
+async function accessCheck(u){
+ const v=++gateVersion;
+ gate.style.display='grid';ga.hidden=true;const mb=$a('manageAccess');if(mb)mb.hidden=true;gf.hidden=!!u;gl.hidden=!u;
+ if(!u){gateMessage('برای استفاده وارد شوید یا درخواست ثبت‌نام بدهید.');return false;}
+ if(!client){gateMessage('اتصال به سرویس برقرار نشد.');return false;}
+ gateMessage('در حال بررسی دسترسی…');
+ const {data,error:e}=await client.rpc('fc_access_status');
+ if(v!==gateVersion)return false;
+ if(e){gateMessage('بررسی دسترسی ناموفق بود. صفحه را تازه کنید.');return false;}
+ if(data?.status!=='approved'){gateMessage(data?.status==='blocked'?'دسترسی شما مسدود شده است.':'در انتظار تأیید مدیر هستید. پس از تأیید صفحه را تازه کنید.');return false;}
+ gate.style.display='none';
+ if(data.is_admin){const b=$a('manageAccess');if(b)b.hidden=false;}
+ return true;
+}
+const manage=document.createElement('button');manage.id='manageAccess';manage.className='chip';manage.textContent='⚙ مدیریت دسترسی';manage.hidden=true;
+$a('accountOpen').after(manage);
+manage.onclick=async()=>{gate.style.display='grid';gf.hidden=true;gl.hidden=false;ga.hidden=false;gateMessage('پنل مدیر');await listAccess();};
+async function listAccess(){
+ const list=$a('gateList');list.replaceChildren();const {data,error:e}=await client.rpc('fc_access_list');
+ if(e){gateMessage('خطا در دریافت کاربران');return;}
+ for(const r of data||[]){const line=document.createElement('p');line.textContent=r.email+' — '+r.status+' '; 
+ for(const [label,status] of [['تأیید','approved'],['مسدود','blocked'],['در انتظار','pending']]){
+ const b=document.createElement('button');b.className='chip';b.textContent=label;b.onclick=async()=>{const {error:e}=await client.rpc('fc_access_set',{target_id:r.id,new_status:status});if(e)gateMessage('خطا در تغییر دسترسی');else await listAccess();};line.appendChild(b);}
+ list.appendChild(line);}
+}
+$a('gateRefresh').onclick=listAccess;
+$a('gateClose').onclick=()=>{gate.style.display='none';};
+gl.onclick=async()=>{if(client){await client.auth.signOut();location.reload();}};
+gf.onsubmit=async e=>{e.preventDefault();await gateAuth(false);};
+$a('gateSignup').onclick=async()=>{if(gf.reportValidity())await gateAuth(true);};
+async function gateAuth(signup){
+ if(!client){gateMessage('اتصال برقرار نشد.');return;}
+ const email=$a('gateEmail').value.trim(),password=$a('gatePass').value;
+ gateMessage('در حال انجام…');
+ const {data,error:e}=signup?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
+ if(e){gateMessage(e.message);return;}
+ $a('gatePass').value='';
+ if(signup&&!data.session)gateMessage('لینک تأیید را در ایمیل بررسی کنید؛ سپس منتظر تأیید مدیر بمانید.');
+}
+
 async function showUser(u){
+ if(!await accessCheck(u))return;
+ if(!u)return;
+
  user=u||null;
  $a('accountForm').hidden=!!user;
  $a('profileForm').hidden=true;
