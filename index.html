@@ -213,7 +213,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p>
-<p>نسخه ۲.۲</p>
+<p>نسخه ۳.۰</p>
 </footer>
 </main>
 <div id="rvToast" role="status" hidden></div>
@@ -946,5 +946,36 @@ sh.onclick=function(){c.toBlob(function(b){var f=new File([b],"rank.png",{type:"
 up.replaceChildren(c,sh,cl);if(!up.open)up.showModal();beep(660,.15);setTimeout(function(){beep(990,.3)},160)};
 })();
 </script>
+
+<style>
+@keyframes fxShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes fxPop{0%{transform:scale(.4) rotate(-18deg);opacity:0}65%{transform:scale(1.16) rotate(5deg)}100%{transform:scale(1);opacity:1}}
+@keyframes fxFloat{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-42px);opacity:0}}
+@keyframes fxFall{to{transform:translate(var(--dx),105vh) rotate(720deg);opacity:0}}
+@keyframes fxFire{0%,100%{box-shadow:0 0 5px #f97316}50%{box-shadow:0 0 24px #ef4444,0 0 8px #fbbf24}}
+.fx-shake{animation:fxShake .36s ease-in-out!important}.fx-pop{animation:fxPop .5s ease both}.fx-fire{animation:fxFire .8s ease-in-out 3;border-radius:16px}
+#fxLayer{position:fixed;inset:0;pointer-events:none;z-index:2147483646;overflow:hidden}#fxLayer i{position:absolute;top:-15px;width:9px;height:14px;animation:fxFall 2.4s ease-in forwards}
+#fxToast{position:fixed;bottom:18%;left:50%;transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:#242033;color:white;padding:10px 20px;border-radius:30px;font-weight:bold;box-shadow:0 4px 20px #0005}
+#fxRankBadge{padding:14px;margin:10px 0;border:1px solid var(--rankcolor,#64748b);border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--rankcolor,#64748b) 22%,transparent),transparent);text-align:center;transition:background .3s}
+#fxRankBadge strong{display:block;font-size:1.15em}#fxRankBadge small{opacity:.8}
+@media(prefers-reduced-motion:reduce){.fx-shake,.fx-pop,.fx-fire,#fxLayer i,#fxToast{animation:none!important}#fxLayer{display:none}}
+</style>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)}, reduced=window.matchMedia('(prefers-reduced-motion: reduce)'), layer=document.createElement('div');layer.id='fxLayer';layer.setAttribute('aria-hidden','true');document.body.append(layer);
+function pulse(el,cls){if(!el||reduced.matches)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(function(){el.classList.remove(cls)},2600)}
+function confetti(){if(reduced.matches)return;var colors=['#fbbf24','#a855f7','#22c55e','#38bdf8','#f43f5e'];for(var i=0;i<65;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=colors[i%5];e.style.setProperty('--dx',(Math.random()*180-90)+'px');e.style.animationDelay=Math.random()*.6+'s';layer.append(e);setTimeout(function(){e.remove()},3300)}}
+var toastTimer;function toast(t){var e=$('fxToast');if(!e){e=document.createElement('div');e.id='fxToast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.style.animation='none';void e.offsetWidth;if(!reduced.matches)e.style.animation='fxFloat 1.15s ease forwards';clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.remove()},1200)}
+var ranks=[[0,'🌱 نوآموز','#64748b'],[50,'📘 کارآموز','#3b82f6'],[150,'🎓 دانش‌پژوه','#06b6d4'],[400,'⚖️ کارشناس','#8b5cf6'],[1000,'🏅 استاد','#eab308'],[2500,'👑 علّامه','#f59e0b']];
+function points(){try{var p=JSON.parse(localStorage.getItem('fc-points'))||{};return Object.keys(p).reduce(function(a,k){return a+(Number(p[k])||0)},0)}catch(e){return 0}}
+function rank(t){return ranks.filter(function(r){return t>=r[0]}).pop()||ranks[0]}
+function profile(){var t=points(),r=rank(t),next=ranks.find(function(x){return x[0]>t}),e=$('fxRankBadge');if(!e){e=document.createElement('div');e.id='fxRankBadge';var p=$('pIdentity');if(!p)return;p.after(e)}e.style.setProperty('--rankcolor',r[2]);e.replaceChildren();var a=document.createElement('strong');a.textContent=r[1];var b=document.createElement('small');b.textContent=fa(t)+' امتیاز'+(next?' · '+fa(next[0]-t)+' تا رتبهٔ بعد':' · بالاترین رتبه');e.append(a,b)}
+var oldPts=window.fcPts;if(oldPts)window.fcPts=function(k,n){var before=points();var ret=oldPts.apply(this,arguments),after=points();if(after>before){toast('+'+fa(after-before)+' امتیاز');profile();if(rank(after)[0]>rank(before)[0])confetti()}return ret};
+var oldAns=window.fcAns;if(oldAns)window.fcAns=function(ok){var ret=oldAns.apply(this,arguments);if(!ok){pulse($('opts'),'fx-shake');pulse($('card'),'fx-shake')}else if(qz.streak>=2){pulse($('opts'),'fx-fire');toast('🔥 '+fa(qz.streak+1)+' پاسخ پیاپی')}return ret};
+var medals=$('medals');if(medals){var seen=new Set(Array.from(medals.querySelectorAll('.chip.on')).map(function(e){return e.textContent.trim()}));new MutationObserver(function(){medals.querySelectorAll('.chip.on').forEach(function(e){var name=e.textContent.trim();if(!seen.has(name)){seen.add(name);pulse(e,'fx-pop');toast('🏅 مدال تازه: '+name)}})}).observe(medals,{childList:true,subtree:true})}
+profile();
+})();
+</script>
+
 </body>
 </html>
