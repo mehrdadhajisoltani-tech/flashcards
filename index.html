@@ -66,18 +66,25 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 .foot a{display:block;text-decoration:none;font-size:.95rem;margin-bottom:12px}.foot p{margin:2px 0}
 #help{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:.85rem}
 #help summary{cursor:pointer;font-weight:600}#help h3{font-size:.95rem;margin:12px 0 4px}#help ul{margin:0;padding-inline-start:18px}
+.trio .btn{padding:10px 6px;font-size:.8rem}
+#rvBtn:not([hidden]){display:block;margin:0 auto 10px}#rvBtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#rvScore{text-align:center;font-weight:800;margin-bottom:10px}
+#rvToast{position:fixed;left:16px;right:16px;bottom:0;margin:0 auto calc(16px + env(safe-area-inset-bottom,0px));max-width:520px;background:var(--text);color:var(--surface);padding:12px 16px;border-radius:14px;text-align:center;font-weight:600;z-index:20;pointer-events:none}
+#rvModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:30}#rvModal .qbox{max-width:360px}#rvModal .btn{display:block;width:100%;margin-top:8px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <button class="chip" id="theme" style="float:left"></button>
-<h1>واژگان حقوقی · بخش A</h1>
+<h1 id="title" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">واژگان حقوقی · بخش A</h1>
 <div class="sub"><span id="days"></span> <button type="button" class="chip" id="goal" title="تغییر هدف روزانه"></button></div>
 
 
+<button type="button" class="chip" id="rvBtn" aria-pressed="false" hidden>🥊 خانم آب‌باریکی هستم</button>
+<div id="rvScore" hidden></div>
 <div class="tabs"><button class="tab on" id="tS">📚 آموزبرگ</button><button class="tab" id="tQ">🎯 آزمون</button><button class="tab" id="accountOpen">👤 نمایهٔ من</button></div>
-<details id="help"><summary>❓ راهنمای برنامه</summary><h3>⌨️ کار با کارت‌ها</h3><ul><li>روی کارت بزنید تا برگردد</li><li>کشیدن به چپ و راست یا کلیدهای ← →</li><li>فاصله: برگرداندن</li><li>K: آشنا شدم</li><li>S: سخت</li></ul><h3>📚 آموزبرگ</h3><ul><li><b>کارت:</b> برای دیدن چم روی آن بزنید. با «پیش» و «پس» یا کشیدن کارت جابه‌جا شوید.</li><li><b>آشنا شدم:</b> واژه در فهرست آشناها ثبت می‌شود.</li><li><b>سخت:</b> واژه ستاره می‌گیرد تا جداگانه تمرینش کنید.</li><li><b>آموزبرگ هوشمند:</b> فقط واژه‌های تازه یا آن‌هایی که وقت دوره‌شان رسیده را نشان می‌دهد.</li><li><b>فقط ناآشنا:</b> واژه‌های آشنا را پنهان می‌کند.</li><li><b>سخت‌ها:</b> فقط واژه‌های ستاره‌دار.</li><li><b>بُر زدن:</b> ترتیب کارت‌ها را تصادفی می‌کند.</li><li><b>پخش خودکار تلفظ:</b> با رفتن به کارت دیگر، واژه خوانده می‌شود.</li><li><b>صدا:</b> صدای دکمه‌ها و پاسخ‌ها را روشن یا خاموش می‌کند.</li><li><b>هدف امروز:</b> با زدن روی آن، هدف را ۵، ۱۰ یا ۲۰ واژه کنید.</li><li><b>بازگردانی:</b> آخرین «آشنا شدم» یا «سخت» را برمی‌گرداند.</li></ul><h3>🎯 آزمون</h3><ul><li><b>چهارگزینه‌ای:</b> چم درست واژه را انتخاب کنید.</li><li><b>آشناشده‌ها:</b> آزمون فقط از واژه‌هایی که با آن‌ها آشنا شده‌اید.</li><li><b>برعکس:</b> چم فارسی را می‌بینید و واژهٔ انگلیسی را انتخاب می‌کنید.</li><li><b>مترادف:</b> مترادف انگلیسی واژه را پیدا کنید.</li><li><b>۶۰ ثانیه:</b> در یک دقیقه هرچه بیشتر پاسخ دهید.</li><li><b>اشتباه‌ها:</b> واژه‌هایی که غلط پاسخ داده‌اید.</li><li><b>آزمون جامع:</b> ۲۰ سؤال از چم و مترادف، با کارنامه.</li><li><b>پاسخ غلط:</b> واژه «سخت» علامت می‌خورد و از آشناها خارج می‌شود.</li></ul><h3>👤 نمایهٔ من</h3><ul><li><b>حساب کاربری:</b> با ورود، پیشرفت شما در فضای ابری ذخیره می‌شود.</li><li><b>آمار:</b> پیشرفت، نمودار، تاریخچه، مدال‌ها و تسلط بر واژه‌ها.</li><li><b>پشتیبان و بازیابی:</b> پیشرفت را نگه دارید یا برگردانید.</li><li><b>اشتراک‌گذاری:</b> آمار خود را بفرستید.</li></ul></details>
+<details id="help"><summary>❓ راهنمای برنامه</summary><h3>⌨️ کار با کارت‌ها</h3><ul><li>روی کارت بزنید تا برگردد</li><li>کشیدن به چپ و راست یا کلیدهای ← →</li><li>فاصله: برگرداندن</li><li>K: آشنا شدم</li><li>S: سخت</li></ul><h3>📚 آموزبرگ</h3><ul><li><b>کارت:</b> برای دیدن چم روی آن بزنید. با «پیش» و «پس» یا کشیدن کارت جابه‌جا شوید.</li><li><b>آشنا شدم:</b> واژه در فهرست آشناها ثبت می‌شود.</li><li><b>تا این واژه آشنا شدم:</b> همهٔ واژه‌ها از ابتدای فهرست تا واژهٔ روی کارت (به ترتیب الفبا) یک‌جا آشنا می‌شوند. واژه را می‌توانید با جست‌وجو پیدا کنید.</li><li><b>سخت:</b> واژه ستاره می‌گیرد تا جداگانه تمرینش کنید.</li><li><b>آموزبرگ هوشمند:</b> فقط واژه‌های تازه یا آن‌هایی که وقت دوره‌شان رسیده را نشان می‌دهد.</li><li><b>فقط ناآشنا:</b> واژه‌های آشنا را پنهان می‌کند.</li><li><b>سخت‌ها:</b> فقط واژه‌های ستاره‌دار.</li><li><b>بُر زدن:</b> ترتیب کارت‌ها را تصادفی می‌کند.</li><li><b>پخش خودکار تلفظ:</b> با رفتن به کارت دیگر، واژه خوانده می‌شود.</li><li><b>صدا:</b> صدای دکمه‌ها و پاسخ‌ها را روشن یا خاموش می‌کند.</li><li><b>هدف امروز:</b> با زدن روی آن، هدف را ۵، ۱۰ یا ۲۰ واژه کنید.</li><li><b>بازگردانی:</b> آخرین «آشنا شدم»، «تا این واژه» یا «سخت» را برمی‌گرداند.</li></ul><h3>🎯 آزمون</h3><ul><li><b>چهارگزینه‌ای:</b> چم درست واژه را انتخاب کنید.</li><li><b>آشناشده‌ها:</b> آزمون فقط از واژه‌هایی که با آن‌ها آشنا شده‌اید.</li><li><b>برعکس:</b> چم فارسی را می‌بینید و واژهٔ انگلیسی را انتخاب می‌کنید.</li><li><b>مترادف:</b> مترادف انگلیسی واژه را پیدا کنید.</li><li><b>۶۰ ثانیه:</b> در یک دقیقه هرچه بیشتر پاسخ دهید.</li><li><b>اشتباه‌ها:</b> واژه‌هایی که غلط پاسخ داده‌اید.</li><li><b>آزمون جامع:</b> ۲۰ سؤال از چم و مترادف، با کارنامه.</li><li><b>پاسخ غلط:</b> واژه «سخت» علامت می‌خورد و از آشناها خارج می‌شود.</li></ul><h3>👤 نمایهٔ من</h3><ul><li><b>حساب کاربری:</b> با ورود، پیشرفت شما در فضای ابری ذخیره می‌شود.</li><li><b>آمار:</b> پیشرفت، نمودار، تاریخچه، مدال‌ها و تسلط بر واژه‌ها.</li><li><b>پشتیبان و بازیابی:</b> پیشرفت را نگه دارید یا برگردانید.</li><li><b>اشتراک‌گذاری:</b> آمار خود را بفرستید.</li></ul></details>
 <div id="studyMeta"><div class="prog"><div id="bar"></div></div>
 <div class="meta"><span id="kn"></span><span id="pos"></span></div>
 </div><div class="chips"><button class="chip" id="cSmart">🧠 آموزبرگ هوشمند</button><button class="chip" id="cOnly">فقط ناآشنا</button><button class="chip" id="cHard">⭐ سخت‌ها</button><button class="chip" id="cShuf">🔀 بُر زدن</button><button class="chip" id="cAuto">🗣 پخش خودکار تلفظ</button><button class="chip on" id="cSnd">🔔 صدا</button></div>
@@ -108,8 +115,8 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 <input id="q" type="search" placeholder="جست‌وجوی واژه یا چم…">
 <div id="card"></div>
 <div class="row"><button class="btn" id="prev">→ پیش</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">پس ←</button></div>
-<div class="row"><button class="btn good" id="mark">✓ آشنا شدم</button><button class="btn" id="star">☆ سخت</button></div>
-<div class="row"><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button></div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
+<div class="row"><button class="btn good" id="mark">✓ آشنا شدم</button></div>
+<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
@@ -130,6 +137,8 @@ input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--border);b
 <p>نسخه ۲.۱</p>
 </footer>
 </main>
+<div id="rvToast" role="status" hidden></div>
+<div id="rvModal" role="dialog" aria-modal="true" hidden><div class="qbox"><p>😏 هه! فکر می‌کردی می‌تونی منو شکست بدی؟ کور خوندی!<br>برو تو قسمت آزمون ببینم چند مرده حلاجی.</p><button type="button" class="btn p" id="rvGo">بریم آزمون 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
 <script src="words-a.js"></script>
 <script>
 var KEY="flashcards-v2";
@@ -181,7 +190,7 @@ var used={},lastQ="";function wk(c){return c.q.trim().toLowerCase()}
 var exam={n:0,ok:0,bad:[]};
 function report(){var pc=Math.round(exam.ok/20*100);qz.cur=null;$("qword").className="qw fa";$("qword").textContent="📝 کارنامه: "+fa(pc)+"٪";$("qph").textContent="";
 $("opts").innerHTML='<div class="qbox">'+fa(exam.ok)+" درست، "+fa(20-exam.ok)+" غلط<br><b>"+(pc>=85?"عالی":pc>=60?"خوب":"نیاز به تمرین")+"</b></div>"+exam.bad.map(function(b){return '<div class="rw"><span class="rk">❌</span><span class="nm" style="white-space:normal"><bdi>'+esc(b[0])+"</bdi><br><small>"+esc(b[1])+"</small></span></div>"}).join("");
-var r=0;try{r=+localStorage.getItem("fc-exam")||0;localStorage.setItem("fc-exam",Math.max(r,pc))}catch(e){}renderMedals(pc);if(window.fcResult)window.fcResult("exam",exam.ok,20);lastExam=fa(exam.ok)+" درست از "+fa(20)+" ("+fa(pc)+"٪)";shareRow();
+var r=0;try{r=+localStorage.getItem("fc-exam")||0;localStorage.setItem("fc-exam",Math.max(r,pc))}catch(e){}renderMedals(pc);rv(pc>=60?"win":"lose");if(window.fcResult)window.fcResult("exam",exam.ok,20);lastExam=fa(exam.ok)+" درست از "+fa(20)+" ("+fa(pc)+"٪)";shareRow();
 $("qnext").textContent="آزمون دوباره";$("qnext").style.visibility="visible";exam={n:0,ok:0,bad:[]}}
 function newQ(){if(qz.mode==="exam"&&exam.n>=20){report();return}lastExam=null;$("resMsg").textContent="";var syn=qz.mode==="syn"||(qz.mode==="exam"&&exam.n%2===1);
 var pool=cards.filter(function(c){return (!syn||c.s)});if(qz.mode==="wrong"){pool=cards.filter(function(c){return wrong[c.q]});
@@ -241,11 +250,11 @@ ks.forEach(function(k){if(k!=="fc-theme"&&k!=="fc-snd"&&k!=="fc-auto"&&k!=="fc-g
 function answer(ok,btn){if(qz.done||qz.over)return;qz.done=true;var q=qz.cur;qz.n++;grade(q.c,ok);track(q.c.q,ok);addHist({ok:ok?1:0,q:q.c.q,a:q.syn?q.right.q:q.c.a});if(qz.mode==="exam"){exam.n++;if(ok)exam.ok++;else exam.bad.push([q.c.q,q.syn?q.right.q:q.c.a])}renderMedals();
 if(ok){qz.score++;qz.streak++;if(qz.streak>qz.best)qz.best=qz.streak;SFX.good()}else{qz.streak=0;SFX.bad();hard[q.c.q]=1;saveH();if(known[q.c.q]){delete known[q.c.q];save();stats()}}
 var bs=$("opts").children;for(var i=0;i<bs.length;i++){if(q.opts[i]===q.right)bs[i].classList.add("right")}if(!ok&&btn)btn.classList.add("wrong");
-qline();
+qline();rv(ok?"right":"wrong");
 if(qz.mode==="sprint")setTimeout(function(){if(!qz.over)newQ()},650);else $("qnext").style.visibility="visible"}
 function startSprint(){clearInterval(qz.tid);qz.n=0;qz.score=0;qz.streak=0;qz.left=60;qz.over=false;$("tm").textContent="⏱ "+fa(60);qz.tid=setInterval(function(){qz.left--;$("tm").textContent="⏱ "+fa(Math.max(qz.left,0));if(qz.left<=0){clearInterval(qz.tid);endSprint()}},1000);newQ()}
 function endSprint(){addHist({sp:1,s:qz.score,n:qz.n});
-qz.over=true;shareRow();if(qz.n&&window.fcResult)window.fcResult("sprint",qz.score,qz.n);SFX.win();$("qword").className="qw fa";$("qword").textContent="زمان تمام شد! ⏱";$("qph").textContent="";$("opts").classList.remove("hid");
+qz.over=true;shareRow();rv(qz.score>=15?"win":"lose");if(qz.n&&window.fcResult)window.fcResult("sprint",qz.score,qz.n);SFX.win();$("qword").className="qw fa";$("qword").textContent="زمان تمام شد! ⏱";$("qph").textContent="";$("opts").classList.remove("hid");
 $("opts").innerHTML='<div class="qbox" dir="auto">'+fa(qz.score)+" پاسخ درست از "+fa(qz.n)+'</div>';$("qnext").textContent="دوباره";$("qnext").style.visibility="visible"}
 function target(){var n=0;try{n=+localStorage.getItem("fc-target")}catch(e){}return n===5||n===20?n:10}
 function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===target()){SFX.win();confetti()}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,target()))+" از "+fa(target())}catch(e){}}
@@ -256,6 +265,27 @@ function tg(u){window.open(u,"_blank","noopener")}
 $("qShare").onclick=function(){var t=resultText();if(!t)return;var url=location.origin+location.pathname;if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t))};
 $("qSend").onclick=function(){var t=resultText();if(t)tg("https://t.me/Me_HSi?text="+encodeURIComponent(t+"\nنام: "))};
 $("goal").onclick=function(){var t=target();try{localStorage.setItem("fc-target",t===5?10:t===10?20:5)}catch(e){}goal(false)};
+var ut;$("upTo").onclick=function(){var b=this,l=list();if(!l.length)return;var n=l[st.i];
+if(b.dataset.w!==cards[n].q){b.dataset.w=cards[n].q;b.textContent=fa(n+1)+" واژه تا «"+cards[n].q+"»؟ دوباره بزنید";clearTimeout(ut);ut=setTimeout(function(){delete b.dataset.w;b.textContent="📍 تا این واژه آشنا شدم"},4000);return}
+clearTimeout(ut);delete b.dataset.w;b.textContent="📍 تا این واژه آشنا شدم";rememberStudy();rv("bulk");cards.slice(0,n+1).forEach(function(c){if(!known[c.q]){known[c.q]=1;grade(c,true)}});save();SFX.know();
+st.q="";$("q").value="";var nl=list(),j=nl.findIndex(function(x){return x>n});st.i=j<0?0:j;st.flip=false;renderStudy();renderMedals()};
+var rvOn=false,rvMe=0,rvHer=0,rvT,rvLast="";
+var JOKES={
+right:["عه! درست گفتی؟ حتماً شانسی بود 😒","باشه باشه، یکی تو بردی. جوگیر نشو!","داری خطرناک می‌شی خانم وکیل…","این یکی آسون بود، حساب نیست!","نکنه شب‌ها یواشکی واژه می‌خونی؟ 🤨","اعتراض دارم! این امتیاز باید بررسی بشه ⚖️","خب حالا، دیوان عالی که فتح نکردی!"],
+wrong:["ای وای! دادگاه تجدیدنظر هم نجاتت نمی‌ده 😂","این امتیاز با احترام به حساب من واریز شد 💰","واژه گفت: ببخشید، ما همدیگه رو می‌شناسیم؟","قاضی چکش زد: محکوم به دوباره خوندن! 🔨","نگران نباش، منم بار اول… نه، من بلد بودم 😌","فورس ماژور بود؟ نه بابا، اشتباه خودت بود!","مدرک علیه شما کافیه 🕵️"],
+known:["«آشنا شدم»؟ تو آزمون معلوم می‌شه! 👀","فقط آشنا شدی یا شماره هم رد و بدل کردین؟ 😄","ادعا ثبت شد؛ منتظر ادله هستیم ⚖️","یکی‌یکی داری جمعشون می‌کنی، دارم نگران می‌شم!"],
+bulk:["یک‌جا؟! این که آشنایی نیست، مهمونی عمومیه! 🎉","این‌همه آشنا؟ پارتی‌بازی تا کجا 😏"],
+star:["ستاره زدی؟ یعنی تسلیم؟ ⭐","این واژه حریفت شده، نه؟ 😄"],
+undo:["پس گرفتی؟ در دادگاه حرف پس گرفته نمی‌شه! 😆","دیدم‌ها! پشیمون شدی 👀"],
+win:["قبول… این دور رو تو بردی. ولی جنگ ادامه داره! 😤","استاد! فقط به کسی نگو شکستم دادی 🙈"],
+lose:["هه هه! تاج قهرمانی سر جاشه، سر من 👑","برو آموزبرگ، من همین‌جا منتظرم ☕","نزدیک بود… نه، اصلاً نزدیک نبود 😂"]};
+function rvScore(){$("rvScore").textContent="خانم آب‌باریکی "+fa(rvHer)+" ⚔️ "+fa(rvMe)+" سازنده";$("rvScore").hidden=!rvOn}
+function rv(k){if(!rvOn)return;if(k==="right")rvHer++;if(k==="wrong")rvMe++;rvScore();var a=JOKES[k],t;do{t=a[Math.floor(Math.random()*a.length)]}while(t===rvLast&&a.length>1);rvLast=t;var e=$("rvToast");e.textContent=t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
+$("rvBtn").onclick=function(){rvOn=!rvOn;rvMe=0;rvHer=0;this.setAttribute("aria-pressed",String(rvOn));this.textContent=rvOn?"🏳️ خاموش کردن حالت رقابت":"🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true;$("rvModal").hidden=!rvOn;if(rvOn){SFX.win();$("rvGo").focus()}};
+var taps=0,tapT;$("title").onclick=function(){taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0},600);
+if(taps<5)return;taps=0;var b=$("rvBtn");if(!b.hidden&&rvOn)b.click();b.hidden=!b.hidden};
+$("rvGo").onclick=function(){$("rvModal").hidden=true;view("quiz")};
+$("rvLater").onclick=function(){$("rvModal").hidden=true};
 $("secA").onclick=function(){view("study");window.scrollTo({top:0,behavior:"smooth"})};
 $("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
 $("cOnly").onclick=function(){st.only=!st.only;st.i=0;st.flip=false;chips();refresh()};
@@ -273,11 +303,11 @@ $("restoreDeleted").onclick=function(){var raw=localStorage.getItem("fc-deleted-
 $("shareStats").onclick=async function(){var k=cards.filter(function(c){return known[c.q]}).length,total=0,right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var txt="آمار یادگیری واژگان حقوقی\nواژه‌های یادگرفته‌شده: "+fa(k)+" از "+fa(cards.length)+"\nپاسخ درست: "+fa(right)+" از "+fa(total)+"\nدقت: "+fa(total?Math.round(right/total*100):0)+"٪";var earned=Array.from($("medals").querySelectorAll(".chip.on")).map(function(el){return el.textContent.trim()});txt+="\nمدال‌های کسب‌شده ("+fa(earned.length)+"): "+(earned.length?earned.join("، "):"هنوز مدالی کسب نشده است.");var field=$("shareText"),m=$("shareMsg");field.value=txt;field.hidden=false;try{if(navigator.share){await navigator.share({title:"آمار یادگیری",text:txt});m.textContent="پنجره اشتراک‌گذاری بسته شد.";}else if(navigator.clipboard){await navigator.clipboard.writeText(txt);m.textContent="آمار کپی شد.";}else{field.select();m.textContent="متن را دستی کپی کنید.";}}catch(e){m.textContent="می‌توانید متن را دستی کپی کنید.";}};
 var undoState=null;
 function rememberStudy(){undoState={known:JSON.stringify(known),hard:JSON.stringify(hard),srs:JSON.stringify(srs),goal:localStorage.getItem("fc-goal"),i:st.i};$("undoStudy").disabled=false;}
-$("undoStudy").onclick=function(){if(!undoState)return;var u=undoState;undoState=null;known=JSON.parse(u.known);hard=JSON.parse(u.hard);srs=JSON.parse(u.srs);save();saveH();try{localStorage.setItem("fc-srs",u.srs);if(u.goal===null)localStorage.removeItem("fc-goal");else localStorage.setItem("fc-goal",u.goal);}catch(e){}$("undoStudy").disabled=true;st.i=u.i;st.flip=false;goal(false);renderStudy();};
-$("mark").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(known[c.q]){delete known[c.q];SFX.unknow();grade(c,false)}else{known[c.q]=1;SFX.know();goal(true);grade(c,true)}save();st.flip=false;
+$("undoStudy").onclick=function(){if(!undoState)return;var u=undoState;undoState=null;known=JSON.parse(u.known);hard=JSON.parse(u.hard);srs=JSON.parse(u.srs);save();saveH();try{localStorage.setItem("fc-srs",u.srs);if(u.goal===null)localStorage.removeItem("fc-goal");else localStorage.setItem("fc-goal",u.goal);}catch(e){}rv("undo");$("undoStudy").disabled=true;st.i=u.i;st.flip=false;goal(false);renderStudy();};
+$("mark").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(known[c.q]){delete known[c.q];SFX.unknow();grade(c,false)}else{known[c.q]=1;SFX.know();goal(true);grade(c,true);rv("known")}save();st.flip=false;
 if(known[c.q]&&cards.every(function(x){return known[x.q]})){SFX.win();confetti()}
 if(known[c.q]&&!st.only&&!st.smart)go(1);else renderStudy()};
-$("star").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(hard[c.q])delete hard[c.q];else{hard[c.q]=1;SFX.star()}saveH();renderStudy()};
+$("star").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(hard[c.q])delete hard[c.q];else{hard[c.q]=1;SFX.star();rv("star")}saveH();renderStudy()};
 var rt;$("reset").onclick=function(){var b=this;if(b.dataset.s){try{var backup={};for(var j=0;j<localStorage.length;j++){var key=localStorage.key(j);if(key.indexOf("fc-")===0&&key!=="fc-deleted-backup")backup[key]=localStorage.getItem(key)}localStorage.setItem("fc-deleted-backup",JSON.stringify(backup));}catch(e){b.textContent="پشتیبان ساخته نشد؛ پاک نشد";delete b.dataset.s;return;}undoState=null;$("undoStudy").disabled=true;known={};hard={};save();saveH();delete b.dataset.s;b.textContent="پاک کردن پیشرفت";clearTimeout(rt);qz.n=0;qz.score=0;qz.streak=0;refresh();return}
 b.dataset.s=1;b.textContent="مطمئنید؟ دوباره بزنید";rt=setTimeout(function(){delete b.dataset.s;b.textContent="پاک کردن پیشرفت"},3500)};
 document.addEventListener("keydown",function(e){if(["INPUT","TEXTAREA","BUTTON"].includes(e.target.tagName)||st.view!=="study")return;
