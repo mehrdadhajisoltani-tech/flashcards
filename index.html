@@ -84,7 +84,9 @@ main.shake{animation:shake .45s}
 #mg .qbox{width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:14px;margin:0}
 #mgGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mgGrid .opt{margin:0;padding:8px;font-size:.82rem;min-height:56px}#mgGrid .opt.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}#mgGrid .opt:disabled{opacity:.3}
 :root.arena.arena{--bg1:#14061f;--bg2:#2a0a2e;--surface:#241238;--text:#fff4ff;--muted:#c9a8d8;--accent:#d6247f;--accent2:#7c3aed;--ok:#15803d;--bad:#dc2626;--border:#6b2a7a}
-#chBtn{display:block;margin:0 auto 8px}#chBtn[aria-pressed="true"]{background:#1b2238;border-color:#b99a5b;color:#d8bd82}
+#chBtn{display:block;width:100%;margin:14px 0 8px;padding:16px;font:inherit;font-size:1.15rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#b91c1c,#c2410c,#b91c1c);border:2px solid #f59e0b;border-radius:99px;cursor:pointer}#chBtn[aria-pressed="true"]{background:#1b2238;color:#ffd28a}
+.chTime{height:6px;background:#4a5270;border-radius:9px;margin:4px 0;overflow:hidden}.chTime i{display:block;height:100%;width:0;background:#f97316}
+.chPow{display:flex;gap:8px;margin:6px 0}.chPow button{flex:1;font:inherit;padding:8px;background:none;color:#f4efe2;border:1px solid #b99a5b;border-radius:10px;cursor:pointer}.chPow button[aria-pressed="true"]{background:#c2410c;border-color:#f59e0b}.chPow button:disabled{opacity:.4}
 #ch{background:#1b2238;color:#f4efe2;border:1px solid #b99a5b;border-radius:8px;padding:6px 12px;margin-bottom:8px;text-align:center;font-size:.78rem}
 .chTop{display:flex;align-items:center;gap:10px}.chTop b{font-size:1.15rem;color:#d8bd82}
 .chLine{flex:1;height:2px;background:#4a5270}.chLine i{display:block;height:100%;width:50%;background:#d8bd82;transition:width .4s}
@@ -187,10 +189,18 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
-<button type="button" class="chip" id="chBtn" aria-pressed="false">🏛 چالش</button>
-<section id="ch" hidden aria-label="چالش">
+<div class="qbox"><div id="qword" class="qw" dir="auto"></div><div id="qph" class="ph" dir="ltr"></div></div>
+<div id="opts"></div>
+<div class="meta"><span id="qs"></span><span id="tm"></span></div>
+<button class="btn p" id="qnext" style="width:100%;visibility:hidden">پرسش پس</button>
+<p id="resMsg" class="sub" role="status"></p>
+<div class="row" id="qshare" hidden><button type="button" class="btn" id="qShare">📤 اشتراک نتیجه</button></div>
+<button type="button" id="chBtn" aria-pressed="false">🔥 حالت چالش 🔥</button>
+<section id="ch" hidden aria-label="حالت چالش">
 <div class="chTop"><span>شما <b id="chYou"></b></span><span class="chLine"><i id="chFill"></i></span><span><b id="chFoe"></b> حریف</span></div>
-<p id="chInfo"></p><p id="chMsg" role="status"></p>
+<div class="chTime" aria-hidden="true"><i id="chTimer"></i></div>
+<p id="chCombo"></p><p id="chInfo"></p><p id="chMsg" role="status"></p>
+<div class="chPow"><button type="button" id="chDbl" aria-pressed="false">🎲 دوبل یا هیچ</button><button type="button" id="chShield" aria-pressed="false">🛡 سپر</button></div>
 <div class="chBtns"><button type="button" id="chHalf">حذف دو گزینه</button><button type="button" id="chShare">اشتراک نتیجه</button><button type="button" id="chReset">آغاز دوباره</button></div>
 <div id="lb">
 <h3>🏆 برترین رکوردداران</h3>
@@ -200,12 +210,6 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <button type="button" class="chip" id="lbRefresh">به‌روزرسانی</button>
 </div>
 </section>
-<div class="qbox"><div id="qword" class="qw" dir="auto"></div><div id="qph" class="ph" dir="ltr"></div></div>
-<div id="opts"></div>
-<div class="meta"><span id="qs"></span><span id="tm"></span></div>
-<button class="btn p" id="qnext" style="width:100%;visibility:hidden">پرسش پس</button>
-<p id="resMsg" class="sub" role="status"></p>
-<div class="row" id="qshare" hidden><button type="button" class="btn" id="qShare">📤 اشتراک نتیجه</button></div>
 </section>
 <section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section>
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
@@ -417,14 +421,25 @@ $("rvLater").onclick=function(){$("rvModal").hidden=true};
 var chOn=false,chS={y:0,f:0,w:0,l:0},chUsed=false;
 try{var cs=JSON.parse(localStorage.getItem("fc-challenge"));if(cs)chS={y:+cs.y||0,f:+cs.f||0,w:+cs.w||0,l:+cs.l||0}}catch(e){}
 function chRank(){return chS.w>=10?"مستشار":chS.w>=5?"قاضی":chS.w>=2?"وکیل":"کارآموز"}
-function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۱۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();$("chHalf").disabled=chUsed;try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
-function chAnswer(ok){if(ok)chS.y++;else chS.f++;var m="";if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0;chUsed=false}$("chMsg").textContent=m;chDraw()}
-function chSet(on){chOn=on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw()}}
+function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۱۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();$("chHalf").disabled=chUsed;chPowers();try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
+var chCombo=0,chT0=0,chDbl=false,chSh=false,chDblUsed=false,chShUsed=false;
+function chPowers(){[["chDbl",chDbl,chDblUsed],["chShield",chSh,chShUsed]].forEach(function(p){var b=$(p[0]);b.setAttribute("aria-pressed",String(p[1]));b.disabled=p[2]&&!p[1]});$("chCombo").textContent=chCombo>=3?"🔥 آتشین! "+fa(chCombo)+" درست پیاپی، امتیازها دوبرابر":chCombo?"زنجیرهٔ درست: "+fa(chCombo):"زیر ۵ ثانیه پاسخ بده تا یک امتیاز جایزه بگیری"}
+function chClock(){var e=$("chTimer");e.style.transition="none";e.style.width="100%";void e.offsetWidth;chT0=Date.now();e.style.transition="width 5s linear";e.style.width="0"}
+function chStop(){var e=$("chTimer"),w=getComputedStyle(e).width;e.style.transition="none";e.style.width=w}
+function chNewRound(){chUsed=chDbl=chSh=chDblUsed=chShUsed=false}
+new MutationObserver(function(){if(chOn&&!qz.done)chClock()}).observe($("opts"),{childList:true});
+$("chDbl").onclick=function(){if(qz.done||qz.over||chDblUsed)return;chDbl=chDblUsed=true;chPowers()};
+$("chShield").onclick=function(){if(qz.done||qz.over||chShUsed)return;chSh=chShUsed=true;chPowers()};
+function chAnswer(ok){var m="",p=1,fast=Date.now()-chT0<5000;chStop();
+if(ok){chCombo++;if(chCombo>=3)p=2;if(chDbl)p*=2;if(fast)p++;chS.y+=p;if(p>1)m="+"+fa(p)+" امتیاز"+(fast?" ⚡":"")}
+else{chCombo=0;if(chSh){chSh=false;m="🛡 سپر نجاتت داد."}else chS.f+=chDbl?2:1}
+chDbl=false;if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0;chNewRound()}$("chMsg").textContent=m;chDraw()}
+function chSet(on){chOn=on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw();if(!qz.done)chClock()}}
 $("chBtn").onclick=function(){chSet(!chOn)};
 $("rvBtn").addEventListener("click",function(){if(rvOn&&chOn)chSet(false)});
 $("chHalf").onclick=function(){if(!qz.cur||qz.done||qz.over)return;var n=0;Array.prototype.forEach.call($("opts").children,function(b,i){if(n<2&&qz.cur.opts[i]!==qz.cur.right){b.style.visibility="hidden";n++}});chUsed=true;this.disabled=true};
-$("chShare").onclick=function(){var t="چالش واژگان حقوقی\nدورهای برده: "+fa(chS.w)+"\nدورهای باخته: "+fa(chS.l)+"\nرتبه: "+chRank();if(navigator.share)navigator.share({text:t}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(location.origin+location.pathname)+"&text="+encodeURIComponent(t))};
-var chT;$("chReset").onclick=function(){var b=this;if(!b.dataset.s){b.dataset.s=1;b.textContent="برای تأیید دوباره بزنید";chT=setTimeout(function(){delete b.dataset.s;b.textContent="آغاز دوباره"},3000);return}clearTimeout(chT);delete b.dataset.s;b.textContent="آغاز دوباره";chS={y:0,f:0,w:0,l:0};chUsed=false;$("chMsg").textContent="";chDraw()};
+$("chShare").onclick=function(){var t="حالت چالش واژگان حقوقی\nدورهای برده: "+fa(chS.w)+"\nدورهای باخته: "+fa(chS.l)+"\nرتبه: "+chRank();if(navigator.share)navigator.share({text:t}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(location.origin+location.pathname)+"&text="+encodeURIComponent(t))};
+var chT;$("chReset").onclick=function(){var b=this;if(!b.dataset.s){b.dataset.s=1;b.textContent="برای تأیید دوباره بزنید";chT=setTimeout(function(){delete b.dataset.s;b.textContent="آغاز دوباره"},3000);return}clearTimeout(chT);delete b.dataset.s;b.textContent="آغاز دوباره";chS={y:0,f:0,w:0,l:0};chCombo=0;chNewRound();$("chMsg").textContent="";chDraw()};
 $("secA").onclick=function(){view("study");window.scrollTo({top:0,behavior:"smooth"})};
 $("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
 $("cOnly").onclick=function(){st.only=!st.only;st.i=0;st.flip=false;chips();refresh()};
