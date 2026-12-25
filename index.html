@@ -378,9 +378,9 @@ function endSprint(){addHist({sp:1,s:qz.score,n:qz.n});
 qz.over=true;shareRow();rv(qz.score>=15?"win":"lose");SFX.win();$("qword").className="qw fa";$("qword").textContent="زمان تمام شد! ⏱";$("qph").textContent="";$("opts").classList.remove("hid");
 $("opts").innerHTML='<div class="qbox" dir="auto">'+fa(qz.score)+" پاسخ درست از "+fa(qz.n)+'</div>';$("qnext").textContent="دوباره";$("qnext").style.visibility="visible"}
 function target(){var n=0;try{n=+localStorage.getItem("fc-target")}catch(e){}return n===5||n===20?n:10}
-function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===target()){SFX.win();confetti()}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,target()))+" از "+fa(target())}catch(e){}}
+function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===target()){SFX.win();confetti();if(window.fcXp)fcXp(30)}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,target()))+" از "+fa(target())}catch(e){}}
 function refresh(){clearInterval(qz.tid);if(st.view==="study")renderStudy();else if(qz.mode==="sprint")startSprint();else newQ()}
-function profileStats(){var k=cards.filter(function(c){return known[c.q]}).length, total=0, right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var pct=cards.length?Math.round(k/cards.length*100):0;var xp=right*10+k*5;var level=Math.floor(xp/100)+1;var streak=0;try{streak=JSON.parse(localStorage.getItem('fc-days')||'{}').n||0}catch(e){};$("pStats").innerHTML='<p>واژه‌های یادگرفته‌شده: '+fa(k)+' از '+fa(cards.length)+' ('+fa(pct)+'٪)</p><div class="prog"><div style="width:'+pct+'%"></div></div><p>پاسخ درست: '+fa(right)+' از '+fa(total)+' · دقت: '+fa(total?Math.round(right/total*100):0)+'٪</p><p>🔥 روزهای پیاپی: '+fa(streak)+'</p><p>⭐ سطح '+fa(level)+' · '+fa(xp)+' امتیاز تجربه</p><div class="prog"><div style="width:'+(xp%100)+'%"></div></div><small>'+fa(100-xp%100)+' امتیاز تا سطح بعد</small>';renderChart();renderHist();renderMedals();renderMastery()}
+function profileStats(){var k=cards.filter(function(c){return known[c.q]}).length, total=0, right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var pct=cards.length?Math.round(k/cards.length*100):0;var xp=right*10+k*5;var level=Math.floor(xp/100)+1;var streak=0;try{streak=JSON.parse(localStorage.getItem('fc-days')||'{}').n||0}catch(e){};$("pStats").innerHTML='<p>واژه‌های یادگرفته‌شده: '+fa(k)+' از '+fa(cards.length)+' ('+fa(pct)+'٪)</p><div class="prog"><div style="width:'+pct+'%"></div></div><p>پاسخ درست: '+fa(right)+' از '+fa(total)+' · دقت: '+fa(total?Math.round(right/total*100):0)+'٪</p><p>🔥 روزهای پیاپی: '+fa(streak)+'</p>'+(window.fcTitleHtml?fcTitleHtml():'')+'';renderChart();renderHist();renderMedals();renderMastery()}
 function view(v){st.view=v;document.body.classList.toggle("inProfile",v==="profile");if(v!=="quiz"){$("rvClock").hidden=true;clearInterval(rvDI)};$("accountDialog").classList.toggle("hid",v!=="profile");$("accountOpen").classList.toggle("on",v==="profile");$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("sections").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");if(v!=="profile")refresh();if(v==="quiz"&&rvOn)rvTimer()}
 function tg(u){window.open(u,"_blank","noopener")}
 $("qShare").onclick=function(){var t=resultText();if(!t)return;var url=location.origin+location.pathname;if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t))};
@@ -902,7 +902,7 @@ Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if
 $("duel").classList.remove("duHit","duMiss");void $("duel").offsetWidth;$("duel").classList.add(ok?"duHit":"duMiss");board();send("ans",{n:i,sc:sc,gifts:gifts,h:lives});if(mode==="sprint"){timer=setTimeout(function(){if(i+1<qs.length){mine=false;show(i+1)}},900);return}msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
 function next(){if(!playing)return;if(i+1<qs.length&&!(mode==="fast"&&(lives<=0||foeLives<=0)))show(i+1);else{send("end",{sc:sc,gifts:gifts});end()}}
-function end(){playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");if(w>l&&window.confetti)window.confetti();$("duPow").hidden=true;if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=$("duPick").hidden=!host}
+function end(){playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");if(w>l&&window.confetti)window.confetti();if(window.fcXp){var gx=w>l?50:w<l?10:25;fcXp(gx);$("duLive").textContent="⭐ +"+fa(gx)+" XP"}$("duPow").hidden=true;if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=$("duPick").hidden=!host}
 function gone(){if(!foe)return;playing=false;clearInterval(clock);clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
@@ -951,7 +951,7 @@ var RANKS=[[0,"🌱 نوآموز"],[50,"📘 کارآموز"],[150,"🎓 دان�
 function get(){try{return JSON.parse(localStorage.getItem("fc-points"))||{}}catch(e){return{}}}
 function total(p){return Object.keys(SEC).reduce(function(t,k){return t+(+p[k]||0)},0)}
 function rank(t){return RANKS.filter(function(r){return t>=r[0]}).pop()[1]}
-window.fcPts=function(k,n){if(!SEC[k])return;var p=get(),old=rank(total(p));p[k]=(+p[k]||0)+(n||SEC[k][1]);try{localStorage.setItem("fc-points",JSON.stringify(p))}catch(e){}if(!$("rankBox").hidden)draw();if(rank(total(p))!==old&&window.fcRankUp)fcRankUp(rank(total(p)),total(p))};
+window.fcPts=function(k,n){if(!SEC[k])return;var p=get(),old=rank(total(p));p[k]=(+p[k]||0)+(n||SEC[k][1]);try{localStorage.setItem("fc-points",JSON.stringify(p))}catch(e){}if(!$("rankBox").hidden)draw();if(rank(total(p))!==old&&false)fcRankUp(rank(total(p)),total(p))};
 function el(tag,id,text){var e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;if(tag==="button")e.type="button";return e}
 function row(a,b){var li=el("li");li.append(el("bdi","",a),el("span","",b));return li}
 var tabs=el("div","qTabs"),tq=el("button","","📝 آزمونک‌ها"),tr=el("button","","⚔️ رقابت");
@@ -962,17 +962,17 @@ $("modes").append(multi);$("modes").after(rb,box);
 function tab(t){if(!$("ch").hidden)$("chBtn").click();v.classList.toggle("tq",t===tq);v.classList.toggle("tr",t===tr);v.classList.toggle("noq",t!==tq);
 [tq,tr].forEach(function(x){x.setAttribute("aria-selected",String(x===t))});box.hidden=true;}
 tq.onclick=function(){tab(tq)};tr.onclick=function(){tab(tr)};
-function draw(){var p=get(),t=total(p),next=RANKS.filter(function(r){return r[0]>t})[0],ul=el("ul"),ol=el("ol"),note=el("p","","");
-Object.keys(SEC).forEach(function(k){ul.append(row(SEC[k][0]+" (هر "+(k==="duel"?"برد ":"پاسخ درست ")+fa(SEC[k][1])+")",fa(+p[k]||0)))});
-box.replaceChildren(el("h3","",rank(t)),el("p","","امتیاز کل: "+fa(t)+(next?" · "+fa(next[0]-t)+" امتیاز تا "+next[1]:"")),ul,el("h3","","جدول همگانی"),note,ol);
+function lvl(x){return "سطح "+fa(Math.floor(x/100))}
+function draw(){var r={};try{r=JSON.parse(localStorage.getItem("fc-records"))||{}}catch(e){}var t=+r.xpV2||0,ol=el("ol"),note=el("p","","");
+box.replaceChildren(el("h3","","جدول سطح"),el("p","","سطح شما: "+fa(Math.floor(t/100))),note,ol);
 var off=false;try{off=localStorage.getItem("fc-hide-board")==="1"}catch(e){}
 var sw=el("button","",off?"🙈 حضور من در جدول: خاموش":"👁 حضور من در جدول: روشن");sw.className="chip";sw.onclick=function(){try{localStorage.setItem("fc-hide-board",off?"0":"1")}catch(e){}draw()};note.before(sw);
 if(off){note.textContent="امتیاز تازه‌ای از شما ارسال نمی‌شود. برای دیدن جدول، روشنش کنید.";return}
 var c=window.fcClient;if(!c){note.textContent="جدول همگانی در دسترس نیست.";return}
 var nm=($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30);
-c.rpc("fc_points_board",{p_points:t,p_name:nm}).then(function(r){if(r.error){note.textContent=r.error.code==="PGRST202"?"جدول همگانی هنوز فعال نشده است.":"دریافت جدول ناموفق بود.";return}
+c.rpc("fc_level_board",{p_xp:t,p_name:nm}).then(function(r){if(r.error){note.textContent=r.error.code==="PGRST202"?"جدول همگانی هنوز فعال نشده است.":"دریافت جدول ناموفق بود.";return}
 if(!(r.data||[]).some(function(x){return x.is_me}))note.textContent="برای ثبت در جدول وارد حساب شوید.";
-(r.data||[]).forEach(function(x){ol.append(row(fa(x.pos)+". "+x.name+(x.is_me?" (شما)":""),rank(x.points)+" · "+fa(x.points)))})})}
+(r.data||[]).forEach(function(x){ol.append(row(fa(x.pos)+". "+x.name+(x.is_me?" (شما)":""),lvl(x.xp)))})})}
 rb.onclick=function(){box.hidden=!box.hidden;if(!box.hidden)draw()};
 tab(tq);
 var bx=$("chTimeBox"),bi=$("chTimer"),last=null,t0=0,tk=0;
@@ -1260,7 +1260,7 @@ function draw(r){var live=r.last===r.d||r.last===yest()?r.streak:0;
 function bump(f){var r=load(),count=function(){return r.tasks.filter(function(x){return x.p>=x.n}).length},before=count();
  r.tasks.forEach(function(x){if(x.p<x.n)x.p=f(x)});
  if(count()===r.tasks.length&&r.last!==r.d){r.streak=r.last===yest()?r.streak+1:1;r.last=r.d}
- try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}draw(r);if(count()>before&&typeof confetti==='function')confetti()}
+ try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}draw(r);if(count()>before&&window.fcXp)fcXp(20*(count()-before));if(count()>before&&typeof confetti==='function')confetti()}
 var old=answer;
 answer=function(ok,b){var was=qz.done,res=old(ok,b);
  if(!was&&qz.done){combo=ok?combo+1:0;var fast=Date.now()-t0<3000;
@@ -1404,7 +1404,7 @@ r.data.forEach(function(f){var li=el("li"),d=el("details");d.append(el("summary"
 var f2=f.info||{},pt=+f2.points||0,dy=f2.days||{},y=new Date();y.setDate(y.getDate()-1);
 var live=[new Date(),y].some(function(x){return dy.last===x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()});
 var rk=[[2500,"👑 علّامه"],[1000,"🏅 استاد"],[400,"⚖️ کارشناس"],[150,"🎓 دانش‌پژوه"],[50,"📘 کارآموز"],[0,"🌱 نوآموز"]].filter(function(x){return pt>=x[0]})[0][1];
-var card=el("div",rk+" · "+pt.toLocaleString("fa-IR")+" امتیاز · 📚 "+(+f2.known||0).toLocaleString("fa-IR")+" واژهٔ آشنا · 🔥 "+(live?+dy.n||0:0).toLocaleString("fa-IR")+" روز پیاپی");card.style.cssText="width:100%;font-size:.85rem;order:1";d.style.order=2;
+var card=el("div","📚 "+(+f2.known||0).toLocaleString("fa-IR")+" واژهٔ آشنا · 🔥 "+(live?+dy.n||0:0).toLocaleString("fa-IR")+" روز پیاپی");card.style.cssText="width:100%;font-size:.85rem;order:1";d.style.order=2;
 li.append(el("bdi",f2.name?f2.name+" (@"+f.username+")":f.username),card,btn("حذف",async function(){if(!confirm("این دوست و نتایج بازی‌ها حذف شود؟"))return;await rpc("fc_req_remove",{uname:f.username});window.fcFriends()}),d);list.append(li)})};
 window.fcResult=function(u,a,b,o){rpc("fc_duel_save",{uname:u,mine:a,theirs:b,outcome:o})};
 $("frAdd").onclick=async function(){var u=$("frName").value.trim();if(!u)return;var r=await rpc("fc_req_send",{uname:u});
@@ -1456,6 +1456,30 @@ var $=function(x){return document.getElementById(x)},other=nav.children[1];b.cla
 function shut(){if(box.open){$("cancelProfile").click();box.open=false}}
 b.onclick=function(){if(box.open){shut();return}if(!$("accountForm").hidden){$("accMsg").textContent="برای ویرایش، اول وارد حساب شوید.";return}$("accMsg").textContent="";$("editProfile").click();box.open=true};
 nav.addEventListener("click",function(e){if(e.target!==b)shut()})})();
+</script>
+<style>
+#fxRankBadge{display:none!important}
+#xpBox{margin:10px 0;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text)}
+#xpBox b{font-size:1.1rem}#xpBox ul,.titles{list-style:none;padding:0;margin:8px 0}#xpBox li,.titles li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.85rem}
+#xpBox li.now,.titles li.now{color:var(--accent);font-weight:700}
+</style>
+<script>
+(function(){
+function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}}
+function n(x){return x.toLocaleString("fa-IR")}
+function xp(){return +read("fc-records").xpV2||0}
+function put(r){try{localStorage.setItem("fc-records",JSON.stringify(r))}catch(e){}}
+window.fcXp=function(v){var r=read("fc-records");r.xpV2=(+r.xpV2||0)+v;put(r);draw()};
+function streakXp(){var d=read("fc-days"),t=new Date(),r=read("fc-records"),id=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d.n>=2&&d.last===t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()&&r.xpDay!==id){r.xpDay=id;r.xpV2=(+r.xpV2||0)+10;put(r)}}
+var T=[[0,"کارآموز قضایی"],[50,"دادیار"],[150,"بازپرس"],[350,"دادرس علی‌البدل"],[700,"رئیس دادگاه"],[1200,"مستشار تجدیدنظر"],[2000,"مستشار دیوان عالی"],[3000,"رئیس شعبهٔ دیوان عالی"]];
+window.fcTitleHtml=function(){var p=read("fc-points"),t=Object.keys(p).reduce(function(a,k){return k==="duel"?a:a+(+p[k]||0)},0),i=0;T.forEach(function(x,j){if(t>=x[0])i=j});var nx=T[i+1];
+return '<p>⚖️ عنوان حقوقی: <b>'+T[i][1]+'</b></p><small>امتیاز آزمونک: '+n(t)+(nx?' · '+n(nx[0]-t)+' امتیاز تا '+nx[1]:' · بالاترین عنوان')+'</small><ul class="titles">'+T.map(function(x,j){return '<li class="'+(j===i?'now':'')+'"><span>'+(j<=i?'✅ ':'🔒 ')+x[1]+'</span><span>'+n(x[0])+'</span></li>'}).join("")+'</ul>'};
+var box=document.createElement("div");box.id="xpBox";var at=document.getElementById("tdList");if(!at)return;at.parentElement.after(box);
+var was="";
+function draw(){streakXp();var x=xp(),l=Math.floor(x/100),steps="";for(var j=Math.max(0,l-1);j<=l+3;j++)steps+='<li class="'+(j===l?'now':'')+'"><span>'+(j<=l?'✅ ':'🔒 ')+'سطح '+n(j)+'</span><span>'+n(j*100)+' XP</span></li>';
+var h='<b>⭐ سطح '+n(l)+' · '+n(x)+' XP</b><div class="prog"><div style="width:'+(x%100)+'%"></div></div><small>'+n(100-x%100)+' XP تا سطح '+n(l+1)+'</small><ul>'+steps+'</ul><small>راه کسب XP: هر چالش روزانه ۲۰ · هر روز پیاپی ۱۰ · هدف روزانه ۳۰ · دونفره: برد ۵۰، مساوی ۲۵، باخت ۱۰</small>';if(h!==was)box.innerHTML=was=h}
+draw();setInterval(function(){if(!document.hidden)draw()},2000);
+})();
 </script>
 </body>
 </html>
