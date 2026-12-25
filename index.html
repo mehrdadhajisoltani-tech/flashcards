@@ -206,7 +206,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 </section></details>
 </section>
 <section id="vS">
-<input id="q" type="search" placeholder="جست‌وجوی واژه یا چم…">
+<input id="q" type="search" placeholder="جست‌وجوی واژه، چم یا شماره…">
 <div id="card"></div>
 <div class="row"><button class="btn" id="prev">← پیش</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">پس →</button></div>
 <div class="row"><button class="btn good" id="mark">✓ آشنا شدم</button></div>
@@ -282,7 +282,11 @@ var SFX={flip:function(){tone(520,0,.06,"triangle",.12);tone(780,.04,.07,"triang
 function confetti(){var e=["🎉","✨","⭐","🎊","💜"];for(var i=0;i<28;i++){var s=document.createElement("span");s.className="pc";s.textContent=e[i%e.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),3200)}}
 function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function touchDay(){try{var r=JSON.parse(localStorage.getItem("fc-days")||"{}"),t=dayKey(new Date());if(r.last!==t){var y=new Date();y.setDate(y.getDate()-1);r.n=(r.last===dayKey(y))?(r.n||0)+1:1;r.last=t;localStorage.setItem("fc-days",JSON.stringify(r))}$("days").textContent="🔥 "+fa(r.n||1)+" روز پشت‌سرهم · "}catch(e){}}
-function list(){var q=st.q.trim().toLowerCase(),l=[];cards.forEach(function(c,n){if(st.only&&known[c.q])return;if(st.hard&&!hard[c.q])return;if(st.smart&&!due(c))return;if(q&&c.q.toLowerCase().indexOf(q)<0&&c.a.indexOf(q)<0&&(c.s||"").toLowerCase().indexOf(q)<0)return;l.push(n)});if(st.order)l.sort(function(a,b){return st.order[a]-st.order[b]});else if(st.smart)l.sort(function(a,b){return ((srs[cards[a].q]||{b:-1}).b)-((srs[cards[b].q]||{b:-1}).b)});return l}
+function list(){var q=st.q.trim().toLowerCase(),l=[];
+// Card numbers are one-based in the original vocabulary list.
+var digits=q.replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)});
+if(/^\d+$/.test(digits)){var n=Number(digits);return n>=1&&n<=cards.length?[n-1]:[]}
+cards.forEach(function(c,n){if(st.only&&known[c.q])return;if(st.hard&&!hard[c.q])return;if(st.smart&&!due(c))return;if(q&&c.q.toLowerCase().indexOf(q)<0&&c.a.indexOf(q)<0&&(c.s||"").toLowerCase().indexOf(q)<0)return;l.push(n)});if(st.order)l.sort(function(a,b){return st.order[a]-st.order[b]});else if(st.smart)l.sort(function(a,b){return ((srs[cards[a].q]||{b:-1}).b)-((srs[cards[b].q]||{b:-1}).b)});return l}
 function stats(){var k=0;cards.forEach(function(c){if(known[c.q])k++});$("bar").style.width=(k/cards.length*100)+"%";$("kn").textContent=fa(k)+" از "+fa(cards.length)+" واژه یاد گرفته شده";$("cSmart").textContent="🧠 آموزبرگ هوشمند ("+fa(cards.filter(due).length)+")"}
 function chips(){$("cOnly").classList.toggle("on",st.only);$("cShuf").classList.toggle("on",!!st.order);$("cHard").classList.toggle("on",st.hard);$("cAuto").classList.toggle("on",auto);$("cSnd").classList.toggle("on",snd);$("cSmart").classList.toggle("on",st.smart)}
 function side(t,en,c){return '<div dir="auto" class="'+(en?"en":"fa")+'">'+esc(t)+'</div>'+(en&&c.p?'<div class="ph" dir="ltr">'+esc(c.p)+'</div>':"")}
