@@ -210,7 +210,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="card"></div>
 <div class="row"><button class="btn" id="prev">← پیش</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">پس →</button></div>
 <div class="row"><button class="btn good" id="mark">✓ آشنا شدم</button></div>
-<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="desktopKeys">میان‌برها: فاصله: برگرداندن کارت · → کارت بعدی · ← کارت قبلی · K آشنا شدم · S سخت</div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
+<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا اینجا آشنا</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی</button><button class="btn" id="star">☆ سخت</button></div><div id="desktopKeys">میان‌برها: فاصله: برگرداندن کارت · → کارت بعدی · ← کارت قبلی · K آشنا شدم · S سخت</div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="fast">⚡ سرعتی</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
@@ -379,8 +379,8 @@ function tg(u){window.open(u,"_blank","noopener")}
 $("qShare").onclick=function(){var t=resultText();if(!t)return;var url=location.origin+location.pathname;if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t))};
 $("goal").onclick=function(){var t=target();try{localStorage.setItem("fc-target",t===5?10:t===10?20:5)}catch(e){}goal(false)};
 var ut;$("upTo").onclick=function(){var b=this,l=list();if(!l.length)return;var n=l[st.i];
-if(b.dataset.w!==cards[n].q){b.dataset.w=cards[n].q;b.textContent=fa(n+1)+" واژه تا «"+cards[n].q+"»؟ دوباره بزنید";clearTimeout(ut);ut=setTimeout(function(){delete b.dataset.w;b.textContent="📍 تا این واژه آشنا شدم"},4000);return}
-clearTimeout(ut);delete b.dataset.w;b.textContent="📍 تا این واژه آشنا شدم";rememberStudy();rv("bulk");cards.slice(0,n+1).forEach(function(c){if(!known[c.q]){known[c.q]=1;grade(c,true)}});save();SFX.know();
+if(b.dataset.w!==cards[n].q){b.dataset.w=cards[n].q;b.textContent=fa(n+1)+" واژه تا «"+cards[n].q+"»؟ دوباره بزنید";clearTimeout(ut);ut=setTimeout(function(){delete b.dataset.w;b.textContent="📍 تا اینجا آشنا"},4000);return}
+clearTimeout(ut);delete b.dataset.w;b.textContent="📍 تا اینجا آشنا";rememberStudy();rv("bulk");cards.slice(0,n+1).forEach(function(c){if(!known[c.q]){known[c.q]=1;grade(c,true)}});save();SFX.know();
 st.q="";$("q").value="";var nl=list(),j=nl.findIndex(function(x){return x>n});st.i=j<0?0:j;st.flip=false;renderStudy();renderMedals()};
 var rvOn=false,rvMe=0,rvHer=0,rvT,rvLast="";
 var JOKES={
@@ -1347,6 +1347,10 @@ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')motion(t
 var x=null;card.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});card.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>60)motion(d>0)});
 })();
 </script>
+<style id="study-actions-row-final">
+#vS .row.trio{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;direction:rtl!important}
+#vS .row.trio #upTo,#vS .row.trio #undoStudy,#vS .row.trio #star{width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:7px 4px!important;font-size:clamp(12px,3.3vw,15px)!important;line-height:1.35!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important}
+</style>
 </body>
 </html>
 
