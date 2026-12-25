@@ -140,7 +140,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <header class="hero">
 <button class="chip" id="theme" style="float:left">⚙ تنظیمات</button>
 <h1 id="title" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">واژگان حقوقی · بخش A</h1>
-<div class="sub"><span id="days"></span> <button type="button" class="chip" id="goal" title="تغییر هدف روزانه"></button></div>
+<div class="sub"><button type="button" class="chip" id="secOpen">📖 بخش‌ها ▾</button> <span id="days"></span> <button type="button" class="chip" id="goal" title="تغییر هدف روزانه"></button></div>
 </header>
 
 
@@ -164,11 +164,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="row"><button class="btn p" type="submit">ورود</button><button class="btn" type="button" id="accSignup">ثبت‌نام</button></div>
 </form>
 <div id="profileCompact" hidden><div class="row" style="align-items:center"><span id="compactIdentity" class="sub" style="flex:1;overflow-wrap:anywhere"></span><button type="button" class="chip" id="editProfile">✏️ ویرایش</button><button type="button" class="chip" id="accLogout">خروج</button></div></div>
-<form id="profileForm" hidden>
-<label>نام</label><input id="accName" maxlength="100">
-<label>نام کاربری</label><input id="accUsername" maxlength="50">
-<div class="row"><button class="btn p" type="submit">ذخیره نمایه</button><button class="btn" type="button" id="cancelProfile">انصراف</button></div>
-</form>
+
 <p id="accMsg" role="status" style="font-size:.85rem"></p>
 <details open id="accountStats" style="margin-top:12px"><summary>آمار و پیشرفت</summary><section id="vP"><div class="qbox"><strong>👤 نمایهٔ من</strong><p id="pIdentity" class="sub">برای همگام‌سازی وارد شوید.</p></div><div class="qbox" style="margin-top:12px"><strong>📈 آمار یادگیری</strong><div id="pStats"></div></div><div id="profileExtras">
 <details open style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">📊 نمودار پیشرفت (۷ روز اخیر)</summary><div id="chart" style="display:flex;gap:6px;margin-top:10px"></div><div class="sub" style="text-align:center"><span class="okc">■</span> درست &nbsp; <span class="badc">■</span> غلط</div></details>
@@ -178,6 +174,12 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">↩ بازیابی پیشرفت حذف‌شده</summary><p class="sub">آخرین وضعیت پیش از پاک کردن پیشرفت، در همین مرورگر نگهداری می‌شود.</p><button class="btn" id="restoreDeleted" type="button">بازیابی آخرین وضعیت</button><p id="restoreMsg" role="status" class="sub"></p></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">📤 اشتراک‌گذاری آمار فردی</summary><p class="sub">آمار کلی و مدال‌های کسب‌شده؛ بدون ایمیل، نام یا پاسخ‌های فردی.</p><textarea id="shareText" rows="4" readonly style="width:100%" hidden></textarea><button class="btn" id="shareStats" type="button">اشتراک‌گذاری آمار</button><p id="shareMsg" role="status" class="sub"></p></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">💾 پشتیبان‌گیری از پیشرفت</summary><textarea id="bk" rows="4" dir="ltr" placeholder="کد پشتیبان" style="width:100%;margin-top:8px"></textarea><div class="row"><button class="btn" id="bkGet">ساخت و کپی کد</button><button class="btn" id="bkPut">بازیابی از کد</button></div><div class="sub" id="bkMsg"></div></details>
+<details open><summary>ویرایش اطلاعات</summary><form id="profileForm" hidden>
+<label>ایمیل</label><input id="infoEmail" dir="ltr" readonly><label>نام</label><input id="accName" maxlength="100">
+<label>نام کاربری</label><input id="accUsername" maxlength="50">
+<div class="row"><button class="btn p" type="submit">ذخیره نمایه</button><button class="btn" type="button" id="cancelProfile">انصراف</button></div>
+</form></details>
+<details open><summary>دوستان</summary><div class="row"><input id="frName" placeholder="نام کاربری دوست" maxlength="50"><button type="button" class="chip" id="frAdd">افزودن</button></div><p class="sub" id="frMsg" role="status"></p><ul id="frList"></ul></details>
 </div>
 </section></details>
 </section>
@@ -207,16 +209,17 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <p id="lbMe" role="status"></p>
 <ol id="lbList"></ol>
 <p class="lbNote">رتبه بر پایهٔ دورهای برده است؛ در برابری، باختِ کمتر جلوتر است. نام شما همان «نام کاربری» در نمایهٔ من است.</p>
-<button type="button" class="chip" id="lbRefresh">به‌روزرسانی</button>
+<button type="button" class="chip" id="lbRefresh">به‌روزرسانی</button> <button type="button" class="chip" id="lbShow"></button><p class="lbNote">با خاموش بودن، نتیجهٔ دورهای تازه در جدول ثبت نمی‌شود.</p>
 </div>
 </section>
 </section>
-<section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section>
+
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <div class="colophon"><p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p><p class="pub">ناشر: کتاب آوا</p></div>
 <p class="ver">نسخه ۳.۱</p>
 </footer>
+<dialog id="secDlg" dir="rtl" onclick="if(event.target===this||event.target.closest('.let:not(:disabled)'))this.close()"><section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section></dialog>
 </main>
 <div id="rvToast" role="status" hidden></div>
 <div id="rvBig" role="status" hidden></div>
@@ -628,7 +631,7 @@ async function showUser(u){
 
  user=u||null;
  $a('accountForm').hidden=!!user;
- $a('profileForm').hidden=true;
+ $a('profileForm').hidden=!user;$a('infoEmail').value=user?user.email:'';
  $a('profileCompact').hidden=!user;
  $a('compactIdentity').textContent=user?user.email:'';
  $a('pIdentity').textContent=user?('وارد شده با: '+user.email):'برای همگام‌سازی وارد شوید.';
@@ -641,7 +644,7 @@ async function showUser(u){
  if(!user||user.id!==uid)return;
  if(e){error(e);return;}
  $a('accName').value=data?.full_name||'';
- $a('accUsername').value=data?.username||'';
+ $a('accUsername').value=data?.username||'';friendsLoad();
  if(!data)message('نمایه پیدا نشد؛ با مدیر برنامه تماس بگیرید.');
 }
 $a('accountOpen').onclick=()=>{message('');view("profile");profileStats();if(!client)message('اتصال به سرویس برقرار نشد. اینترنت را بررسی کنید.');};
@@ -673,7 +676,7 @@ $a('accLogout').onclick=()=>run(async()=>{
 $a('profileForm').onsubmit=e=>{e.preventDefault();run(async()=>{
  if(!user)throw new Error('ابتدا وارد شوید.');
  const {error:e}=await client.from('profiles').update({full_name:$a('accName').value.trim()||null,username:$a('accUsername').value.trim()||null}).eq('id',user.id);
- if(e)throw e;$a('profileForm').hidden=true;$a('profileCompact').hidden=false;message('نمایه ذخیره شد.');
+ if(e)throw e;message('نمایه ذخیره شد.');
 });};
 window.addEventListener('offline',()=>setSync('آفلاین؛ پیشرفت روی این دستگاه ذخیره می‌شود.'));
 window.addEventListener('online',()=>{if(syncReady&&syncUser)saveCloud();else setSync('آنلاین؛ برای همگام‌سازی وارد شوید یا صفحه را تازه کنید.');});
@@ -702,13 +705,22 @@ async function lbLoad(){
   }finally{lbBusy=false;}
 }
 window.addEventListener('fc-round',async ev=>{
-  if(!client)return;
+  if(!client||user?.user_metadata?.hide_board)return;
   const {error:e}=await client.rpc('fc_board_round',{won:ev.detail});
   if(e){$a('lbMe').textContent='نتیجهٔ این دور در جدول ثبت نشد.';return;}
   await lbLoad();
 });
 $a('chBtn').addEventListener('click',()=>{if(!$a('ch').hidden)lbLoad();});
 $a('lbRefresh').onclick=()=>lbLoad();
+function lbShowText(){$a('lbShow').textContent=user?.user_metadata?.hide_board?'🙈 ثبت در جدول: خاموش':'👁 ثبت در جدول: روشن';}
+lbShowText();
+$a('lbShow').onclick=async()=>{if(!client||!user){$a('lbMe').textContent='اول وارد حساب شوید.';return;}const {data,error:e}=await client.auth.updateUser({data:{hide_board:!user.user_metadata?.hide_board}});if(e){$a('lbMe').textContent='تغییر ذخیره نشد.';return;}user=data.user;lbShowText();};
+async function friendsLoad(){if(!client||!user)return;const {data,error:e}=await client.rpc('fc_friend_list');const list=$a('frList');list.replaceChildren();if(e){$a('frMsg').textContent='بخش دوستان هنوز در سرور فعال نشده است.';return;}
+ $a('frMsg').textContent=data.length?'':'هنوز دوستی اضافه نکرده‌اید.';
+ for(const r of data){const li=document.createElement('li'),n=document.createElement('bdi'),x=document.createElement('button');n.textContent=r.username;x.type='button';x.className='chip';x.textContent='حذف';x.onclick=async()=>{await client.rpc('fc_friend_remove',{uname:r.username});friendsLoad();};li.append(n,x);list.append(li);}}
+$a('frAdd').onclick=async()=>{const u=$a('frName').value.trim();if(!u)return;if(!client||!user){$a('frMsg').textContent='اول وارد حساب شوید.';return;}const {data,error:e}=await client.rpc('fc_friend_add',{uname:u});if(e){$a('frMsg').textContent='افزودن ناموفق بود.';return;}if(!data){$a('frMsg').textContent='کاربری با این نام پیدا نشد.';return;}$a('frName').value='';friendsLoad();};
+$a('accountOpen').addEventListener('click',()=>{lbShowText();friendsLoad();});
+$a('chBtn').addEventListener('click',lbShowText);
 setInterval(()=>{if(!document.hidden&&!$a('ch').hidden)lbLoad();},30000);
 if(client){
  client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showUser(session?.user).catch(error),0);});
@@ -721,10 +733,10 @@ if(client){
  const stats=document.getElementById('accountStats'), extras=document.getElementById('profileExtras');
  const overview=document.getElementById('pStats').parentElement;
  const panels=Array.from(extras.querySelectorAll(':scope > details'));
- const names=['progress','history','medals','mastery','restore','share','backup'];
+ const names=['progress','history','medals','mastery','restore','share','backup','info','friends'];
  panels.forEach((p,i)=>{p.dataset.panel=names[i];p.open=true;});
  const nav=document.createElement('div');nav.className='profile-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','بخش‌های نمایه');
- const items=[['overview','📈 آمار یادگیری'],['progress','📊 نمودار پیشرفت'],['history','🕘 تاریخچهٔ آزمون'],['medals','🏅 مدال‌ها'],['mastery','🏆 رکوردها'],['backup','💾 پشتیبان‌گیری'],['restore','↩ بازیابی'],['share','📤 اشتراک‌گذاری']];
+ const items=[['overview','📈 آمار یادگیری'],['progress','📊 نمودار پیشرفت'],['history','🕘 تاریخچهٔ آزمون'],['medals','🏅 مدال‌ها'],['mastery','🏆 رکوردها'],['backup','💾 پشتیبان‌گیری'],['restore','↩ بازیابی'],['share','📤 اشتراک‌گذاری'],['info','✏️ ویرایش اطلاعات'],['friends','👥 دوستان']];
  const buttons=[];
  function show(key){overview.hidden=key!=='overview';panels.forEach(p=>{p.hidden=p.dataset.panel!==key;});buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.key===key)));}
  items.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.key=key;b.textContent=label;b.setAttribute('role','tab');b.onclick=()=>show(key);buttons.push(b);nav.appendChild(b);});
@@ -776,7 +788,7 @@ const oldEnd=endSprint;endSprint=function(){record('sprint',qz.score);return old
 const oldReport=report;report=function(){record('exam',Math.round(exam.ok/20*100));return oldReport()};
 const oldAnswer=answer;answer=function(ok,b){const before=qz.done;const ret=oldAnswer(ok,b);if(!before&&qz.done&&!['exam','sprint'].includes(qz.mode))record(qz.mode,qz.score);return ret};
 setInterval(()=>{if(st.view==='profile')draw()},2500);
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('prefs').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='Escape'){focus(false);return}if(st.view==='quiz'){const n=Number(e.key);if(n>=1&&n<=4&&!qz.done&&!qz.over&&el('opts').children[n-1]?.matches('button')){e.preventDefault();el('opts').children[n-1].click()}else if(e.key==='Enter'&&el('qnext').style.visibility==='visible'&&e.target.tagName!=='BUTTON'){e.preventDefault();el('qnext').click()}}else if(st.view==='study'&&e.target.tagName!=='BUTTON'){if(e.key.toLowerCase()==='f'){e.preventDefault();openNote()}if(e.key.toLowerCase()==='m'){e.preventDefault();el('say').click()}}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('prefs').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='Escape'){focus(false);return}if(st.view==='quiz'){const n=Number(e.key);if(n>=1&&n<=4&&!qz.done&&!qz.over&&el('opts').children[n-1]?.matches('button')){e.preventDefault();el('opts').children[n-1].click()}else if(e.key==='Enter'&&el('qnext').style.visibility==='visible'&&e.target.tagName!=='BUTTON'){e.preventDefault();el('qnext').click()}}else if(st.view==='study'&&e.target.tagName!=='BUTTON'){if(e.key.toLowerCase()==='m'){e.preventDefault();el('say').click()}}});
 })();
 </script>
 
@@ -1098,6 +1110,28 @@ select,textarea{width:100%;padding:10px 12px}
 #prefs input[type=range]{width:100%;accent-color:var(--accent);padding:0;border:0}
 #soundRow{margin:0}#soundRow .chip{flex:1;padding:10px;border-radius:14px}
 #prefClose{width:100%;padding:12px;border-radius:14px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700}
+</style>
+<style id="v31z">
+.tabs,.tabs:is(div){background:color-mix(in srgb,var(--surface) 28%,transparent);backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6);border:1px solid color-mix(in srgb,var(--text) 14%,transparent);box-shadow:0 8px 24px -14px rgba(10,14,50,.4);width:min(340px,calc(100% - 40px));padding:4px}
+.tabs .tab{padding:4px;gap:0;font-size:.68rem}.tab svg{width:20px;height:20px}
+.tabs .tab.on{background:color-mix(in srgb,var(--accent) 78%,transparent)}
+main{padding-bottom:90px}
+.btn{min-height:42px;padding:8px}.row{margin-top:8px}#mark{min-height:46px;font-size:1rem}
+.row #say{flex-basis:56px;height:56px;font-size:.65rem}.row:has(#say){margin-top:12px}
+.chip,#studyMeta+.chips .chip,#qm .chip{padding:5px 11px;font-size:.78rem}
+#q{padding:7px 14px;margin-bottom:8px}.opt{padding-block:9px}.meta{margin:4px 2px 8px}
+#noteArea{display:none!important}
+#vP>.qbox:first-child,#profileCompact #editProfile,#profileCompact #compactIdentity,#cancelProfile{display:none!important}
+#profileCompact{background:none;border:0;box-shadow:none;padding:0}
+.profile-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.profile-nav button{min-height:44px;font-size:.64rem;padding:4px 1px}
+#profileForm{border:0;box-shadow:none;padding:0;margin:0;background:none}
+#frList{list-style:none;padding:0;margin:0}#frList li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+#secOpen{margin-inline-end:6px}
+#secDlg{width:min(440px,92vw);border:0;border-top:4px solid var(--gold);border-radius:22px;padding:14px;background:var(--surface);color:var(--text)}
+#secDlg::backdrop{background:rgba(10,12,35,.55);backdrop-filter:blur(5px)}
+#secDlg #sections{display:block!important}#secDlg #secTitle{margin:0 0 10px;text-align:center}
+#secDlg .letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:none;border:0;padding:0;max-height:55vh;overflow:auto}
+#secDlg .let{min-height:50px}
 </style>
 </body>
 </html>
