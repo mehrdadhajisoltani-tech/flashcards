@@ -147,6 +147,10 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 /* Slightly larger next-question button */
 #qnext{min-height:48px!important;font-size:1.05rem!important;padding:12px 20px!important;}
 </style>
+<style id="study-compact-final">
+#vS #say,#vS #upTo,#vS #undoStudy,#vS #star{min-height:30px!important;height:auto!important;flex:1 1 0!important;min-width:0!important;padding:5px 7px!important;font-size:.74rem!important;line-height:1.35!important;border-radius:10px!important;font-weight:500!important;border:1px solid color-mix(in srgb,var(--border) 65%,transparent)!important;background:color-mix(in srgb,var(--surface) 48%,transparent)!important;color:var(--text)!important;box-shadow:none!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#vS .row:has(#say){gap:8px;align-items:center}#vS .row.trio{gap:6px;margin-top:6px}#vS #undoStudy:disabled{opacity:.45}
+</style>
 </head>
 <body>
 <main>
@@ -199,9 +203,9 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <section id="vS">
 <input id="q" type="search" placeholder="جست‌وجوی واژه یا چم…">
 <div id="card"></div>
-<div class="row"><button class="btn" id="prev">→ پیش</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">پس ←</button></div>
+<div class="row"><button class="btn" id="prev">← پیش</button><button class="btn" id="say">🔊 تلفظ</button><button class="btn" id="next">پس →</button></div>
 <div class="row"><button class="btn good" id="mark">✓ آشنا شدم</button></div>
-<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="desktopKeys">میان‌برها: فاصله: برگرداندن کارت · ← کارت بعدی · → کارت قبلی · K آشنا شدم · S سخت</div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
+<div class="row trio"><button class="btn" id="upTo" type="button">📍 تا این واژه آشنا شدم</button><button class="btn" id="undoStudy" disabled>↶ بازگردانی واپسین دگرش</button><button class="btn" id="star">☆ سخت</button></div><div id="desktopKeys">میان‌برها: فاصله: برگرداندن کارت · → کارت بعدی · ← کارت قبلی · K آشنا شدم · S سخت</div><div id="syncStudy" class="sub" role="status">همگام‌سازی: وارد نشده‌اید</div>
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="fast">⚡ سرعتی</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
@@ -496,11 +500,11 @@ $("star").onclick=function(){var l=list();if(!l.length)return;rememberStudy();va
 var rt;$("reset").onclick=function(){var b=this;if(b.dataset.s){try{var backup={};for(var j=0;j<localStorage.length;j++){var key=localStorage.key(j);if(key.indexOf("fc-")===0&&key!=="fc-deleted-backup")backup[key]=localStorage.getItem(key)}localStorage.setItem("fc-deleted-backup",JSON.stringify(backup));}catch(e){b.textContent="پشتیبان ساخته نشد؛ پاک نشد";delete b.dataset.s;return;}undoState=null;$("undoStudy").disabled=true;known={};hard={};save();saveH();delete b.dataset.s;b.textContent="پاک کردن پیشرفت";clearTimeout(rt);qz.n=0;qz.score=0;qz.streak=0;refresh();return}
 b.dataset.s=1;b.textContent="مطمئنید؟ دوباره بزنید";rt=setTimeout(function(){delete b.dataset.s;b.textContent="پاک کردن پیشرفت"},3500)};
 document.addEventListener("keydown",function(e){if(["INPUT","TEXTAREA","BUTTON"].includes(e.target.tagName)||st.view!=="study")return;
-if(e.key==="ArrowLeft")go(1);else if(e.key==="ArrowRight")go(-1);
+if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
 else if(e.key===" "){e.preventDefault();var f=$("fl");if(f){st.flip=!st.flip;f.classList.toggle("on");SFX.flip()}}
 else if(e.key==="k"||e.key==="K")$("mark").click();else if(e.key==="s"||e.key==="S")$("star").click()});
 var tx=null;$("card").addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
-$("card").addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)go(dx<0?1:-1)},{passive:true});
+$("card").addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)go(dx>0?1:-1)},{passive:true});
 chips();renderHist();renderChart();renderMedals();touchDay();goal(false);renderStudy();
 </script>
 
@@ -1318,6 +1322,24 @@ if(typeof original==='function'){
 .tabs .tab svg{width:26px!important;height:26px!important}
 #vQ #rankBtn,#rankBtn{display:block!important;width:100%!important;min-height:44px!important;margin:6px 0!important;padding:10px 14px!important;font-size:1rem!important;border-radius:14px!important;background:color-mix(in srgb,var(--surface) 48%,transparent)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border)!important;color:var(--text)!important}
 </style>
+<style id="study-compact-final">
+#vS #upTo,#vS #undoStudy,#vS #star{flex:0 1 auto!important;min-width:0!important;min-height:26px!important;height:auto!important;padding:3px 6px!important;font-size:.68rem!important;line-height:1.2!important;font-weight:500!important;border-radius:8px!important;white-space:normal!important;box-shadow:none!important;background:color-mix(in srgb,var(--surface) 48%,transparent)!important;border:1px solid color-mix(in srgb,var(--border) 60%,transparent)!important}
+#vS .row.trio{gap:4px!important;justify-content:center!important;margin-top:5px!important}
+#card .flip.card-forward{animation:cardForward .28s ease-out!important}
+#card .flip.card-backward{animation:cardBackward .28s ease-out!important}
+@keyframes cardForward{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cardBackward{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#card .flip.card-forward,#card .flip.card-backward{animation:none!important}}
+</style>
+<script>
+(function(){var card=document.getElementById('card');if(!card)return;
+function motion(forward){var f=card.querySelector('.flip');if(f)f.classList.add(forward?'card-forward':'card-backward')}
+document.getElementById('next').addEventListener('click',function(){motion(true)});
+document.getElementById('prev').addEventListener('click',function(){motion(false)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')motion(true);if(e.key==='ArrowLeft')motion(false)});
+var x=null;card.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});card.addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>60)motion(d>0)});
+})();
+</script>
 </body>
 </html>
 
