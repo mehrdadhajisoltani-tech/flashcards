@@ -180,7 +180,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="studyMeta"><div class="prog"><div id="bar"></div></div>
 <div class="meta"><span id="kn"></span><span id="pos"></span></div>
 </div><div class="chips"><button class="chip" id="cSmart">🧠 آموزبرگ هوشمند</button><button class="chip" id="cOnly">فقط ناآشنا</button><button class="chip" id="cHard">⭐ سخت‌ها</button><button class="chip" id="cShuf">🔀 بُر زدن</button><button class="chip" id="cAuto">🗣 پخش خودکار تلفظ</button><button class="chip on" id="cSnd">🔔 صدا</button></div>
-<section id="accountDialog" class="hid" dir="rtl"><h2>👤 نمایهٔ من</h2><form id="accountForm">
+<section id="accountDialog" class="hid" dir="rtl"><h2 id="profHead"><span>👤 نمایهٔ من</span><button type="button" id="ibOpen" aria-label="پیام‌ها و اعلان‌ها">💬<b id="ibN" hidden></b></button></h2><form id="accountForm">
 <label>ایمیل</label><input id="accEmail" type="email" required autocomplete="email" dir="ltr">
 <label>رمز عبور</label><input id="accPass" type="password" minlength="6" required autocomplete="current-password" dir="ltr">
 <div class="row"><button class="btn p" type="submit">ورود</button><button class="btn" type="button" id="accSignup">ثبت‌نام</button></div>
@@ -378,7 +378,7 @@ function target(){var n=0;try{n=+localStorage.getItem("fc-target")}catch(e){}ret
 function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===target()){SFX.win();confetti()}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,target()))+" از "+fa(target())}catch(e){}}
 function refresh(){clearInterval(qz.tid);if(st.view==="study")renderStudy();else if(qz.mode==="sprint")startSprint();else newQ()}
 function profileStats(){var k=cards.filter(function(c){return known[c.q]}).length, total=0, right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var pct=cards.length?Math.round(k/cards.length*100):0;var xp=right*10+k*5;var level=Math.floor(xp/100)+1;var streak=0;try{streak=JSON.parse(localStorage.getItem('fc-days')||'{}').n||0}catch(e){};$("pStats").innerHTML='<p>واژه‌های یادگرفته‌شده: '+fa(k)+' از '+fa(cards.length)+' ('+fa(pct)+'٪)</p><div class="prog"><div style="width:'+pct+'%"></div></div><p>پاسخ درست: '+fa(right)+' از '+fa(total)+' · دقت: '+fa(total?Math.round(right/total*100):0)+'٪</p><p>🔥 روزهای پیاپی: '+fa(streak)+'</p><p>⭐ سطح '+fa(level)+' · '+fa(xp)+' امتیاز تجربه</p><div class="prog"><div style="width:'+(xp%100)+'%"></div></div><small>'+fa(100-xp%100)+' امتیاز تا سطح بعد</small>';renderChart();renderHist();renderMedals();renderMastery()}
-function view(v){st.view=v;if(v!=="quiz"){$("rvClock").hidden=true;clearInterval(rvDI)};$("accountDialog").classList.toggle("hid",v!=="profile");$("accountOpen").classList.toggle("on",v==="profile");$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("sections").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");if(v!=="profile")refresh();if(v==="quiz"&&rvOn)rvTimer()}
+function view(v){st.view=v;document.body.classList.toggle("inProfile",v==="profile");if(v!=="quiz"){$("rvClock").hidden=true;clearInterval(rvDI)};$("accountDialog").classList.toggle("hid",v!=="profile");$("accountOpen").classList.toggle("on",v==="profile");$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("sections").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");if(v!=="profile")refresh();if(v==="quiz"&&rvOn)rvTimer()}
 function tg(u){window.open(u,"_blank","noopener")}
 $("qShare").onclick=function(){var t=resultText();if(!t)return;var url=location.origin+location.pathname;if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t))};
 $("goal").onclick=function(){var t=target();try{localStorage.setItem("fc-target",t===5?10:t===10?20:5)}catch(e){}goal(false)};
@@ -759,10 +759,7 @@ $a('lbRefresh').onclick=()=>lbLoad();
 function lbShowText(){$a('lbShow').textContent=user?.user_metadata?.hide_board?'🙈 ثبت در جدول: خاموش':'👁 ثبت در جدول: روشن';}
 lbShowText();
 $a('lbShow').onclick=async()=>{if(!client||!user){$a('lbMe').textContent='اول وارد حساب شوید.';return;}const {data,error:e}=await client.auth.updateUser({data:{hide_board:!user.user_metadata?.hide_board}});if(e){$a('lbMe').textContent='تغییر ذخیره نشد.';return;}user=data.user;lbShowText();};
-async function friendsLoad(){if(!client||!user)return;const {data,error:e}=await client.rpc('fc_friend_list');const list=$a('frList');list.replaceChildren();if(e){$a('frMsg').textContent='بخش دوستان هنوز در سرور فعال نشده است.';return;}
- $a('frMsg').textContent=data.length?'':'هنوز دوستی اضافه نکرده‌اید.';
- for(const r of data){const li=document.createElement('li'),n=document.createElement('bdi'),x=document.createElement('button');n.textContent=r.username;x.type='button';x.className='chip';x.textContent='حذف';x.onclick=async()=>{await client.rpc('fc_friend_remove',{uname:r.username});friendsLoad();};li.append(n,x);list.append(li);}}
-$a('frAdd').onclick=async()=>{const u=$a('frName').value.trim();if(!u)return;if(!client||!user){$a('frMsg').textContent='اول وارد حساب شوید.';return;}const {data,error:e}=await client.rpc('fc_friend_add',{uname:u});if(e){$a('frMsg').textContent='افزودن ناموفق بود.';return;}if(!data){$a('frMsg').textContent='کاربری با این نام پیدا نشد.';return;}$a('frName').value='';friendsLoad();};
+function friendsLoad(){if(window.fcFriends)window.fcFriends();}
 $a('accountOpen').addEventListener('click',()=>{lbShowText();friendsLoad();});
 $a('chBtn').addEventListener('click',lbShowText);
 setInterval(()=>{if(!document.hidden&&!$a('ch').hidden)lbLoad();},30000);
@@ -852,11 +849,13 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 #duel #duOpts button.ok{background:#15803d;color:#fff}#duel #duOpts button.no{background:#b91c1c;color:#fff}
 #duReact:not([hidden]){display:flex;gap:6px}#duLive{min-height:1.5em;font-weight:700}
 #duQ{font-size:1.4rem;font-weight:700;margin:10px 0}
+#duModes{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}#duel #duModes button[aria-pressed="true"]{border:2px solid var(--accent);color:var(--accent)}#duPick[hidden]{display:none}
 </style>
 <dialog id="duel" dir="rtl" aria-label="رقابت دونفره">
 <h2>⚔️ رقابت دونفره</h2>
 <div id="duLobby"><button type="button" id="duHost">ساخت اتاق</button>
 <input id="duCode" dir="ltr" maxlength="5" placeholder="کد اتاق" aria-label="کد اتاق"><button type="button" id="duJoin">پیوستن</button></div>
+<div id="duPick"><p>نوع آزمونک (سازندهٔ اتاق انتخاب می‌کند)</p><div id="duModes" role="group" aria-label="نوع آزمونک"></div></div>
 <p id="duMsg" role="status"></p>
 <button type="button" id="duInvite" hidden>📤 ارسال دعوت</button>
 <p id="duScore"></p><div class="chTime" id="duTug" hidden><i></i></div><div class="chTime"><i id="duBar"></i></div><p id="duLive" role="status"></p><div id="duQ" dir="auto"></div><div id="duOpts"></div>
@@ -870,35 +869,44 @@ var $=function(i){return document.getElementById(i)},N=20,ch=null,host,code,me,f
 function bar(sec){var e=$("duBar");e.style.transition="none";e.style.width=sec?"100%":"0";if(sec){void e.offsetWidth;e.style.transition="width "+sec+"s linear";e.style.width="0"}}
 var open=document.createElement("button");open.type="button";open.id="duOpen";open.textContent="⚔️ رقابت دونفره";var row=document.createElement("div");row.id="modes";$("chBtn").before(row);row.append($("chBtn"),open);
 function msg(t){$("duMsg").textContent=t}
+var MODES={mc:"چهارگزینه‌ای",learned:"✅ آشناشده‌ها",rev:"🔄 برعکس",syn:"🔗 مترادف",sprint:"⏱ ۶۰ ثانیه",fast:"⚡ سرعتی (۳ جان)",wrong:"🔁 اشتباه‌ها",exam:"📝 آزمون جامع"},pick="mc",mode="mc",lives=3,foeLives=3,endAt=0,clock;
+Object.keys(MODES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=MODES[k];b.setAttribute("aria-pressed",String(k===pick));b.onclick=function(){pick=k;Array.prototype.forEach.call($("duModes").children,function(x){x.setAttribute("aria-pressed",String(x===b))})};$("duModes").appendChild(b)});
 function name(){return($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}
 function send(e,p){if(ch)ch.send({type:"broadcast",event:e,payload:p||{}})}
 function clear(){clearTimeout(timer);bar(0);$("duLive").textContent="";$("duOpts").replaceChildren();$("duQ").textContent=""}
-function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duTug").hidden=$("duReact").hidden=true;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
+function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duTug").hidden=$("duReact").hidden=true;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;clearInterval(clock);$("duPick").hidden=false;msg("")}
 function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[j];a[j]=x}return a}
-function make(){var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,N).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,o:mix(o),r:c.a}})}
+function make(){var all=cards.filter(function(c){return c.q&&c.a}),syns=all.filter(function(c){return c.s}),pool=all;
+if(pick==="learned")pool=all.filter(function(c){return known[c.q]});else if(pick==="wrong")pool=all.filter(function(c){return wrong[c.q]});else if(pick==="syn")pool=syns;
+var n=pick==="sprint"?60:N,list=mix(pool.slice()).slice(0,n);
+if(pick==="exam"){var sy=mix(syns.slice()),pl=mix(all.slice());list=[];for(var j=0;j<N;j++)list.push(j%2?sy[j>>1]:pl[j>>1])}
+return list.map(function(c,j){if(pick==="syn"||(pick==="exam"&&j%2)){var own=c.s.split("; "),r=own[Math.floor(Math.random()*own.length)],o=[r];mix(syns.slice()).some(function(d){var u=d.s.split("; ")[0];if(own.indexOf(u)<0&&o.indexOf(u)<0)o.push(u);return o.length===4});return{q:c.q,o:mix(o),r:r}}
+var f=pick==="rev"?"q":"a",o2=[c[f]];mix(all.slice()).some(function(d){if(d.a!==c.a&&o2.indexOf(d[f])<0)o2.push(d[f]);return o2.length===4});return{q:pick==="rev"?c.a:c.q,o:mix(o2),r:c[f]}})}
 function board(){var a=sc+foeGifts,b=fsc+gifts;$("duScore").textContent=name()+": "+fa(a)+" ⚔️ "+foe.name+": "+fa(b);$("duTug").firstChild.style.width=(a+b?a/(a+b)*100:50)+"%"}
-function begin(list){qs=list;sc=fsc=row3=0,gifts=0,foeGifts=0;playing=true;$("duTug").hidden=$("duReact").hidden=false;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
-function start(){begin(make());send("start",{to:foe.id,hid:me,name:name(),qs:qs});show(0)}
-function show(n){i=n;mine=theirs=false;clear();msg((n===N-1?"🔥 پرسش سرنوشت‌ساز! ":"")+"پرسش "+fa(n+1)+" از "+fa(N)+" · ۷ ثانیه");bar(7);var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();$("duel").classList.toggle("duFinal",n===N-1);
+function begin(list,m){qs=list;mode=MODES[m]?m:"mc";lives=foeLives=3;clearInterval(clock);$("duPick").hidden=true;sc=fsc=row3=0,gifts=0,foeGifts=0;playing=true;$("duTug").hidden=$("duReact").hidden=false;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
+function start(){var list=make();if(!list.length){msg("برای این آزمونک هنوز واژه‌ای ندارید؛ نوع دیگری انتخاب کنید.");$("duPick").hidden=$("duAgain").hidden=false;return}begin(list,pick);send("start",{to:foe.id,hid:me,name:name(),qs:qs,mode:mode});run()}
+function run(){if(mode==="sprint"){endAt=Date.now()+60000;clock=setInterval(function(){var left=Math.ceil((endAt-Date.now())/1000);if(left>0){msg(MODES.sprint+" · "+fa(left)+" ثانیه مانده");return}clearInterval(clock);if(host){send("end",{sc:sc,gifts:gifts});end()}},250)}if(host||mode==="sprint")show(0)}
+function show(n){i=n;mine=theirs=false;clear();var last=n===qs.length-1&&mode!=="sprint";if(mode!=="sprint"){msg(MODES[mode]+" · "+(last?"🔥 پرسش سرنوشت‌ساز! ":"")+"پرسش "+fa(n+1)+" از "+fa(qs.length)+(mode==="fast"?" · "+"❤️".repeat(lives):" · ۷ ثانیه"));bar(7)}var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();$("duel").classList.toggle("duFinal",last);
 q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=function(){answer(o,b)};$("duOpts").appendChild(b)});
+if(mode==="sprint")return;
 if(host){send("q",{n:n});timer=setTimeout(function(){if(!mine)answer(null);next()},7500)}else timer=setTimeout(function(){answer(null)},7000)}
-function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?1:0,g=ok?0:o===null?1:2;row3=ok?row3+1:0;sc+=p;gifts+=g;$("duLive").textContent=ok?(row3>=3?"🔥 "+fa(row3)+" پاسخ پیاپی! +۱ امتیاز":"⚡ درست! +۱ امتیاز"):o===null?"⏰ وقت تموم شد! +۱ برای حریف":"💥 اشتباه! +۲ برای حریف";
+function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?1:0,g=ok?0:o===null?1:2;row3=ok?row3+1:0;if(!ok&&mode==="fast")lives--;sc+=p;gifts+=g;$("duLive").textContent=ok?(row3>=3?"🔥 "+fa(row3)+" پاسخ پیاپی! +۱ امتیاز":"⚡ درست! +۱ امتیاز"):o===null?"⏰ وقت تموم شد! +۱ برای حریف":"💥 اشتباه! +۲ برای حریف";
 Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if(x.textContent===q.r)x.className="ok"});if(b&&!ok)b.className="no";
-$("duel").classList.remove("duHit","duMiss");void $("duel").offsetWidth;$("duel").classList.add(ok?"duHit":"duMiss");board();send("ans",{n:i,sc:sc,gifts:gifts});msg("منتظر حریف…");check()}
+$("duel").classList.remove("duHit","duMiss");void $("duel").offsetWidth;$("duel").classList.add(ok?"duHit":"duMiss");board();send("ans",{n:i,sc:sc,gifts:gifts,h:lives});if(mode==="sprint"){timer=setTimeout(function(){if(i+1<qs.length){mine=false;show(i+1)}},900);return}msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
-function next(){if(!playing)return;if(i+1<N)show(i+1);else{send("end",{sc:sc,gifts:gifts});end()}}
-function end(){playing=false;clear();board();var a=sc+foeGifts,b=fsc+gifts;$("duel").classList.remove("duFinal","duHit","duMiss");msg(a>b?"🏆 قهرمان میدان شدی!":a<b?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(window.fcPts&&a>=b)fcPts("duel",a>b?20:10);$("duAgain").hidden=!host}
-function gone(){if(!foe)return;playing=false;clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
+function next(){if(!playing)return;if(i+1<qs.length&&!(mode==="fast"&&(lives<=0||foeLives<=0)))show(i+1);else{send("end",{sc:sc,gifts:gifts});end()}}
+function end(){playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=$("duPick").hidden=!host}
+function gone(){if(!foe)return;playing=false;clearInterval(clock);clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
 leave();host=isHost;code=c;me=Math.random().toString(36).slice(2);$("duLobby").hidden=true;msg("در حال اتصال…");
 ch=client.channel("duel-"+c,{config:{presence:{key:me}}});
 var on=function(e,f){ch.on("broadcast",{event:e},function(m){f(m.payload)})};
-on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.id});return}if(foe)return;foe={id:p.id,name:String(p.name).slice(0,30)};start()});
-on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs)});
+on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.id});return}if(foe)return;foe={id:p.id,name:String(p.name).slice(0,30),un:String(p.un||"").slice(0,50)};start()});
+on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs,p.mode);run()});
 on("full",function(p){if(p.to===me){leave();msg("این اتاق پر است.")}});
-on("q",function(p){if(!host&&playing){if(!mine&&p.n>0)answer(null);show(p.n)}});
-on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;foeGifts=+p.gifts||0;board();if(p.n===i){theirs=true;if(!mine)$("duLive").textContent="⚡ حریف پاسخ داد، عجله کن!";check()}});
+on("q",function(p){if(!host&&playing){if(!mine&&qs&&$("duOpts").children.length)answer(null);show(p.n)}});
+on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;foeGifts=+p.gifts||0;if(p.h!==undefined)foeLives=+p.h;board();if(mode!=="sprint"&&p.n===i){theirs=true;if(!mine)$("duLive").textContent="⚡ حریف پاسخ داد، عجله کن!";check()}});
 on("end",function(p){if(!host&&playing){fsc=+p.sc||0;foeGifts=+p.gifts||0;end()}});
 on("emo",function(p){if(foe)$("duLive").textContent=foe.name+": "+String(p.e).slice(0,4)});
 on("bye",gone);
@@ -906,7 +914,7 @@ ch.on("presence",{event:"leave"},function(e){if(foe&&(host?e.key===foe.id:e.key=
 ch.on("presence",{event:"join"},function(e){if(!host&&foe&&e.newPresences[0]&&e.newPresences[0].host)foe.key=e.key});
 ch.on("presence",{event:"sync"},function(){if(host||!foe)return;var st=ch.presenceState();Object.keys(st).forEach(function(k){if(st[k][0].host)foe.key=k})});
 var mineCh=ch;ch.subscribe(function(st){if(ch!==mineCh)return;
-if(st==="SUBSCRIBED"){ch.track({host:host});if(host){msg("کد اتاق: "+code+" · منتظر حریف…");$("duInvite").hidden=false}else{send("join",{id:me,name:name()});wait=setTimeout(function(){leave();msg("اتاقی با این کد پیدا نشد.")},8000)}}
+if(st==="SUBSCRIBED"){ch.track({host:host});if(host){msg("کد اتاق: "+code+" · منتظر حریف…");$("duInvite").hidden=false}else{send("join",{id:me,name:name(),un:$("accUsername").value.trim()});wait=setTimeout(function(){leave();msg("اتاقی با این کد پیدا نشد.")},8000)}}
 else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")msg("اتصال برقرار نشد. خارج شو و دوباره امتحان کن.")})}
 open.onclick=function(){$("duel").showModal()};
 $("duHost").onclick=function(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";for(var k=0;k<5;k++)c+=a[Math.floor(Math.random()*a.length)];connect(c,true)};
@@ -1355,6 +1363,47 @@ var x=null;card.addEventListener('touchstart',function(e){x=e.touches[0].clientX
 #vS .row.trio{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;direction:rtl!important}
 #vS .row.trio #upTo,#vS .row.trio #undoStudy,#vS .row.trio #star{width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:7px 4px!important;font-size:clamp(12px,3.3vw,15px)!important;line-height:1.35!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important}
 </style>
+<style>
+body.inProfile #title,body.inProfile header.hero .sub{display:none!important}
+#profHead{display:flex;justify-content:space-between;align-items:center}
+#ibOpen{position:relative;font-size:1.3rem;border:1px solid var(--border);background:var(--surface);border-radius:50%;width:44px;height:44px;cursor:pointer}
+#ibN{position:absolute;top:-4px;left:-4px;background:#dc2626;color:#fff;border-radius:99px;font-size:.7rem;padding:1px 6px}#ibN[hidden]{display:none}
+#inbox{width:min(440px,94vw);max-height:80vh;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);padding:16px}
+#inbox li,#frList li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}
+#inbox ul{list-style:none;padding:0}#frList details{width:100%;font-size:.85rem}
+</style>
+<dialog id="inbox" dir="rtl" aria-label="اعلان‌ها"><h3>💬 اعلان‌ها</h3><ul id="ibList"></ul><button type="button" class="chip" id="ibClose">بستن</button></dialog>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},items=[];
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+function btn(x,f){var b=el("button",x);b.type="button";b.className="chip";b.onclick=f;return b}
+async function rpc(n,a){var c=window.fcClient;if(!c)return{error:1};var s=await c.auth.getSession();if(!s.data.session)return{error:1};return c.rpc(n,a)}
+function badge(){var n=items.filter(function(x){return !x.seen}).length;$("ibN").hidden=!n;$("ibN").textContent=n.toLocaleString("fa-IR")}
+function draw(){var u=$("ibList");u.replaceChildren();items.forEach(function(x){var li=el("li"),n=x.username;
+if(x.kind==="request"){li.append(el("span",n+" درخواست دوستی فرستاده است"),btn("✅ قبول",function(){answer(x.id,true)}),btn("✖ رد",function(){answer(x.id,false)}))}
+else li.append(el("span",n+(x.kind==="accepted"?" درخواست دوستی شما را قبول کرد 🎉":" درخواست دوستی شما را رد کرد")));u.append(li)});
+if(!items.length)u.append(el("li","اعلانی ندارید."))}
+async function inbox(){var r=await rpc("fc_inbox");items=r.error?[]:r.data||[];badge();draw()}
+async function answer(id,ok){await rpc("fc_req_answer",{rid:id,ok:ok});await inbox();window.fcFriends()}
+$("ibOpen").onclick=async function(){$("inbox").showModal();await inbox();await rpc("fc_inbox_seen");items.forEach(function(x){x.seen=true});badge()};
+$("ibClose").onclick=function(){$("inbox").close()};
+window.fcFriends=async function(){inbox();var r=await rpc("fc_friends"),list=$("frList");list.replaceChildren();
+if(r.error){$("frMsg").textContent="برای دوستان، وارد شوید و فایل SQL را در سرور اجرا کنید.";return}
+$("frMsg").textContent=r.data.length?"":"هنوز دوستی ندارید.";
+r.data.forEach(function(f){var li=el("li"),d=el("details");d.append(el("summary","⚔️ برد "+f.wins+" · باخت "+f.losses+" · مساوی "+f.draws));
+(f.games||[]).forEach(function(g){d.append(el("div",new Date(g.at).toLocaleDateString("fa-IR")+" — شما "+g.mine+"، دوستتان "+g.theirs))});
+var f2=f.info||{},pt=+f2.points||0,dy=f2.days||{},y=new Date();y.setDate(y.getDate()-1);
+var live=[new Date(),y].some(function(x){return dy.last===x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()});
+var rk=[[2500,"👑 علّامه"],[1000,"🏅 استاد"],[400,"⚖️ کارشناس"],[150,"🎓 دانش‌پژوه"],[50,"📘 کارآموز"],[0,"🌱 نوآموز"]].filter(function(x){return pt>=x[0]})[0][1];
+var card=el("div",rk+" · "+pt.toLocaleString("fa-IR")+" امتیاز · 📚 "+(+f2.known||0).toLocaleString("fa-IR")+" واژهٔ آشنا · 🔥 "+(live?+dy.n||0:0).toLocaleString("fa-IR")+" روز پیاپی");card.style.cssText="width:100%;font-size:.85rem;order:1";d.style.order=2;
+li.append(el("bdi",f2.name?f2.name+" (@"+f.username+")":f.username),card,btn("حذف",async function(){if(!confirm("این دوست و نتایج بازی‌ها حذف شود؟"))return;await rpc("fc_req_remove",{uname:f.username});window.fcFriends()}),d);list.append(li)})};
+window.fcResult=function(u,a,b,o){rpc("fc_duel_save",{uname:u,mine:a,theirs:b,outcome:o})};
+$("frAdd").onclick=async function(){var u=$("frName").value.trim();if(!u)return;var r=await rpc("fc_req_send",{uname:u});
+$("frMsg").textContent=r.error?"ارسال ناموفق بود؛ وارد حساب شده‌اید؟":({sent:"درخواست دوستی فرستاده شد.",friends:"اکنون دوست هستید.",exists:"پیش‌تر درخواست داده‌اید یا دوست هستید."})[r.data]||"کاربری با این نام پیدا نشد.";if(!r.error)$("frName").value=""};
+setInterval(function(){if(!document.hidden)inbox()},30000);setTimeout(inbox,2000);
+})();
+</script>
 </body>
 </html>
 
