@@ -199,11 +199,13 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <button class="btn p" id="qnext" style="width:100%;visibility:hidden">پرسش پس</button>
 <p id="resMsg" class="sub" role="status"></p>
 <div class="row" id="qshare" hidden><button type="button" class="btn" id="qShare">📤 اشتراک نتیجه</button></div>
+<section id="challengeBox">
+<div id="chDaily"><span id="days"></span> <button type="button" class="chip" id="goal" title="تغییر هدف روزانه"></button></div>
+<b id="tdHead"></b><ul id="tdList"></ul><p class="sub">چالش‌ها با پاسخ دادن در «آزمونک‌ها» و زدن «آشنا شدم» پیش می‌روند.</p>
+</section>
 <button type="button" id="chBtn" aria-pressed="false">🔥 رقابت تک‌نفره</button>
 <section id="ch" hidden aria-label="رقابت تک‌نفره">
-<div id="chDaily"><span id="days"></span> <button type="button" class="chip" id="goal" title="تغییر هدف روزانه"></button></div>
-<div id="chBot"><div class="chBtns" id="botLv"><button type="button" data-p=".4">🐣 آسان (تمرینی)</button><button type="button" data-p=".6">⚖️ متوسط</button><button type="button" data-p=".8">🧠 سخت</button></div><p id="botSay" role="status"></p></div>
-<div id="chQuest"><p id="qsText"></p><p id="qsEvent" role="status"></p><div class="chBtns"><button type="button" id="pwShield">🛡 سپر</button><button type="button" id="pwTime">⏳ وقت دوباره</button></div></div>
+
 <div class="chTop"><span>شما <b id="chYou"></b></span><span class="chLine"><i id="chFill"></i></span><span><b id="chFoe"></b> حریف</span></div>
 <p id="chCombo"></p><p id="chInfo"></p><p id="chMsg" role="status"></p>
 <div class="chBtns"><button type="button" id="chShare">اشتراک نتیجه</button><button type="button" id="chReset">آغاز دوباره</button></div>
@@ -220,7 +222,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <div class="colophon"><p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p><p class="pub">ناشر: کتاب آوا</p></div>
-<p class="ver">نسخه ۳.۱</p>
+<p class="ver">نسخه ۳.۲</p>
 </footer>
 <dialog id="secDlg" dir="rtl" onclick="if(event.target===this||event.target.closest('.let:not(:disabled)'))this.close()"><section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section></dialog>
 </main>
@@ -436,8 +438,7 @@ setInterval(function(){if(!chOn||qz.done||qz.over||!qz.cur)return;if(st.view!=="
 new MutationObserver(function(){if(chOn&&!qz.done)chClock()}).observe($("opts"),{childList:true});
 function chAnswer(ok){var m="",p=1,fast=Date.now()-chT0<2000;chStop();
 if(ok){chCombo++;if(chCombo>=3)p=2;if(fast)p++;chS.y+=p;if(p>1)m="+"+fa(p)+" امتیاز"+(fast?" ⚡":"")}
-else{chCombo=0}
-if(window.aiTurn)chS.f+=window.aiTurn();
+else{chCombo=0;chS.f++}
 if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0}$("chMsg").textContent=m;chDraw()}
 function chSet(on){chOn=on;$("chTimeBox").hidden=!on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw();if(!qz.done)chClock()}}
 $("chBtn").onclick=function(){chSet(!chOn)};
@@ -709,7 +710,7 @@ async function lbLoad(){
   }finally{lbBusy=false;}
 }
 window.addEventListener('fc-round',async ev=>{
-  if(!client||user?.user_metadata?.hide_board||localStorage.getItem('fc-bot')==='0.4')return;
+  if(!client||user?.user_metadata?.hide_board)return;
   const {error:e}=await client.rpc('fc_board_round',{won:ev.detail});
   if(e){$a('lbMe').textContent='نتیجهٔ این دور در جدول ثبت نشد.';return;}
   await lbLoad();
@@ -758,7 +759,13 @@ if(client){
 #prefs .prefValue{display:block;text-align:left;color:var(--muted);font-size:.85rem}
 #prefReset{margin:8px 0}
 </style>
-<dialog id="prefs" dir="rtl"><h2>⚙ تنظیمات</h2><div class="grp"><h3>🎨 ظاهر</h3><label>حالت نمایش</label><select id="prefMode"><option value="system">همگام با سیستم</option><option value="light">روشن</option><option value="dark">تاریک</option></select><label>رنگ برنامه</label><select id="prefColor"><option value="">بنفش</option><option value="theme-ocean">اقیانوسی</option><option value="theme-rose">رز</option><option value="theme-forest">جنگلی</option></select></div><div class="grp"><h3>🔤 کارت</h3><label>اندازهٔ نوشتهٔ کارت</label><input id="prefFont" type="range" min="80" max="160" step="10"><output class="prefValue" id="fontVal"></output><label>ارتفاع کارت</label><input id="prefHeight" type="range" min="160" max="440" step="20"><output class="prefValue" id="heightVal"></output></div><div class="grp"><h3>🔊 صدا</h3><div class="chips" id="soundRow"></div></div><div class="chips"><button class="chip" id="focusBtn" type="button">حالت تمرکز</button><button class="chip" id="fullBtn" type="button">تمام‌صفحه</button></div><p class="sub">میان‌برها: ۱ تا ۴ پاسخ، Enter پرسش بعد، F یادداشت، M تلفظ، Esc خروج از تمرکز یا تمام‌صفحه. در آموزبرگ: فاصله برگرداندن، ← و → جابه‌جایی، K آشنا، S سخت.</p><button class="chip" id="prefReset" type="button">بازگشت به تنظیمات پیش‌فرض</button><button class="btn p" id="prefClose" type="button">بستن</button></dialog>
+<dialog id="prefs" dir="rtl"><div class="pHead"><b>⚙ تنظیمات</b><button type="button" id="prefClose" aria-label="بستن">✕</button></div>
+<label class="pRow"><span>حالت</span><select id="prefMode"><option value="system">سیستم</option><option value="light">روشن</option><option value="dark">تاریک</option></select></label>
+<label class="pRow"><span>رنگ</span><select id="prefColor"><option value="">بنفش</option><option value="theme-ocean">اقیانوسی</option><option value="theme-rose">رز</option><option value="theme-forest">جنگلی</option></select></label>
+<label class="pRow"><span>نوشته</span><input id="prefFont" type="range" min="80" max="160" step="10"><output id="fontVal"></output></label>
+<label class="pRow"><span>کارت</span><input id="prefHeight" type="range" min="160" max="440" step="20"><output id="heightVal"></output></label>
+<div class="chips" id="soundRow"></div>
+<div class="chips"><button class="chip" id="focusBtn" type="button">حالت تمرکز</button><button class="chip" id="fullBtn" type="button">تمام‌صفحه</button><button class="chip" id="prefReset" type="button">بازنشانی</button></div></dialog>
 <script>
 (function(){
 const el=id=>document.getElementById(id), root=document.documentElement;
@@ -1171,51 +1178,69 @@ g('secA').addEventListener('click',function(){d.close();g('tS').click();g('card'
 .profile-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
 .profile-nav button{font-size:.72rem}
 </style>
-<script>(function(){
-if(typeof chAnswer!=='function')return;
-var g=function(i){return document.getElementById(i)};
-var Q=[{t:'۵ پاسخ درست پیاپی',n:5,k:'combo'},{t:'۴ پاسخ برق‌آسا (زیر ۲ ثانیه)',n:4,k:'fast'},{t:'۷ پاسخ درست در یک دور',n:7,k:'ok'}];
-var q,prog,done,shield,used,ev='';
-function draw(){g('qsText').textContent='🎲 مأموریت: '+q.t+(done?' ✅':' · '+fa(prog)+' از '+fa(q.n))+' (جایزه ۲ امتیاز)';
-g('qsEvent').textContent=shield?'🛡 سپر فعال است':ev==='gold'?'🌟 پرسش طلایی: درست بگویید، ۲ امتیاز اضافه':ev==='bomb'?'💣 پرسش بمب: اشتباه کنید، حریف ۲ امتیاز می‌گیرد':'';
-g('pwShield').disabled=used.s;g('pwTime').disabled=used.t}
-function fresh(){q=Q[Math.floor(Math.random()*Q.length)];prog=0;done=false;shield=false;used={s:false,t:false};ev='';draw()}
-function roll(){var r=Math.random();ev=r<.18?'gold':r<.32?'bomb':''}
-var old=chAnswer;
-chAnswer=function(ok){
- if(!ok&&shield){shield=false;chStop();g('chMsg').textContent='🛡 سپر این اشتباه را دفع کرد.';roll();draw();return}
- var fast=Date.now()-chT0<2000,bonus='';
- if(ok&&ev==='gold'){chS.y+=2;bonus='🌟 جایزهٔ طلایی!'}
- if(!ok&&ev==='bomb'){chS.f+=2;bonus='💥 بمب ترکید!'}
- if(!done){if(q.k==='combo')prog=ok?prog+1:0;else if(ok&&(q.k==='ok'||fast))prog++;
-  if(prog>=q.n){done=true;chS.y+=2;bonus='🏅 مأموریت انجام شد!';if(typeof confetti==='function')confetti()}}
- if(navigator.vibrate&&snd)navigator.vibrate(ok?25:[60,40,60]);
- var r=old(ok);
- if(bonus)g('chMsg').textContent=bonus+' '+g('chMsg').textContent;
- if(chS.y===0&&chS.f===0)fresh();else{roll();draw()}
- return r};
-g('pwShield').onclick=function(){used.s=true;shield=true;draw()};
-g('pwTime').onclick=function(){used.t=true;draw();if(!qz.done)chClock()};
-fresh();
-})()</script>
-<style id="v31ai">
-#chBot{margin:6px 0}#botSay{margin:4px 0;min-height:1.6em;font-weight:700}
-#ch #botLv button[aria-pressed="true"]{background:var(--gold);color:#171b45}
+<style id="v31h">#chHud{display:none;margin-bottom:8px;padding:6px 12px;border-radius:14px;background:#1b2148;color:#f4efe2;text-align:center}#vQ.tr:not(.noq) #chHud{display:block}#chHud #botSay{margin:0;font-size:.78rem}#ch button{text-decoration:none!important}</style>
+<style id="v31d">
+#chToday{margin:8px 0;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.07);text-align:start}
+#tdList{list-style:none;margin:4px 0 0;padding:0}#tdList li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}#tdList li.ok{color:#86efac}
+</style>
+<style id="v31o">
+#vQ:not(.tr) #challengeBox,#chBtn,#modes #chBtn,#ch{display:none!important}
+#challengeBox{padding:14px;border-radius:20px;border:1px solid var(--gold);background:color-mix(in srgb,var(--surface) 55%,transparent);margin-bottom:10px}
+#challengeBox #chDaily{margin-bottom:10px}#tdHead{display:block}
+#challengeBox .sub{margin:8px 0 0;font-size:.74rem}
+#tdList{list-style:none;margin:8px 0 0;padding:0}#tdList li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}#tdList li.ok{color:var(--ok);font-weight:700}
 </style>
 <script>(function(){
-var g=function(i){return document.getElementById(i)},lv=.6,hit=false,timer;
-try{lv=+localStorage.getItem('fc-bot')||.6}catch(e){}
-var btns=[].slice.call(g('botLv').children);
-function mark(){btns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.p===lv))})}
-function say(t){g('botSay').textContent='🤖 دادیار: '+t}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function think(){clearTimeout(timer);hit=Math.random()<lv;say('دارم فکر می‌کنم…');timer=setTimeout(function(){say('جوابم را دادم، نوبت شماست!')},800+Math.random()*2500)}
-window.aiTurn=function(){clearTimeout(timer);say(hit?pick(['درست زدم، یک امتیاز برای من 😎','این یکی را بلد بودم!','ماده و تبصره‌اش را حفظم 📚']):pick(['ای وای، اشتباه زدم 😅','اعتراض دارم، سؤال سخت بود!','این دفعه را نشنیده بگیرید 🙈']));return hit?1:0};
-btns.forEach(function(b){b.onclick=function(){lv=+b.dataset.p;if(chS.y||chS.f){say('سطح را بین دو دور عوض کنید.');lv=+localStorage.getItem('fc-bot')||.6;return}try{localStorage.setItem('fc-bot',lv)}catch(e){}mark();think()}});
-new MutationObserver(think).observe(g('opts'),{childList:true});
-mark();think();
+var g=function(i){return document.getElementById(i)},KEY='fc-daily',combo=0,t0=Date.now();
+var POOL={ok:['پاسخ درست بدهید',[15,20,30]],combo:['پاسخ درست پیاپی بزنید',[5,7,10]],fast:['پاسخ زیر ۳ ثانیه بدهید',[5,8,10]],learn:['واژه را «آشنا شدم» بزنید',[5,10,15]]};
+function day(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function yest(){var y=new Date();y.setDate(y.getDate()-1);return day(y)}
+function load(){var now=new Date(),t=day(now),r={};try{r=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ if(r.d!==t||!r.tasks||r.tasks.some(function(x){return !POOL[x.k]})){var seed=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5),keys=Object.keys(POOL);keys.splice(seed%keys.length,1);
+  r={d:t,streak:r.streak||0,last:r.last||'',tasks:keys.map(function(k,i){return{k:k,n:POOL[k][1][(seed+i)%3],p:0}})}}
+ return r}
+function draw(r){var live=r.last===r.d||r.last===yest()?r.streak:0;
+ g('tdHead').textContent='📅 چالش امروز'+(live?' · 🏆 '+fa(live)+' روز کامل پیاپی':'');
+ g('tdList').replaceChildren.apply(g('tdList'),r.tasks.map(function(x){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span'),done=x.p>=x.n;
+  a.textContent=(done?'✅ ':'▫️ ')+fa(x.n)+' '+POOL[x.k][0];b.textContent=fa(Math.min(x.p,x.n))+'/'+fa(x.n);if(done)li.className='ok';li.append(a,b);return li}))}
+function bump(f){var r=load(),count=function(){return r.tasks.filter(function(x){return x.p>=x.n}).length},before=count();
+ r.tasks.forEach(function(x){if(x.p<x.n)x.p=f(x)});
+ if(count()===r.tasks.length&&r.last!==r.d){r.streak=r.last===yest()?r.streak+1:1;r.last=r.d}
+ try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}draw(r);if(count()>before&&typeof confetti==='function')confetti()}
+var old=answer;
+answer=function(ok,b){var was=qz.done,res=old(ok,b);
+ if(!was&&qz.done){combo=ok?combo+1:0;var fast=Date.now()-t0<3000;
+  bump(function(x){if(x.k==='ok')return x.p+(ok?1:0);if(x.k==='fast')return x.p+(ok&&fast?1:0);if(x.k==='combo')return Math.max(x.p,combo);return x.p})}
+ return res};
+new MutationObserver(function(){t0=Date.now()}).observe(g('opts'),{childList:true});
+g('mark').addEventListener('click',function(){bump(function(x){return x.k==='learn'?x.p+1:x.p})});
+g('accountOpen').addEventListener('click',function(){draw(load())});g('tQ').addEventListener('click',function(){draw(load())});
+draw(load());
 })()</script>
-<style id="v31h">#chHud{display:none;margin-bottom:8px;padding:6px 12px;border-radius:14px;background:#1b2148;color:#f4efe2;text-align:center}#vQ.tr:not(.noq) #chHud{display:block}#chHud #botSay{margin:0;font-size:.78rem}#ch button{text-decoration:none!important}</style>
-<script>(function(){var t=document.getElementById('chTimeBox'),h=document.createElement('div');h.id='chHud';h.append(document.querySelector('#ch .chTop'),document.getElementById('botSay'));t.before(h)})()</script>
+<style id="v31s">
+.qTabs button,#vQ .qTabs button{padding:6px!important;min-height:0!important;font-size:.8rem!important;border-radius:12px!important}
+#challengeBox{padding:8px 12px;border-radius:14px;margin-bottom:6px;font-size:.78rem}
+#challengeBox #chDaily{margin-bottom:4px}#challengeBox #goal{font-size:.7rem;padding:2px 8px}
+#tdList{margin-top:2px}#tdList li{padding:3px 0}#challengeBox .sub{font-size:.66rem;margin-top:4px;line-height:1.5}
+#modes{display:flex;gap:6px;margin:0!important}
+#modes button,#rankBtn,#vQ #rankBtn,#modes #soonMulti{padding:6px 8px!important;margin:0!important;min-height:0!important;font-size:.75rem!important;line-height:1.6;border-width:1px!important;border-radius:12px!important}
+#rankBtn{display:block;width:100%;margin-top:6px!important}
+</style>
+<style id="v32">
+#prefs{width:min(320px,90vw);margin:auto;padding:12px 14px;border-radius:18px;border-top-width:3px;font-size:.82rem}
+.pHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+#prefs #prefClose{width:28px;height:28px;padding:0;border-radius:50%;background:transparent;color:var(--text);border:1px solid var(--border)}
+#prefs .pRow{display:flex;align-items:center;gap:8px;margin:0;padding:5px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.pRow span{flex:0 0 48px}.pRow output{flex:0 0 52px;text-align:left;font-size:.72rem;color:var(--muted)}
+#prefs select{flex:1;padding:3px 8px;margin:0;border-radius:10px}#prefs input[type=range]{flex:1;margin:0;min-width:0}
+#prefs .chips{margin:8px 0 0;gap:5px;flex-wrap:nowrap}#prefs .chips .chip{flex:1;padding:5px 4px;font-size:.7rem;border-radius:10px}
+#challengeBox{padding:9px 12px;border-radius:14px;font-size:.8rem;margin-bottom:6px}
+#challengeBox #chDaily{margin-bottom:4px}#challengeBox #goal{padding:2px 9px}
+#tdList{margin-top:2px}#tdList li{padding:3px 0}#challengeBox .sub{font-size:.68rem;margin-top:4px}
+.qTabs button,#qTabs button{padding:6px!important;min-height:0!important;font-size:.82rem!important;border-radius:12px!important}
+#modes{display:flex;gap:6px;margin:6px 0}
+#vQ #modes button,#vQ #rankBtn{margin:0;padding:6px 8px!important;min-height:34px!important;font-size:.76rem!important;border-radius:12px!important;border-width:1px!important;line-height:1.4}
+#vQ #rankBtn{width:100%}
+</style>
 </body>
 </html>
