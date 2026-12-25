@@ -134,6 +134,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 #lbList small{opacity:.75}
 .lbNote{font-size:.75rem;opacity:.75;margin:8px 0}
 </style>
+<style>#rvClock{position:relative;margin:0 0 6px;text-align:center;height:25px;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:700}#rvClock[hidden]{display:none!important}#rvClock span{position:relative;z-index:1}#rvClock i{position:absolute;bottom:0;left:0;height:4px;background:var(--accent);width:100%}#rvClock.urgent i{background:var(--bad)} </style>
 </head>
 <body>
 <main>
@@ -193,6 +194,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="learned">✅ آزمون آشناشده‌ها</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="fast">⚡ سرعتی</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
 <div class="chTime" id="chTimeBox" aria-hidden="true" hidden><i id="chTimer"></i></div>
+<div id="rvClock" hidden role="timer" aria-label="زمان باقی‌مانده"><span id="rvClockText">⏱ ۵</span><i></i></div>
 <div class="qbox"><div id="qword" class="qw" dir="auto"></div><div id="qph" class="ph" dir="ltr"></div></div>
 <div id="opts"></div>
 <div class="meta"><span id="qs"></span><span id="tm"></span></div>
@@ -351,7 +353,7 @@ function target(){var n=0;try{n=+localStorage.getItem("fc-target")}catch(e){}ret
 function goal(add){try{var r=JSON.parse(localStorage.getItem("fc-goal")||"{}"),t=dayKey(new Date());if(r.d!==t)r={d:t,n:0};if(add){r.n++;if(r.n===target()){SFX.win();confetti()}}localStorage.setItem("fc-goal",JSON.stringify(r));$("goal").textContent="🎯 هدف امروز: "+fa(Math.min(r.n,target()))+" از "+fa(target())}catch(e){}}
 function refresh(){clearInterval(qz.tid);if(st.view==="study")renderStudy();else if(qz.mode==="sprint")startSprint();else newQ()}
 function profileStats(){var k=cards.filter(function(c){return known[c.q]}).length, total=0, right=0;Object.keys(days).forEach(function(d){right+=days[d][0];total+=days[d][0]+days[d][1]});var pct=cards.length?Math.round(k/cards.length*100):0;var xp=right*10+k*5;var level=Math.floor(xp/100)+1;var streak=0;try{streak=JSON.parse(localStorage.getItem('fc-days')||'{}').n||0}catch(e){};$("pStats").innerHTML='<p>واژه‌های یادگرفته‌شده: '+fa(k)+' از '+fa(cards.length)+' ('+fa(pct)+'٪)</p><div class="prog"><div style="width:'+pct+'%"></div></div><p>پاسخ درست: '+fa(right)+' از '+fa(total)+' · دقت: '+fa(total?Math.round(right/total*100):0)+'٪</p><p>🔥 روزهای پیاپی: '+fa(streak)+'</p><p>⭐ سطح '+fa(level)+' · '+fa(xp)+' امتیاز تجربه</p><div class="prog"><div style="width:'+(xp%100)+'%"></div></div><small>'+fa(100-xp%100)+' امتیاز تا سطح بعد</small>';renderChart();renderHist();renderMedals();renderMastery()}
-function view(v){st.view=v;$("accountDialog").classList.toggle("hid",v!=="profile");$("accountOpen").classList.toggle("on",v==="profile");$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("sections").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");if(v!=="profile")refresh()}
+function view(v){st.view=v;if(v!=="quiz"){$("rvClock").hidden=true;clearInterval(rvDI)};$("accountDialog").classList.toggle("hid",v!=="profile");$("accountOpen").classList.toggle("on",v==="profile");$("vS").classList.toggle("hid",v!=="study");$("vQ").classList.toggle("hid",v!=="quiz");$("studyMeta").classList.toggle("hid",v!=="study");$("sections").classList.toggle("hid",v!=="study");$("cOnly").parentNode.classList.toggle("hid",v!=="study");$("reset").parentNode.classList.toggle("hid",v!=="study");$("tS").classList.toggle("on",v==="study");$("tQ").classList.toggle("on",v==="quiz");if(v!=="profile")refresh();if(v==="quiz"&&rvOn)rvTimer()}
 function tg(u){window.open(u,"_blank","noopener")}
 $("qShare").onclick=function(){var t=resultText();if(!t)return;var url=location.origin+location.pathname;if(navigator.share)navigator.share({text:t,url:url}).catch(function(){});else tg("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(t))};
 $("goal").onclick=function(){var t=target();try{localStorage.setItem("fc-target",t===5?10:t===10?20:5)}catch(e){}goal(false)};
@@ -361,8 +363,8 @@ clearTimeout(ut);delete b.dataset.w;b.textContent="📍 تا این واژه آ�
 st.q="";$("q").value="";var nl=list(),j=nl.findIndex(function(x){return x>n});st.i=j<0?0:j;st.flip=false;renderStudy();renderMedals()};
 var rvOn=false,rvMe=0,rvHer=0,rvT,rvLast="";
 var JOKES={
-right:["اوه! یه امتیاز گرفتی، جشن بگیریم؟ 😂","فقط یک امتیاز؟ من با یه غلطت دوتا می‌گیرم 😌","این یکی رو بلدی؟ بقیه‌شو ببینیم! 👀","اعتراض ندارم… فعلاً ⚖️","یه قدم به قهرمانی، دو قدم به استرس! 🔥","عه! درست گفتی؟ حتماً شانسی بود 😒","باشه باشه، یکی تو بردی. جوگیر نشو!","داری خطرناک می‌شی خانم وکیل…","این یکی آسون بود، حساب نیست!","نکنه شب‌ها یواشکی واژه می‌خونی؟ 🤨","اعتراض دارم! این امتیاز باید بررسی بشه ⚖️","خب حالا، دیوان عالی که فتح نکردی!"],
-wrong:["دو امتیاز برای من! با تشکر از همکاری شما 😂","این شد دفاعیه؟ دو امتیاز تقدیم دادگاه! ⚖️","تو یه غلط کردی، من دو امتیاز گرفتم؛ معاملهٔ خوبیه 😎","ممنون بابت دو امتیاز رایگان! 💅","پرونده به نفع آب‌باریکی مختومه شد 🔨","ای وای! دادگاه تجدیدنظر هم نجاتت نمی‌ده 😂","این امتیاز با احترام به حساب من واریز شد 💰","واژه گفت: ببخشید، ما همدیگه رو می‌شناسیم؟","قاضی چکش زد: محکوم به دوباره خوندن! 🔨","نگران نباش، منم بار اول… نه، من بلد بودم 😌","فورس ماژور بود؟ نه بابا، اشتباه خودت بود!","مدرک علیه شما کافیه 🕵️"],
+right:["اوه! یه امتیاز گرفتم، جشن بگیریم؟ 😂","فقط یک امتیاز برای من؛ با یه غلطت دوتا می‌گیری 😌","این یکی رو بلدی؟ بقیه‌شو ببینیم! 👀","اعتراض ندارم… فعلاً ⚖️","یه قدم به قهرمانی، دو قدم به استرس! 🔥","عه! درست گفتی؟ حتماً شانسی بود 😒","باشه باشه، یکی تو بردی. جوگیر نشو!","داری خطرناک می‌شی خانم وکیل…","این یکی آسون بود، حساب نیست!","نکنه شب‌ها یواشکی واژه می‌خونی؟ 🤨","اعتراض دارم! این امتیاز باید بررسی بشه ⚖️","خب حالا، دیوان عالی که فتح نکردی!"],
+wrong:["دو امتیاز برای سازنده! چه اشتباه سخاوتمندانه‌ای 😂","این شد دفاعیه؟ دو امتیاز تقدیم سازنده! ⚖️","من دو امتیاز تقدیم کردم؛ اعتراض دارم 😎","دو امتیاز رفت به حساب سازنده! 💅","پرونده به نفع آب‌باریکی مختومه شد 🔨","ای وای! دادگاه تجدیدنظر هم نجاتت نمی‌ده 😂","این امتیاز با احترام به حساب من واریز شد 💰","واژه گفت: ببخشید، ما همدیگه رو می‌شناسیم؟","قاضی چکش زد: محکوم به دوباره خوندن! 🔨","نگران نباش، منم بار اول… نه، من بلد بودم 😌","فورس ماژور بود؟ نه بابا، اشتباه خودت بود!","مدرک علیه شما کافیه 🕵️"],
 known:["«آشنا شدم»؟ تو آزمون معلوم می‌شه! 👀","فقط آشنا شدی یا شماره هم رد و بدل کردین؟ 😄","ادعا ثبت شد؛ منتظر ادله هستیم ⚖️","یکی‌یکی داری جمعشون می‌کنی، دارم نگران می‌شم!"],
 bulk:["یک‌جا؟! این که آشنایی نیست، مهمونی عمومیه! 🎉","این‌همه آشنا؟ پارتی‌بازی تا کجا 😏"],
 star:["ستاره زدی؟ یعنی تسلیم؟ ⭐","این واژه حریفت شده، نه؟ 😄"],
@@ -379,7 +381,7 @@ else if(k==="wrong"){rvRun=Math.min(rvRun,0)-1;burst(["😂","🤣","🐢","🍅
 else if(k==="win")burst(["🏆","🎉","👑","🎊"]);else if(k==="lose")burst(["☕","😎","👑"]);else if(k==="bulk"||k==="known")burst(["📚","⭐"]);
 if(k!=="right"&&k!=="wrong")return;
 if(rvRun===3)big("🔥 سه‌تا پشت‌سرهم! آتیشی شدی");else if(rvRun===5){big("🚀 پنج‌تا! یکی زنگ بزنه آتش‌نشانی");SFX.win()}else if(rvRun===-3)big("🐢 سه‌تا غلط! چایی بیارم خدمتتون؟");
-if(rvHer>=10||rvMe>=10){var her=rvHer>=10;if(her)rvHerW++;else rvMeW++;big(her?"👑 خانم آب‌باریکی برد! اعتراض وارد نیست 😏":"🏆 تو بردی! خانم آب‌باریکی درخواست تجدیدنظر داد 😂");SFX.win();burst(her?["🏆","🌸","🎉"]:["👑","😎","🎺"]);$("rvDare").hidden=true;rvHer=0;rvMe=0;rvRun=0;rvPower()}
+if(rvHer>=20||rvMe>=20){var her=rvHer>=20;if(her)rvHerW++;else rvMeW++;big(her?"👑 خانم آب‌باریکی برد! اعتراض وارد نیست 😏":"🏆 تو بردی! خانم آب‌باریکی درخواست تجدیدنظر داد 😂");SFX.win();burst(her?["🏆","🌸","🎉"]:["👑","😎","🎺"]);$("rvDare").hidden=true;rvHer=0;rvMe=0;rvRun=0;rvPower()}
 rvScore()}
 var rvSh=false,rvX2=false,rvD=false,rvDI;
 var DARES=["یک چای مهمان کن ☕","سه واژه را با صدای گویندهٔ اخبار بخوان 🎙","یک جملهٔ حقوقی انگلیسی بساز ✍️","پنج دقیقه کُری خواندن ممنوع 🤐","رسماً بگو: «حق با حریف بود» 🙇","سخت‌ترین واژهٔ امروزت را هجی کن 🔤"];
@@ -388,19 +390,21 @@ function rvTitle(){return rvHerW>=5?"قاضی دیوان عالی":rvHerW>=3?"و
 var rvS={right:0,best:0,box:0,saves:0};
 function rvLoad(){var d={};try{d=JSON.parse(localStorage.getItem("fc-duel"))||{}}catch(e){}rvHer=+d.h||0;rvMe=+d.m||0;rvHerW=+d.hw||0;rvMeW=+d.mw||0;rvS={right:+d.right||0,best:+d.best||0,box:+d.box||0,saves:+d.saves||0}}
 function rvExtra(){var d=rvHer-rvMe,f=d>=5?["😱","سازنده: این دیگه کیه؟!"]:d>0?["😟","سازنده عرق کرده…"]:d===0?["🤨","مساویه. حواسم بهت هست"]:d>-5?["😏","سازنده نیشخند می‌زنه"]:["😎","سازنده داره چای می‌خوره"];
-$("rvFace").innerHTML=f[0]+"<small>"+f[1]+" · درست: ۲+ سازنده | غلط: ۱+ حریف | تا ۱۰ امتیاز</small>";$("rvFace").hidden=!rvOn;$("rvBadges").hidden=true;$("rvMenu").hidden=true;$("rvBox").hidden=true;
+$("rvFace").innerHTML=f[0]+"<small>"+f[1]+" · پاسخ درست: ۱+ خانم آب‌باریکی | پاسخ غلط: ۲+ سازنده | پایان وقت: ۱+ سازنده | تا ۲۰ امتیاز</small>";$("rvFace").hidden=!rvOn;$("rvBadges").hidden=true;$("rvMenu").hidden=true;$("rvBox").hidden=true;
 var B=[["🩸 اولین ضربه",rvS.right>=1],["🔥 پنج‌تای پیاپی",rvS.best>=5],["🌪 ده‌تای پیاپی",rvS.best>=10],["💯 ۱۰۰ پاسخ درست",rvS.right>=100],["🛡 نجات‌یافته",rvS.saves>=1],["👑 سه دور برده",rvHerW>=3]];
 $("rvBadges").innerHTML=B.map(function(b){return '<span class="chip'+(b[1]?" on":"")+'">'+(b[1]?"":"🔒 ")+b[0]+"</span>"}).join("");
 if(rvOn)try{localStorage.setItem("fc-duel",JSON.stringify({h:rvHer,m:rvMe,hw:rvHerW,mw:rvMeW,right:rvS.right,best:rvS.best,box:rvS.box,saves:rvS.saves}))}catch(e){}}
-function rvTimer(){clearInterval(rvDI);if(qz.mode!=="sprint")$("tm").textContent="";if(!rvOn||!rvD||qz.mode==="sprint"||!qz.cur)return;var q=qz.cur,n=8;$("tm").textContent="⏱ "+fa(n);rvDI=setInterval(function(){if(qz.cur!==q||qz.done||!rvOn||!rvD||st.view!=="quiz"||qz.mode==="sprint"){clearInterval(rvDI);return}n--;$("tm").textContent="⏱ "+fa(n);if(n<=0){clearInterval(rvDI);answer(false,null);big("⏰ وقت تمام! سازنده خمیازه کشید")}},1000)}
+function rvTimer(){clearInterval(rvDI);var box=$("rvClock");box.hidden=true;if(!rvOn||!qz.cur||qz.done||qz.over||st.view!=="quiz")return;
+var q=qz.cur,deadline=Date.now()+5000;box.hidden=false;var bar=box.querySelector("i");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 5s linear";bar.style.width="0";
+$("rvClockText").textContent="⏱ ۵";rvDI=setInterval(function(){if(qz.cur!==q||qz.done||qz.over||!rvOn||st.view!=="quiz"){clearInterval(rvDI);box.hidden=true;return}var left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$("rvClockText").textContent="⏱ "+fa(left);box.classList.toggle("urgent",left<=2);if(left===0){clearInterval(rvDI);box.hidden=true;window.rvTimedOut=true;answer(false,null);window.rvTimedOut=false;big("⏰ وقت تمام! یک امتیاز برای سازنده")}},100)}
 function rv(k){if(!rvOn||chOn)return;
 // Only quiz answers affect the match. A correct answer earns the creator two points;
 // a mistake gives the rival one. No free points for marking cards.
 if(k!=="right"&&k!=="wrong")return;
-var ok=k==="right";if(ok){rvMe+=2;rvS.right++;rvS.best=Math.max(rvS.best,Math.max(rvRun,0)+1)}else rvHer+=1;
+var ok=k==="right";if(ok){rvHer+=1;rvS.right++;rvS.best=Math.max(rvS.best,Math.max(rvRun,0)+1);}else {rvMe+=window.rvTimedOut?1:2;}
 rvScore();fx(k);var a=JOKES[k],t;do{t=a[Math.floor(Math.random()*a.length)]}while(t===rvLast&&a.length>1);rvLast=t;
-var e=$("rvToast");e.textContent=(ok?"+۲ برای سازنده · ":"+۱ برای آب‌باریکی · ")+t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
-$("rvBtn").onclick=function(){rvOn=!rvOn;rvRun=0;rvLoad();rvPower();rvSh=false;rvX2=false;rvD=false;$("rvDuel").setAttribute("aria-pressed","false");clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;this.setAttribute("aria-pressed",String(rvOn));this.textContent=rvOn?"🏳️ خاموش کردن حالت رقابت":"🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true;$("rvModal").hidden=!rvOn;if(rvOn){SFX.win();$("rvGo").focus()}};
+var e=$("rvToast");e.textContent=(ok?"+۱ برای خانم آب‌باریکی · ":window.rvTimedOut?"+۱ برای سازنده · ":"+۲ برای سازنده · ")+t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
+$("rvBtn").onclick=function(){rvOn=!rvOn;rvRun=0;rvLoad();rvPower();rvSh=false;rvX2=false;rvD=false;$("rvDuel").setAttribute("aria-pressed","false");clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;this.setAttribute("aria-pressed",String(rvOn));this.textContent=rvOn?"🏳️ خاموش کردن حالت رقابت":"🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true;$("rvModal").hidden=!rvOn;if(rvOn){SFX.win();$("rvGo").focus()}else{$("rvClock").hidden=true}};
 var taps=0,tapT;$("title").onclick=function(){taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0},600);
 if(taps<5)return;taps=0;var b=$("rvBtn");if(!b.hidden&&rvOn)b.click();b.hidden=!b.hidden};
 var KORI=["من با چشم بسته هم تو رو می‌برم! 😎","واژه‌ها طرف منن، تلاش نکن 📚","وکیل بگیر، لازمت می‌شه ⚖️","اگه بردی، اسمت رو قاب می‌کنم… اگه! 🖼️","من A رو قورت دادم، تو هنوز تو Abandon موندی 😂","دستت می‌لرزه؟ طبیعیه، جلوی قهرمانی 👑"];
@@ -412,7 +416,7 @@ $("rvBomb").onclick=function(){rvX2=true;this.disabled=true;big("💣 پرسش �
 $("rvDuel").onclick=function(){rvD=!rvD;this.setAttribute("aria-pressed",String(rvD));big(rvD?"⏱ دوئل! هر پرسش فقط ۸ ثانیه":"😮‍💨 نفس بکش، دوئل تمام شد");if(st.view==="quiz")rvTimer()};
 $("rvShare").onclick=function(){var t="⚔️ دوئل واژگان حقوقی\nدورهای خانم آب‌باریکی: "+fa(rvHerW)+"\nدورهای سازنده: "+fa(rvMeW)+"\nلقب: "+rvTitle();if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){})};
 $("rvBox").onclick=function(){rvS.box=0;var r=Math.floor(Math.random()*5);
-if(r===0){rvHer=Math.min(9,rvHer+2);big("🎁 دو امتیاز هدیه گرفتی!")}else if(r===1){rvMe=Math.max(0,rvMe-2);big("🦹 دو امتیاز از سازنده کش رفتی!")}else if(r===2){rvPower();big("⚡ سپر و تقلب و دوبرابر دوباره شارژ شد")}else if(r===3){rvMe=Math.min(9,rvMe+1);big("🤡 جعبه خالی بود… سازنده یه امتیاز گرفت!")}else{rvX2=true;big("💣 پرسش بعدی دوبرابر!")}
+if(r===0){rvHer=Math.min(19,rvHer+2);big("🎁 دو امتیاز هدیه گرفتی!")}else if(r===1){rvMe=Math.max(0,rvMe-2);big("🦹 دو امتیاز از سازنده کش رفتی!")}else if(r===2){rvPower();big("⚡ سپر و تقلب و دوبرابر دوباره شارژ شد")}else if(r===3){rvMe=Math.min(19,rvMe+1);big("🤡 جعبه خالی بود… سازنده یه امتیاز گرفت!")}else{rvX2=true;big("💣 پرسش بعدی دوبرابر!")}
 burst(["🎁","✨","🎈"]);SFX.star();rvScore()};
 var rrT;$("rvReset").onclick=function(){var b=this;if(!b.dataset.s){b.dataset.s=1;b.textContent="مطمئنی؟ دوباره بزن";rrT=setTimeout(function(){delete b.dataset.s;b.textContent="♻️ دوئل از نو"},3000);return}clearTimeout(rrT);delete b.dataset.s;b.textContent="♻️ دوئل از نو";try{localStorage.removeItem("fc-duel")}catch(e){}rvLoad();rvRun=0;rvPower();$("rvDare").hidden=true;rvScore()};
 var mgT,mgSec=0,mgLeft=0,mgSel=null;
@@ -426,26 +430,24 @@ var g=$("mgGrid");g.innerHTML="";mgSec=0;mgLeft=6;mgSel=null;clearInterval(mgT);
 tiles.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="opt";b.dir="auto";b.textContent=t[1];b.dataset.i=t[0];
 b.onclick=function(){if(mgSel===b){b.classList.remove("sel");mgSel=null;return}if(!mgSel){mgSel=b;b.classList.add("sel");return}
 var a=mgSel;mgSel=null;a.classList.remove("sel");
-if(a.dataset.i===b.dataset.i){a.disabled=b.disabled=true;SFX.know();if(--mgLeft===0){clearInterval(mgT);var won=mgSec<=30;if(won)rvHer=Math.min(9,rvHer+2);else rvMe=Math.min(9,rvMe+1);rvScore();
+if(a.dataset.i===b.dataset.i){a.disabled=b.disabled=true;SFX.know();if(--mgLeft===0){clearInterval(mgT);var won=mgSec<=30;if(won)rvHer=Math.min(19,rvHer+2);else rvMe=Math.min(19,rvMe+1);rvScore();
 $("mgInfo").textContent=won?"🎉 "+fa(mgSec)+" ثانیه! دو امتیاز مال تو. سازنده پکر شد":"🐌 "+fa(mgSec)+" ثانیه… یک امتیاز رسید به سازنده";burst(won?["🧩","🎉","✨"]:["🐌","😂"]);if(won)SFX.win();else SFX.bad()}}
 else{mgSec+=3;mgShow();SFX.bad()}};g.appendChild(b)});
 mgShow();$("mg").hidden=false;mgT=setInterval(function(){mgSec++;mgShow()},1000)};
-$("rvGo").onclick=function(){$("rvModal").hidden=true;view("quiz")};
+$("rvGo").onclick=function(){$("rvModal").hidden=true;view("quiz");rvTimer()};
 $("rvLater").onclick=function(){$("rvModal").hidden=true};
 var chOn=false,chS={y:0,f:0,w:0,l:0},chUsed=false;
 try{var cs=JSON.parse(localStorage.getItem("fc-challenge"));if(cs)chS={y:+cs.y||0,f:+cs.f||0,w:+cs.w||0,l:+cs.l||0}}catch(e){}
 function chRank(){return chS.w>=10?"مستشار":chS.w>=5?"قاضی":chS.w>=2?"وکیل":"کارآموز"}
-function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۱۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();chPowers();try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
+function chDraw(){var n=chS.y+chS.f;$("chYou").textContent=fa(chS.y);$("chFoe").textContent=fa(chS.f);$("chFill").style.width=(n?chS.y/n*100:50)+"%";$("chInfo").textContent="تا ۲۰ · دورها "+fa(chS.w)+" برد، "+fa(chS.l)+" باخت · "+chRank();chPowers();try{localStorage.setItem("fc-challenge",JSON.stringify(chS))}catch(e){}}
 var chCombo=0,chT0=0;
-function chPowers(){$("chCombo").textContent=chCombo>=3?"🔥 آتشین! "+fa(chCombo)+" درست پیاپی، امتیازها دوبرابر":chCombo?"زنجیرهٔ درست: "+fa(chCombo):"۵ ثانیه وقت داری · پاسخ درست زیر ۲ ثانیه یک امتیاز جایزه دارد"}
+function chPowers(){$("chCombo").textContent=chCombo>=3?"🔥 آتشین! "+fa(chCombo)+" درست پیاپی":chCombo?"زنجیرهٔ درست: "+fa(chCombo):"۵ ثانیه وقت داری · درست: ۱، غلط: ۲ برای حریف، پایان وقت: ۱ برای حریف"}
 function chClock(){var e=$("chTimer");e.style.transition="none";e.style.width="100%";void e.offsetWidth;chT0=Date.now();e.style.transition="width 5s linear";e.style.width="0"}
 function chStop(){var e=$("chTimer"),w=getComputedStyle(e).width;e.style.transition="none";e.style.width=w}
-setInterval(function(){if(!chOn||qz.done||qz.over||!qz.cur)return;if(st.view!=="quiz"||document.hidden||document.querySelector("dialog[open]")){chClock();return}if(Date.now()-chT0>=5000){answer(false,null);$("chMsg").textContent="⏰ وقت تمام شد. "+$("chMsg").textContent}},100);
+setInterval(function(){if(!chOn||qz.done||qz.over||!qz.cur)return;if(st.view!=="quiz"||document.hidden||document.querySelector("dialog[open]")){chClock();return}if(Date.now()-chT0>=5000){window.chTimedOut=true;answer(false,null);window.chTimedOut=false;$("chMsg").textContent="⏰ وقت تمام شد. "+$("chMsg").textContent}},100);
 new MutationObserver(function(){if(chOn&&!qz.done)chClock()}).observe($("opts"),{childList:true});
-function chAnswer(ok){var m="",p=1,fast=Date.now()-chT0<2000;chStop();
-if(ok){chCombo++;if(chCombo>=3)p=2;if(fast)p++;chS.y+=p;if(p>1)m="+"+fa(p)+" امتیاز"+(fast?" ⚡":"")}
-else{chCombo=0;chS.f++}
-if(chS.y>=10||chS.f>=10){if(chS.y>=10){chS.w++;m="دور به سود شما پایان یافت. آفرین."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=10}));chS.y=0;chS.f=0}$("chMsg").textContent=m;chDraw()}
+function chAnswer(ok){var m="";chStop();if(ok){chCombo++;chS.y++;m="+۱ برای شما"}else{chCombo=0;chS.f+=window.chTimedOut?1:2;m=window.chTimedOut?"+۱ برای حریف":"+۲ برای حریف"}
+if(chS.y>=20||chS.f>=20){if(chS.y>=20){chS.w++;m="دور به سود شما پایان یافت."}else{chS.l++;m="این دور از آنِ حریف شد."}window.dispatchEvent(new CustomEvent("fc-round",{detail:chS.y>=20}));chS.y=0;chS.f=0}$("chMsg").textContent=m;chDraw()}
 function chSet(on){chOn=on;$("chTimeBox").hidden=!on;$("ch").hidden=!on;$("chBtn").setAttribute("aria-pressed",String(on));if(on){if(rvOn)$("rvBtn").click();chDraw();if(!qz.done)chClock()}}
 $("chBtn").onclick=function(){chSet(!chOn)};
 $("rvBtn").addEventListener("click",function(){if(rvOn&&chOn)chSet(false)});
@@ -833,7 +835,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||el('p
 </dialog>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},N=10,ch=null,host,code,me,foe,qs,i,sc,fsc,mine,theirs,t0,timer,wait,playing,row3=0;
+var $=function(i){return document.getElementById(i)},N=20,ch=null,host,code,me,foe,qs,i,sc,fsc,mine,theirs,t0,timer,wait,playing,row3=0,gifts=0,foeGifts=0;
 function bar(sec){var e=$("duBar");e.style.transition="none";e.style.width=sec?"100%":"0";if(sec){void e.offsetWidth;e.style.transition="width "+sec+"s linear";e.style.width="0"}}
 var open=document.createElement("button");open.type="button";open.id="duOpen";open.textContent="⚔️ رقابت دونفره";var row=document.createElement("div");row.id="modes";$("chBtn").before(row);row.append($("chBtn"),open);
 function msg(t){$("duMsg").textContent=t}
@@ -843,18 +845,18 @@ function clear(){clearTimeout(timer);bar(0);$("duLive").textContent="";$("duOpts
 function leave(){clearTimeout(wait);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duTug").hidden=$("duReact").hidden=true;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;msg("")}
 function mix(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[j];a[j]=x}return a}
 function make(){var all=cards.filter(function(c){return c.q&&c.a});return mix(all.slice()).slice(0,N).map(function(c){var o=[c.a];mix(all.slice()).some(function(d){if(o.indexOf(d.a)<0)o.push(d.a);return o.length===4});return{q:c.q,o:mix(o),r:c.a}})}
-function board(){$("duScore").textContent=name()+": "+fa(sc)+" ⚔️ "+foe.name+": "+fa(fsc);$("duTug").firstChild.style.width=(sc+fsc?sc/(sc+fsc)*100:50)+"%"}
-function begin(list){qs=list;sc=fsc=row3=0;playing=true;$("duTug").hidden=$("duReact").hidden=false;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
+function board(){var a=sc+foeGifts,b=fsc+gifts;$("duScore").textContent=name()+": "+fa(a)+" ⚔️ "+foe.name+": "+fa(b);$("duTug").firstChild.style.width=(a+b?a/(a+b)*100:50)+"%"}
+function begin(list){qs=list;sc=fsc=row3=0,gifts=0,foeGifts=0;playing=true;$("duTug").hidden=$("duReact").hidden=false;$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=true;board()}
 function start(){begin(make());send("start",{to:foe.id,hid:me,name:name(),qs:qs});show(0)}
-function show(n){i=n;mine=theirs=false;clear();msg("پرسش "+fa(n+1)+" از "+fa(N)+" · ۱۵ ثانیه"+(n===N-1?" · 💥 پرسش طلایی: امتیاز دوبرابر":""));bar(15);var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();
+function show(n){i=n;mine=theirs=false;clear();msg((n===N-1?"🔥 پرسش سرنوشت‌ساز! ":"")+"پرسش "+fa(n+1)+" از "+fa(N)+" · ۷ ثانیه");bar(7);var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();$("duel").classList.toggle("duFinal",n===N-1);
 q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=function(){answer(o,b)};$("duOpts").appendChild(b)});
-if(host){send("q",{n:n});timer=setTimeout(next,15500)}else timer=setTimeout(function(){answer(null)},15000)}
-function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?10+Math.max(0,Math.ceil((10000-(Date.now()-t0))/2000)):0;row3=ok?row3+1:0;if(row3>=3)p+=5;if(i===N-1)p*=2;sc+=p;$("duLive").textContent=(ok?"+"+fa(p)+" امتیاز":"امتیازی نگرفتی")+(row3>=3?" · 🔥 آتشین!":"");
+if(host){send("q",{n:n});timer=setTimeout(function(){if(!mine)answer(null);next()},7500)}else timer=setTimeout(function(){answer(null)},7000)}
+function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?1:0,g=ok?0:o===null?1:2;row3=ok?row3+1:0;sc+=p;gifts+=g;$("duLive").textContent=ok?(row3>=3?"🔥 "+fa(row3)+" پاسخ پیاپی! +۱ امتیاز":"⚡ درست! +۱ امتیاز"):o===null?"⏰ وقت تموم شد! +۱ برای حریف":"💥 اشتباه! +۲ برای حریف";
 Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if(x.textContent===q.r)x.className="ok"});if(b&&!ok)b.className="no";
-board();send("ans",{n:i,sc:sc});msg("منتظر حریف…");check()}
+$("duel").classList.remove("duHit","duMiss");void $("duel").offsetWidth;$("duel").classList.add(ok?"duHit":"duMiss");board();send("ans",{n:i,sc:sc,gifts:gifts});msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
-function next(){if(!playing)return;if(i+1<N)show(i+1);else{send("end",{sc:sc});end()}}
-function end(){playing=false;clear();board();msg(sc>fsc?"🏆 تو بردی!":sc<fsc?"این بار حریف برد.":"🤝 مساوی شد.");if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,sc,fsc);if(window.fcPts&&sc>=fsc)fcPts("duel",sc>fsc?20:10);$("duAgain").hidden=!host}
+function next(){if(!playing)return;if(i+1<N)show(i+1);else{send("end",{sc:sc,gifts:gifts});end()}}
+function end(){playing=false;clear();board();var a=sc+foeGifts,b=fsc+gifts;$("duel").classList.remove("duFinal","duHit","duMiss");msg(a>b?"🏆 قهرمان میدان شدی!":a<b?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(window.fcPts&&a>=b)fcPts("duel",a>b?20:10);$("duAgain").hidden=!host}
 function gone(){if(!foe)return;playing=false;clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
@@ -865,8 +867,8 @@ on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.i
 on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs)});
 on("full",function(p){if(p.to===me){leave();msg("این اتاق پر است.")}});
 on("q",function(p){if(!host&&playing){if(!mine&&p.n>0)answer(null);show(p.n)}});
-on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;board();if(p.n===i){theirs=true;if(!mine)$("duLive").textContent="⚡ حریف پاسخ داد، عجله کن!";check()}});
-on("end",function(p){if(!host&&playing){fsc=+p.sc||0;end()}});
+on("ans",function(p){if(!playing||!foe)return;fsc=+p.sc||0;foeGifts=+p.gifts||0;board();if(p.n===i){theirs=true;if(!mine)$("duLive").textContent="⚡ حریف پاسخ داد، عجله کن!";check()}});
+on("end",function(p){if(!host&&playing){fsc=+p.sc||0;foeGifts=+p.gifts||0;end()}});
 on("emo",function(p){if(foe)$("duLive").textContent=foe.name+": "+String(p.e).slice(0,4)});
 on("bye",gone);
 ch.on("presence",{event:"leave"},function(e){if(foe&&(host?e.key===foe.id:e.key===foe.key))gone()});
@@ -1282,3 +1284,13 @@ if(typeof original==='function'){
 </script>
 </body>
 </html>
+
+<style>
+#duel #duBar{background:linear-gradient(90deg,#f59e0b,#ef4444);height:100%;display:block}
+#duel #duLive{font-size:.95rem;transition:color .2s}
+#duel.duHit #duLive{color:#16a34a}#duel.duMiss #duLive{color:#dc2626}
+#duel.duHit #duQ{animation:duPop .35s ease}#duel.duMiss #duQ{animation:duShake .35s ease}
+#duel.duFinal #duQ{color:#e77b13;text-shadow:0 0 15px #f59e0b55}
+@keyframes duPop{50%{transform:scale(1.05)}}@keyframes duShake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){#duel *{animation:none!important}}
+</style>
