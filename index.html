@@ -166,6 +166,11 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="profileCompact" hidden><div class="row" style="align-items:center"><span id="compactIdentity" class="sub" style="flex:1;overflow-wrap:anywhere"></span><button type="button" class="chip" id="editProfile">✏️ ویرایش</button><button type="button" class="chip" id="accLogout">خروج</button></div></div>
 
 <p id="accMsg" role="status" style="font-size:.85rem"></p>
+<details id="infoBox"><summary>✏️ ویرایش اطلاعات</summary><form id="profileForm" hidden>
+<label>ایمیل</label><input id="infoEmail" dir="ltr" readonly><label>نام</label><input id="accName" maxlength="100">
+<label>نام کاربری</label><input id="accUsername" maxlength="50">
+<div class="row"><button class="btn p" type="submit">ذخیره نمایه</button><button class="btn" type="button" id="cancelProfile">انصراف</button></div>
+</form></details>
 <details open id="accountStats" style="margin-top:12px"><summary>آمار و پیشرفت</summary><section id="vP"><div class="qbox"><strong>👤 نمایهٔ من</strong><p id="pIdentity" class="sub">برای همگام‌سازی وارد شوید.</p></div><div class="qbox" style="margin-top:12px"><strong>📈 آمار یادگیری</strong><div id="pStats"></div></div><div id="profileExtras">
 <details open style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">📊 نمودار پیشرفت (۷ روز اخیر)</summary><div id="chart" style="display:flex;gap:6px;margin-top:10px"></div><div class="sub" style="text-align:center"><span class="okc">■</span> درست &nbsp; <span class="badc">■</span> غلط</div></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">🕘 تاریخچهٔ آزمون</summary><div id="hist"></div><button class="chip" id="hclear" style="margin-top:8px">پاک کردن تاریخچه</button></details>
@@ -174,11 +179,6 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">↩ بازیابی پیشرفت حذف‌شده</summary><p class="sub">آخرین وضعیت پیش از پاک کردن پیشرفت، در همین مرورگر نگهداری می‌شود.</p><button class="btn" id="restoreDeleted" type="button">بازیابی آخرین وضعیت</button><p id="restoreMsg" role="status" class="sub"></p></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">📤 اشتراک‌گذاری آمار فردی</summary><p class="sub">آمار کلی و مدال‌های کسب‌شده؛ بدون ایمیل، نام یا پاسخ‌های فردی.</p><textarea id="shareText" rows="4" readonly style="width:100%" hidden></textarea><button class="btn" id="shareStats" type="button">اشتراک‌گذاری آمار</button><p id="shareMsg" role="status" class="sub"></p></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">💾 پشتیبان‌گیری از پیشرفت</summary><textarea id="bk" rows="4" dir="ltr" placeholder="کد پشتیبان" style="width:100%;margin-top:8px"></textarea><div class="row"><button class="btn" id="bkGet">ساخت و کپی کد</button><button class="btn" id="bkPut">بازیابی از کد</button></div><div class="sub" id="bkMsg"></div></details>
-<details open><summary>ویرایش اطلاعات</summary><form id="profileForm" hidden>
-<label>ایمیل</label><input id="infoEmail" dir="ltr" readonly><label>نام</label><input id="accName" maxlength="100">
-<label>نام کاربری</label><input id="accUsername" maxlength="50">
-<div class="row"><button class="btn p" type="submit">ذخیره نمایه</button><button class="btn" type="button" id="cancelProfile">انصراف</button></div>
-</form></details>
 <details open><summary>دوستان</summary><div class="row"><input id="frName" placeholder="نام کاربری دوست" maxlength="50"><button type="button" class="chip" id="frAdd">افزودن</button></div><p class="sub" id="frMsg" role="status"></p><ul id="frList"></ul></details>
 </div>
 </section></details>
@@ -733,10 +733,10 @@ if(client){
  const stats=document.getElementById('accountStats'), extras=document.getElementById('profileExtras');
  const overview=document.getElementById('pStats').parentElement;
  const panels=Array.from(extras.querySelectorAll(':scope > details'));
- const names=['progress','history','medals','mastery','restore','share','backup','info','friends'];
+ const names=['progress','history','medals','mastery','restore','share','backup','friends'];
  panels.forEach((p,i)=>{p.dataset.panel=names[i];p.open=true;});
  const nav=document.createElement('div');nav.className='profile-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','بخش‌های نمایه');
- const items=[['overview','📈 آمار یادگیری'],['progress','📊 نمودار پیشرفت'],['history','🕘 تاریخچهٔ آزمون'],['medals','🏅 مدال‌ها'],['mastery','🏆 رکوردها'],['backup','💾 پشتیبان‌گیری'],['restore','↩ بازیابی'],['share','📤 اشتراک‌گذاری'],['info','✏️ ویرایش اطلاعات'],['friends','👥 دوستان']];
+ const items=[['overview','📈 آمار یادگیری'],['progress','📊 نمودار پیشرفت'],['history','🕘 تاریخچهٔ آزمون'],['medals','🏅 مدال‌ها'],['mastery','🏆 رکوردها'],['friends','👥 دوستان']];
  const buttons=[];
  function show(key){overview.hidden=key!=='overview';panels.forEach(p=>{p.hidden=p.dataset.panel!==key;});buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.key===key)));}
  items.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.key=key;b.textContent=label;b.setAttribute('role','tab');b.onclick=()=>show(key);buttons.push(b);nav.appendChild(b);});
@@ -1081,7 +1081,7 @@ select,textarea{width:100%;padding:10px 12px}
 #reset{color:var(--bad)}.hint{text-align:center}
 @media(max-width:380px){.hero{padding-left:100px}.ring{left:16px;width:68px;height:68px;margin-top:-34px}}
 </style>
-<script>(function(){var h=document.querySelector('.hero'),b=document.getElementById('bar');if(!h||!b)return;var r=document.createElement('div');r.className='ring';r.setAttribute('aria-hidden','true');r.innerHTML='<b></b>';h.append(r);function u(){var p=Math.round(parseFloat(b.style.width)||0);r.style.setProperty('--p',p);r.firstChild.textContent=p.toLocaleString('fa-IR')+'٪'}new MutationObserver(u).observe(b,{attributes:true,attributeFilter:['style']});u()})()</script>
+
 <style id="v31y">
 .hero{min-height:0;padding:12px 16px 10px;padding-left:76px;margin-bottom:10px;border-right-width:6px}
 .hero::before{inset:4px}.hero::after{display:none}
@@ -1133,5 +1133,27 @@ main{padding-bottom:90px}
 #secDlg .letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-shadow:none;border:0;padding:0;max-height:55vh;overflow:auto}
 #secDlg .let{min-height:50px}
 </style>
+<style id="v31g">
+.hero{padding-left:66px}
+.hero #theme{position:absolute;left:14px;top:50%;translate:0 -50%;float:none!important;margin:0;width:40px;height:40px}
+#infoBox{background:color-mix(in srgb,var(--surface) 45%,transparent);border:1px solid var(--gold);border-radius:14px;padding:9px 14px;margin-top:8px}
+#infoBox summary{font-weight:700;cursor:pointer}#infoBox input{padding:7px 10px;margin-bottom:6px}
+.btn:not(.p):not(.good),.chip:not(.on),.opt:not(.right):not(.wrong),.profile-nav button:not([aria-selected="true"]),.let:not(.on),.chBtns button,#duel button{background:color-mix(in srgb,var(--surface) 35%,transparent);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+.hero .chip:not(.on){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.btn.p,.btn.good,.chip.on,#prefClose{background:color-mix(in srgb,var(--accent) 80%,transparent);border-color:rgba(255,255,255,.25);box-shadow:none;color:#fff}
+.btn.good{background:color-mix(in srgb,#15803d 80%,transparent)}
+.row #say{background:color-mix(in srgb,var(--accent) 75%,transparent)!important;color:#fff!important;border-width:2px!important;border-color:var(--gold)!important}
+#chBtn{background:rgba(159,29,53,.78);padding:11px;font-size:1rem;box-shadow:none}
+.btn{min-height:36px;padding:5px 8px;font-size:.84rem;font-weight:600;border-radius:12px}
+#mark{min-height:40px;font-size:.92rem;border-radius:12px}
+.row #say{flex-basis:50px;height:50px}
+.chip,#studyMeta+.chips .chip,#qm .chip{padding:3px 10px;font-size:.74rem}
+.opt{padding-block:7px;border-radius:12px;font-size:.9rem}.opt::before{width:24px;height:24px;line-height:24px}
+.profile-nav button{min-height:38px}
+#secDlg .let{min-height:58px}#secDlg .let small{display:block;font-size:.56rem}
+</style>
+<script>(function(){var d=document.getElementById('secDlg'),g=function(i){return document.getElementById(i)};
+g('secOpen').addEventListener('click',function(){d.showModal()});
+g('secA').addEventListener('click',function(){d.close();g('tS').click();g('card').scrollIntoView({behavior:'smooth',block:'center'})})})()</script>
 </body>
 </html>
