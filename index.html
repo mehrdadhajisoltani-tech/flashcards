@@ -1515,8 +1515,19 @@ level[0].open=true;challenge[0].open=true;
 var tabs=document.getElementById('qTabs');if(tabs)tabs.after(folds);else v.prepend(folds);
 level[1].append(xp);challenge[1].append(box);
 var style=document.createElement('style');style.textContent='#vQ:not(.tr) #competitionFolds{display:none!important} #vQ.tr #competitionFolds #challengeBox{display:block!important} #competitionFolds #xpBox{border:0;margin:0;padding:4px}';document.head.append(style);
-var guide=document.createElement('div');guide.className='sub';guide.innerHTML='<b>راه‌های افزایش امتیاز سطح</b><p>هر چالش روزانه: ۲۰ امتیاز<br>هر روز پیاپی: ۱۰ امتیاز<br>هدف روزانه: ۳۰ امتیاز<br>رقابت دونفره: برد ۵۰، مساوی ۲۵ و باخت ۱۰ امتیاز</p><p>هر ۵۰ امتیاز تجربه، یک سطح بالاتر می‌روی.</p>';challenge[1].append(guide);
+var guide=document.createElement('div');guide.className='sub';guide.innerHTML='<small>چالش روزانه +۲۰ · تداوم +۱۰ · هدف روزانه +۳۰<br>دونفره: برد +۵۰، مساوی +۲۵، باخت +۱۰</small>';challenge[1].append(guide);
 function render(){var r={};try{r=JSON.parse(localStorage.getItem('fc-records'))||{}}catch(e){}var x=+r.xpV2||0,l=Math.floor(x/50),n=function(v){return v.toLocaleString('fa-IR')};var h='<b>سطح: '+n(l)+' · امتیاز: '+n(x)+'</b><p class="sub">'+n(50-x%50)+' امتیاز تا سطح بعدی</p>';if(xp.innerHTML!==h)xp.innerHTML=h}
 render();setInterval(render,500);
 })();
 </script>
+
+<style id="competition-compact-fix">
+#competitionFolds .foldContent .sub:has(small){margin:0;padding:0;line-height:1.55}
+#competitionFolds{gap:8px;margin:10px 0}
+#competitionFolds details{box-sizing:border-box;width:100%;border:1px solid var(--border);border-radius:14px}
+#competitionFolds summary{min-height:44px;box-sizing:border-box}
+#competitionFolds .foldContent{padding:0 12px 9px}
+#vQ #challengeBox,#vQ #xpBox{box-sizing:border-box;width:100%}
+#vQ #qTabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#vQ #qTabs button{font-size:1.12rem!important;min-height:52px!important;padding:12px 10px!important;font-weight:700!important;width:100%!important;box-sizing:border-box!important}
+</style>
