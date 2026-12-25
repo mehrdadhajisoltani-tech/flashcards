@@ -214,6 +214,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 </section>
 <section id="vQ" class="hid">
 <div class="chips" id="qm"><button class="chip on" data-m="mc">چهارگزینه‌ای</button><button class="chip" data-m="rev">🔄 برعکس</button><button class="chip" data-m="syn">🔗 مترادف</button><button class="chip" data-m="sprint">⏱ ۶۰ ثانیه</button><button class="chip" data-m="fast">⚡ سرعتی</button><button class="chip" data-m="wrong">🔁 آموزبرگ اشتباه‌ها</button><button class="chip" data-m="exam">📝 آزمون جامع</button></div>
+<div id="rvGuide" class="qbox" hidden><b>🥊 چالش خانم آب‌باریکی فعال است</b><p>۱. نوع آزمونک را از دکمه‌های بالا انتخاب کن.<br>۲. گزینه‌ی درست را بزن، بعد «پرسش پس».<br>۳. پاسخ درست ۱ امتیاز برای تو و پاسخ غلط ۲ امتیاز برای سازنده دارد.<br>۴. هرکه زودتر به ۲۰ برسد برنده است. زمان محدود نیست.</p></div>
 <label id="knownRow" class="knownTick"><input type="checkbox" id="qKnown"> ✅ فقط واژه‌های آشناشده</label>
 <div class="chTime" id="chTimeBox" aria-hidden="true" hidden><i id="chTimer"></i></div>
 <div id="rvClock" hidden role="timer" aria-label="زمان باقی‌مانده"><span id="rvClockText">⏱ ۵</span><i></i></div>
@@ -253,7 +254,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="rvToast" role="status" hidden></div>
 <div id="rvBig" role="status" hidden></div>
 <div id="mg" role="dialog" aria-modal="true" aria-label="نبرد جفت‌یابی" hidden><div class="qbox"><p id="mgInfo" role="status"></p><div id="mgGrid"></div><button type="button" class="btn" id="mgClose" style="width:100%;margin-top:10px">بستن</button></div></div>
-<div id="rvModal" role="dialog" aria-modal="true" aria-label="راهنمای رقابت" hidden><div class="qbox"><p style="font-size:2rem;margin:0">🥊😏</p><h3>چالش خانم آب‌باریکی</h3><p>«فکر کردی می‌تونی منو ببری؟ بزن بریم ببینیم چند مرده حلاجی!»</p><p style="text-align:right;line-height:1.9">⏱ برای هر سؤال ۵ ثانیه وقت داری.<br>⚡ زمان از لحظه‌ای شروع می‌شه که «بزن بریم» رو بزنی.<br>📚 آزمون از واژه‌های آشناشده‌ست.<br>✅ پاسخ درست: ۱ امتیاز برای خانم آب‌باریکی<br>❌ پاسخ غلط: ۲ امتیاز برای سازنده<br>⌛ پایان وقت: ۱ امتیاز برای سازنده<br>🏆 اولین نفر با ۲۰ امتیاز برنده است.</p><button type="button" class="btn p" id="rvGo">بزن بریم 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
+<div id="rvModal" role="dialog" aria-modal="true" aria-label="راهنمای رقابت" hidden><div class="qbox"><p style="font-size:2rem;margin:0">🥊😏</p><h3>چالش خانم آب‌باریکی</h3><p>«فکر کردی می‌تونی منو ببری؟ بزن بریم ببینیم چند مرده حلاجی!»</p><p style="text-align:right;line-height:1.9">📝 در «آزمونک‌ها» هر نوعی را خواستی انتخاب کن و جواب بده. محدودیت زمانی نداری.<br>📚 آزمون از واژه‌های آشناشده‌ست.<br>✅ پاسخ درست: ۱ امتیاز برای خانم آب‌باریکی<br>❌ پاسخ غلط: ۲ امتیاز برای سازنده<br>🏆 اولین نفر با ۲۰ امتیاز برنده است.</p><button type="button" class="btn p" id="rvGo">بزن بریم 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
 <script src="words-a.js"></script>
 <script>
 var KEY="flashcards-v2";
@@ -417,11 +418,11 @@ function rvTitle(){return rvHerW>=5?"قاضی دیوان عالی":rvHerW>=3?"و
 var rvS={right:0,best:0,box:0,saves:0};
 function rvLoad(){var d={};try{d=JSON.parse(localStorage.getItem("fc-duel"))||{}}catch(e){}rvHer=+d.h||0;rvMe=+d.m||0;rvHerW=+d.hw||0;rvMeW=+d.mw||0;rvS={right:+d.right||0,best:+d.best||0,box:+d.box||0,saves:+d.saves||0}}
 function rvExtra(){var d=rvHer-rvMe,f=d>=5?["😱","سازنده: این دیگه کیه؟!"]:d>0?["😟","سازنده عرق کرده…"]:d===0?["🤨","مساویه. حواسم بهت هست"]:d>-5?["😏","سازنده نیشخند می‌زنه"]:["😎","سازنده داره چای می‌خوره"];
-$("rvFace").innerHTML=f[0]+"<small>"+f[1]+" · پاسخ درست: ۱+ خانم آب‌باریکی | پاسخ غلط: ۲+ سازنده | پایان وقت: ۱+ سازنده | تا ۲۰ امتیاز</small>";$("rvFace").hidden=!rvOn;$("rvBadges").hidden=true;$("rvMenu").hidden=true;$("rvBox").hidden=true;
+$("rvFace").innerHTML=f[0]+"<small>"+f[1]+" · پاسخ درست: ۱+ خانم آب‌باریکی | پاسخ غلط: ۲+ سازنده | تا ۲۰ امتیاز</small>";$("rvFace").hidden=!rvOn;$("rvBadges").hidden=true;$("rvMenu").hidden=true;$("rvBox").hidden=true;
 var B=[["🩸 اولین ضربه",rvS.right>=1],["🔥 پنج‌تای پیاپی",rvS.best>=5],["🌪 ده‌تای پیاپی",rvS.best>=10],["💯 ۱۰۰ پاسخ درست",rvS.right>=100],["🛡 نجات‌یافته",rvS.saves>=1],["👑 سه دور برده",rvHerW>=3]];
 $("rvBadges").innerHTML=B.map(function(b){return '<span class="chip'+(b[1]?" on":"")+'">'+(b[1]?"":"🔒 ")+b[0]+"</span>"}).join("");
 if(rvOn)try{localStorage.setItem("fc-duel",JSON.stringify({h:rvHer,m:rvMe,hw:rvHerW,mw:rvMeW,right:rvS.right,best:rvS.best,box:rvS.box,saves:rvS.saves}))}catch(e){}}
-function rvTimer(){clearInterval(rvDI);var box=$("rvClock");box.hidden=true;if(!rvOn||!qz.cur||qz.done||qz.over||st.view!=="quiz")return;
+function rvTimer(){clearInterval(rvDI);var box=$("rvClock");box.hidden=true;return;if(!rvOn||!qz.cur||qz.done||qz.over||st.view!=="quiz")return;
 var q=qz.cur,deadline=Date.now()+5000;box.hidden=false;var bar=box.querySelector("i");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 5s linear";bar.style.width="0";
 $("rvClockText").textContent="⏱ ۵";rvDI=setInterval(function(){if(qz.cur!==q||qz.done||qz.over||!rvOn||st.view!=="quiz"){clearInterval(rvDI);box.hidden=true;return}var left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$("rvClockText").textContent="⏱ "+fa(left);box.classList.toggle("urgent",left<=2);if(left===0){clearInterval(rvDI);box.hidden=true;window.rvTimedOut=true;answer(false,null);window.rvTimedOut=false;big("⏰ وقت تمام! یک امتیاز برای سازنده")}},100)}
 function rv(k){if(!rvOn||chOn)return;
@@ -431,7 +432,7 @@ if(k!=="right"&&k!=="wrong")return;
 var ok=k==="right";if(ok){rvHer+=1;rvS.right++;rvS.best=Math.max(rvS.best,Math.max(rvRun,0)+1);}else {rvMe+=window.rvTimedOut?1:2;}
 rvScore();fx(k);var a=JOKES[k],t;do{t=a[Math.floor(Math.random()*a.length)]}while(t===rvLast&&a.length>1);rvLast=t;
 var e=$("rvToast");e.textContent=(ok?"+۱ برای خانم آب‌باریکی · ":window.rvTimedOut?"+۱ برای سازنده · ":"+۲ برای سازنده · ")+t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
-$("rvBtn").onclick=function(){if(!rvOn){$("rvModal").hidden=false;$("rvGo").focus();return}rvOn=false;window.rvSnap=null;$("qKnown").checked=false;rvRun=0;clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;$("rvClock").hidden=true;this.setAttribute("aria-pressed","false");this.textContent="🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true};
+$("rvBtn").onclick=function(){if(!rvOn){$("rvModal").hidden=false;$("rvGo").focus();return}rvOn=false;window.rvSnap=null;$("rvGuide").hidden=true;$("qKnown").checked=false;rvRun=0;clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;$("rvClock").hidden=true;this.setAttribute("aria-pressed","false");this.textContent="🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true};
 var taps=0,tapT;$("title").onclick=function(){taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0},600);
 if(taps<5)return;taps=0;var b=$("rvBtn");if(!b.hidden&&rvOn)b.click();b.hidden=!b.hidden};
 var KORI=["من با چشم بسته هم تو رو می‌برم! 😎","واژه‌ها طرف منن، تلاش نکن 📚","وکیل بگیر، لازمت می‌شه ⚖️","اگه بردی، اسمت رو قاب می‌کنم… اگه! 🖼️","من A رو قورت دادم، تو هنوز تو Abandon موندی 😂","دستت می‌لرزه؟ طبیعیه، جلوی قهرمانی 👑"];
@@ -466,7 +467,7 @@ $("rvModal").hidden=true;
 if(!cards.some(function(c){return known[c.q]})){big("📚 اول چند واژه را آشنا کن، بعد بیا دوئل!");rvOn=false;$("rvBtn").setAttribute("aria-pressed","false");$("rvBtn").textContent="🥊 خانم آب‌باریکی هستم";rvScore();return}
 rvOn=true;rvRun=0;rvLoad();rvPower();rvSh=false;rvX2=false;rvD=false;$("rvDuel").setAttribute("aria-pressed","false");clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;$("rvBtn").setAttribute("aria-pressed","true");$("rvBtn").textContent="🏳️ خاموش کردن حالت رقابت";rvScore();$("rvToast").hidden=true;SFX.win();
 // Select the learned-word quiz before entering it; refresh starts the five-second clock.
-window.rvSnap=Object.assign({},known);$("qKnown").checked=true;$("qm").querySelector('[data-m="mc"]').click();view("quiz");
+window.rvSnap=Object.assign({},known);$("qKnown").checked=true;view("quiz");var tq=document.querySelector("#qTabs button");if(tq)tq.click();$("qm").querySelector('[data-m="mc"]').click();$("rvGuide").hidden=false;$("rvGuide").scrollIntoView({block:"nearest"});
 };
 $("rvLater").onclick=function(){$("rvModal").hidden=true};
 var chOn=false,chS={y:0,f:0,w:0,l:0},chUsed=false;
@@ -1444,14 +1445,17 @@ setInterval(function(){if(!document.hidden)inbox()},30000);setTimeout(inbox,2000
 #duOpts button:nth-child(1){border-inline-start:8px solid #2563eb!important}#duOpts button:nth-child(2){border-inline-start:8px solid #e11d48!important}
 #duOpts button:nth-child(3){border-inline-start:8px solid #d97706!important}#duOpts button:nth-child(4){border-inline-start:8px solid #059669!important}
 #duReact{flex-wrap:wrap}
-#infoBox:not([open]){display:none}#infoBox>summary{display:none}
+#infoBox:not([open]){display:none}#infoBox>summary{display:none}#infoBox{background:var(--surface)!important;border:1px solid var(--border)!important}
 .profile-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 #appVer{text-align:center;color:var(--muted);font-size:.75rem;margin:14px 0}
 </style>
 <script>
 (function(){var nav=document.querySelector(".profile-nav"),box=document.getElementById("infoBox");if(!nav||!box)return;
 var b=document.createElement("button");b.type="button";b.textContent="✏️ ویرایش اطلاعات";nav.prepend(b);nav.after(box);
-b.onclick=function(){if(box.open){box.open=false;return}if(document.getElementById("profileCompact").hidden){document.getElementById("accMsg").textContent="برای ویرایش، اول وارد حساب شوید.";return}document.getElementById("editProfile").click();box.open=true}})();
+var $=function(x){return document.getElementById(x)},other=nav.children[1];b.className=other.className;b.setAttribute("aria-selected","false");
+function shut(){if(box.open){$("cancelProfile").click();box.open=false}}
+b.onclick=function(){if(box.open){shut();return}if(!$("accountForm").hidden){$("accMsg").textContent="برای ویرایش، اول وارد حساب شوید.";return}$("accMsg").textContent="";$("editProfile").click();box.open=true};
+nav.addEventListener("click",function(e){if(e.target!==b)shut()})})();
 </script>
 </body>
 </html>
