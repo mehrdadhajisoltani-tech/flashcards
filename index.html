@@ -962,9 +962,9 @@ $("modes").append(multi);$("modes").after(rb,box);
 function tab(t){if(!$("ch").hidden)$("chBtn").click();v.classList.toggle("tq",t===tq);v.classList.toggle("tr",t===tr);v.classList.toggle("noq",t!==tq);
 [tq,tr].forEach(function(x){x.setAttribute("aria-selected",String(x===t))});box.hidden=true;}
 tq.onclick=function(){tab(tq)};tr.onclick=function(){tab(tr)};
-function lvl(x){return "سطح "+fa(Math.floor(x/50))}
+function lvl(x){return "سطح "+fa(fcLevelOf(x))}
 function draw(){var r={};try{r=JSON.parse(localStorage.getItem("fc-records"))||{}}catch(e){}var t=+r.xpV2||0,ol=el("ol"),note=el("p","","");
-box.replaceChildren(el("h3","","جدول سطح"),el("p","","سطح شما: "+fa(Math.floor(t/50))),note,ol);
+box.replaceChildren(el("h3","","جدول سطح"),el("p","","سطح شما: "+fa(fcLevelOf(t))),note,ol);
 var off=false;try{off=localStorage.getItem("fc-hide-board")==="1"}catch(e){}
 var sw=el("button","",off?"🙈 حضور من در جدول: خاموش":"👁 حضور من در جدول: روشن");sw.className="chip";sw.onclick=function(){try{localStorage.setItem("fc-hide-board",off?"0":"1")}catch(e){}draw()};note.before(sw);
 if(off){note.textContent="امتیاز تازه‌ای از شما ارسال نمی‌شود. برای دیدن جدول، روشنش کنید.";return}
@@ -1457,6 +1457,11 @@ function shut(){if(box.open){$("cancelProfile").click();box.open=false}}
 b.onclick=function(){if(box.open){shut();return}if(!$("accountForm").hidden){$("accMsg").textContent="برای ویرایش، اول وارد حساب شوید.";return}$("accMsg").textContent="";$("editProfile").click();box.open=true};
 nav.addEventListener("click",function(e){if(e.target!==b)shut()})})();
 </script>
+<script>
+window.fcLevelNeed=function(level){return 50+100*level};
+window.fcLevelStart=function(level){return 50*level*level};
+window.fcLevelOf=function(x){return Math.floor(Math.sqrt(Math.max(0,x)/50))};
+</script>
 <style>
 #fxRankBadge{display:none!important}
 #xpBox{margin:10px 0;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text)}
@@ -1476,8 +1481,8 @@ window.fcTitleHtml=function(){var p=read("fc-points"),t=Object.keys(p).reduce(fu
 return '<p>⚖️ عنوان حقوقی: <b>'+T[i][1]+'</b></p><small>امتیاز آزمونک: '+n(t)+(nx?' · '+n(nx[0]-t)+' امتیاز تا '+nx[1]:' · بالاترین عنوان')+'</small><ul class="titles">'+T.map(function(x,j){return '<li class="'+(j===i?'now':'')+'"><span>'+(j<=i?'✅ ':'🔒 ')+x[1]+'</span><span>'+n(x[0])+'</span></li>'}).join("")+'</ul>'};
 var box=document.createElement("div");box.id="xpBox";var at=document.getElementById("tdList");if(!at)return;at.parentElement.after(box);
 var was="";
-function draw(){streakXp();var x=xp(),l=Math.floor(x/50),steps="";for(var j=Math.max(0,l-1);j<=l+3;j++)steps+='<li class="'+(j===l?'now':'')+'"><span>'+(j<=l?'✅ ':'🔒 ')+'سطح '+n(j)+'</span><span>'+n(j*50)+' XP</span></li>';
-var h='<b>⭐ سطح '+n(l)+' · '+n(x)+' XP</b><div class="prog"><div style="width:'+(x%50)+'%"></div></div><small>'+n(50-x%50)+' XP تا سطح '+n(l+1)+'</small><ul>'+steps+'</ul><small>راه کسب XP: هر چالش روزانه ۲۰ · هر روز پیاپی ۱۰ · هدف روزانه ۳۰ · دونفره: برد ۵۰، مساوی ۲۵، باخت ۱۰</small>';if(h!==was)box.innerHTML=was=h}
+function draw(){streakXp();var x=xp(),l=fcLevelOf(x),steps="";for(var j=Math.max(0,l-1);j<=l+3;j++)steps+='<li class="'+(j===l?'now':'')+'"><span>'+(j<=l?'✅ ':'🔒 ')+'سطح '+n(j)+'</span><span>'+n(fcLevelStart(j))+' XP</span></li>';
+var h='<b>⭐ سطح '+n(l)+' · '+n(x)+' XP</b><div class="prog"><div style="width:'+((x-fcLevelStart(l))/fcLevelNeed(l)*100)+'%"></div></div><small>'+n(fcLevelStart(l+1)-x)+' XP تا سطح '+n(l+1)+'</small><ul>'+steps+'</ul><small>راه کسب XP: هر چالش روزانه ۲۰ · هر روز پیاپی ۱۰ · هدف روزانه ۳۰ · دونفره: برد ۵۰، مساوی ۲۵، باخت ۱۰</small>';if(h!==was)box.innerHTML=was=h}
 draw();
 })();
 </script>
@@ -1516,7 +1521,7 @@ var tabs=document.getElementById('qTabs');if(tabs)tabs.after(folds);else v.prepe
 level[1].append(xp);challenge[1].append(box);
 var style=document.createElement('style');style.textContent='#vQ:not(.tr) #competitionFolds{display:none!important} #vQ.tr #competitionFolds #challengeBox{display:block!important} #competitionFolds #xpBox{border:0;margin:0;padding:4px}';document.head.append(style);
 var guide=document.createElement('div');guide.className='sub';guide.innerHTML='<small>چالش روزانه +۲۰ · تداوم +۱۰ · هدف روزانه +۳۰<br>دونفره: برد +۵۰، مساوی +۲۵، باخت +۱۰</small>';challenge[1].append(guide);
-function render(){var r={};try{r=JSON.parse(localStorage.getItem('fc-records'))||{}}catch(e){}var x=+r.xpV2||0,l=Math.floor(x/50),n=function(v){return v.toLocaleString('fa-IR')};var h='<b>سطح: '+n(l)+' · امتیاز: '+n(x)+'</b><p class="sub">'+n(50-x%50)+' امتیاز تا سطح بعدی</p>';if(xp.innerHTML!==h)xp.innerHTML=h}
+function render(){var r={};try{r=JSON.parse(localStorage.getItem('fc-records'))||{}}catch(e){}var x=+r.xpV2||0,l=fcLevelOf(x),n=function(v){return v.toLocaleString('fa-IR')};var h='<div class="level-line"><b>⭐ سطح '+n(l)+'</b><span>'+n(x)+' XP</span><small>'+n(fcLevelStart(l+1)-x)+' تا سطح بعد</small></div>';if(xp.innerHTML!==h)xp.innerHTML=h}
 render();setInterval(render,500);
 })();
 </script>
@@ -1530,4 +1535,21 @@ render();setInterval(render,500);
 #vQ #challengeBox,#vQ #xpBox{box-sizing:border-box;width:100%}
 #vQ #qTabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 #vQ #qTabs button{font-size:1.12rem!important;min-height:52px!important;padding:12px 10px!important;font-weight:700!important;width:100%!important;box-sizing:border-box!important}
+</style>
+
+<style id="competition-sizing-level">
+#vQ #modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;margin:8px 0!important}
+#vQ #modes #chBtn,#vQ #modes #duOpen,#vQ #modes #soonMulti,#vQ #rankBtn{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;margin:0!important;padding:5px 3px!important;font-size:clamp(.65rem,2.4vw,.9rem)!important;line-height:1.3!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;border-radius:12px!important}
+#vQ #rankBtn{margin:8px 0!important}
+#competitionFolds #xpBox{padding:0!important;margin:0!important;min-height:0!important}
+#xpBox .level-line{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:.8rem;line-height:1.4;padding:2px 0}
+#xpBox .level-line b{font-size:.9rem}#xpBox .level-line small{font-size:.72rem;color:var(--text);opacity:.8}
+#competitionFolds details:has(#xpBox) summary{min-height:34px!important;padding:6px 12px!important}
+#competitionFolds details:has(#xpBox) .foldContent{padding:0 10px 5px!important}
+</style>
+
+<style id="equal-competition-buttons">
+#vQ #modes{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+#vQ #modes #chBtn,#vQ #modes #duOpen,#vQ #modes #soonMulti,#vQ #rankBtn{width:100%!important;height:42px!important;min-height:42px!important;box-sizing:border-box!important;margin:0!important;font-size:.9rem!important;padding:5px 10px!important;line-height:1.3!important}
+#vQ #rankBtn{margin:6px 0!important}
 </style>
