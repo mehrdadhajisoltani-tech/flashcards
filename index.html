@@ -10,7 +10,7 @@
 <style>
 [hidden]{display:none!important}
 .profile-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.profile-nav button{min-height:44px;text-align:center}.profile-nav button[aria-selected="true"]{background:var(--accent);color:white;border-color:var(--accent)}
-#accountStats>summary{display:none}#profileExtras>details,#vP>.qbox{border-radius:16px}#profileExtras>details{background:var(--surface);border:1px solid var(--border);padding:14px}#profileExtras>details>summary{display:none}#profileExtras>details::before{display:block;font-weight:700;margin-bottom:8px}#profileExtras>details[data-panel="progress"]::before{content:"📊 نمودار پیشرفت"}#profileExtras>details[data-panel="history"]::before{content:"🕘 تاریخچهٔ آزمون"}#profileExtras>details[data-panel="medals"]::before{content:"🏅 مدال‌ها"}#profileExtras>details[data-panel="mastery"]::before{content:"🎯 تسلط بر واژه‌ها"}#profileExtras>details[data-panel="backup"]::before{content:"💾 پشتیبان‌گیری"}#profileExtras>details[data-panel="restore"]::before{content:"↩ بازیابی پیشرفت"}#profileExtras>details[data-panel="share"]::before{content:"📤 اشتراک‌گذاری"}
+#accountStats>summary{display:none}#profileExtras>details,#vP>.qbox{border-radius:16px}#profileExtras>details{background:var(--surface);border:1px solid var(--border);padding:14px}#profileExtras>details>summary{display:none}#profileExtras>details::before{display:block;font-weight:700;margin-bottom:8px}#profileExtras>details[data-panel="progress"]::before{content:"📊 نمودار پیشرفت"}#profileExtras>details[data-panel="history"]::before{content:"🕘 تاریخچهٔ آزمون"}#profileExtras>details[data-panel="medals"]::before{content:"🏅 مدال‌ها"}#profileExtras>details[data-panel="mastery"]::before{content:"🏆 رکوردها"}#profileExtras>details[data-panel="backup"]::before{content:"💾 پشتیبان‌گیری"}#profileExtras>details[data-panel="restore"]::before{content:"↩ بازیابی پیشرفت"}#profileExtras>details[data-panel="share"]::before{content:"📤 اشتراک‌گذاری"}
 
 :root{--bg1:#eef1ff;--bg2:#fdf1f7;--surface:#fff;--text:#1b1b2f;--muted:#6c6c85;--accent:#5b5bf0;--accent2:#a855f7;--ok:#16a34a;--bad:#dc2626;--border:#e3e3f0;--shadow:0 10px 30px rgba(70,70,160,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#12122a;--bg2:#1d1230;--surface:#1f1f3a;--text:#f0f0ff;--muted:#a3a3c4;--accent:#8b8bff;--accent2:#c084fc;--ok:#4ade80;--bad:#f87171;--border:#33335a;--shadow:0 10px 30px rgba(0,0,0,.4)}}
@@ -174,7 +174,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <details open style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">📊 نمودار پیشرفت (۷ روز اخیر)</summary><div id="chart" style="display:flex;gap:6px;margin-top:10px"></div><div class="sub" style="text-align:center"><span class="okc">■</span> درست &nbsp; <span class="badc">■</span> غلط</div></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">🕘 تاریخچهٔ آزمون</summary><div id="hist"></div><button class="chip" id="hclear" style="margin-top:8px">پاک کردن تاریخچه</button></details>
 <details open style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">🏅 مدال‌ها</summary><div id="medals" class="chips" style="margin-top:10px"></div></details>
-<details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">🎯 تسلط بر واژه‌ها</summary><div id="masteryList" class="sub"></div></details>
+<details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">🏆 رکوردها</summary><div id="masteryList" class="sub" hidden></div></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">↩ بازیابی پیشرفت حذف‌شده</summary><p class="sub">آخرین وضعیت پیش از پاک کردن پیشرفت، در همین مرورگر نگهداری می‌شود.</p><button class="btn" id="restoreDeleted" type="button">بازیابی آخرین وضعیت</button><p id="restoreMsg" role="status" class="sub"></p></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">📤 اشتراک‌گذاری آمار فردی</summary><p class="sub">آمار کلی و مدال‌های کسب‌شده؛ بدون ایمیل، نام یا پاسخ‌های فردی.</p><textarea id="shareText" rows="4" readonly style="width:100%" hidden></textarea><button class="btn" id="shareStats" type="button">اشتراک‌گذاری آمار</button><p id="shareMsg" role="status" class="sub"></p></details>
 <details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">💾 پشتیبان‌گیری از پیشرفت</summary><textarea id="bk" rows="4" dir="ltr" placeholder="کد پشتیبان" style="width:100%;margin-top:8px"></textarea><div class="row"><button class="btn" id="bkGet">ساخت و کپی کد</button><button class="btn" id="bkPut">بازیابی از کد</button></div><div class="sub" id="bkMsg"></div></details>
@@ -597,7 +597,7 @@ $a('adminSave').onclick=async()=>{const v=$a('adminCap').value;if(v&&(!Number.is
 const reportButton=document.createElement('button');reportButton.className='chip';reportButton.type='button';reportButton.textContent='گزارش خطا';$a('profileExtras').append(reportButton);
 reportButton.onclick=async()=>{const msg=prompt('شرح خطا را بدون اطلاعات شخصی بنویسید:');if(!msg)return;const {error:e}=await client.rpc('fc_report_error',{msg});alert(e?e.message:'گزارش ثبت شد.');};
 const manage=document.createElement('button');manage.id='manageAccess';manage.className='chip';manage.textContent='⚙ مدیریت دسترسی';manage.hidden=true;
-$a('accountOpen').after(manage);
+$a('accountDialog').append(manage);
 manage.onclick=async()=>{gate.style.display='grid';gf.hidden=true;gl.hidden=false;ga.hidden=false;gateMessage('پنل مدیر');await listAccess();await loadAdminExtras();};
 async function listAccess(){
  const list=$a('gateList');list.replaceChildren();const {data,error:e}=await client.rpc('fc_access_list');
@@ -632,7 +632,7 @@ async function showUser(u){
  $a('profileCompact').hidden=!user;
  $a('compactIdentity').textContent=user?user.email:'';
  $a('pIdentity').textContent=user?('وارد شده با: '+user.email):'برای همگام‌سازی وارد شوید.';
- $a('accountOpen').textContent='👤 نمایهٔ من';
+ 
  if(!user){setSync('همگام‌سازی: وارد نشده‌اید');$a('accName').value='';$a('accUsername').value='';return;}
  const uid=user.id;
  if(syncUser!==uid||!syncReady)await loadCloud(uid);
@@ -724,7 +724,7 @@ if(client){
  const names=['progress','history','medals','mastery','restore','share','backup'];
  panels.forEach((p,i)=>{p.dataset.panel=names[i];p.open=true;});
  const nav=document.createElement('div');nav.className='profile-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','بخش‌های نمایه');
- const items=[['overview','📈 آمار یادگیری'],['progress','📊 نمودار پیشرفت'],['history','🕘 تاریخچهٔ آزمون'],['medals','🏅 مدال‌ها'],['mastery','🎯 تسلط بر واژه‌ها'],['backup','💾 پشتیبان‌گیری'],['restore','↩ بازیابی'],['share','📤 اشتراک‌گذاری']];
+ const items=[['overview','📈 آمار یادگیری'],['progress','📊 نمودار پیشرفت'],['history','🕘 تاریخچهٔ آزمون'],['medals','🏅 مدال‌ها'],['mastery','🏆 رکوردها'],['backup','💾 پشتیبان‌گیری'],['restore','↩ بازیابی'],['share','📤 اشتراک‌گذاری']];
  const buttons=[];
  function show(key){overview.hidden=key!=='overview';panels.forEach(p=>{p.hidden=p.dataset.panel!==key;});buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.key===key)));}
  items.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.key=key;b.textContent=label;b.setAttribute('role','tab');b.onclick=()=>show(key);buttons.push(b);nav.appendChild(b);});
@@ -742,7 +742,7 @@ if(client){
 #prefs .prefValue{display:block;text-align:left;color:var(--muted);font-size:.85rem}
 #prefReset{margin:8px 0}
 </style>
-<dialog id="prefs" dir="rtl"><h2>⚙ تنظیمات</h2><label>حالت نمایش</label><select id="prefMode"><option value="system">همگام با سیستم</option><option value="light">روشن</option><option value="dark">تاریک</option></select><label>رنگ برنامه</label><select id="prefColor"><option value="">بنفش</option><option value="theme-ocean">اقیانوسی</option><option value="theme-rose">رز</option><option value="theme-forest">جنگلی</option></select><label>اندازهٔ نوشتهٔ کارت</label><input id="prefFont" type="range" min="80" max="160" step="10"><output class="prefValue" id="fontVal"></output><label>ارتفاع کارت</label><input id="prefHeight" type="range" min="160" max="440" step="20"><output class="prefValue" id="heightVal"></output><div class="chips"><button class="chip" id="focusBtn" type="button">حالت تمرکز</button><button class="chip" id="fullBtn" type="button">تمام‌صفحه</button></div><p class="sub">میان‌برها: ۱ تا ۴ پاسخ، Enter پرسش بعد، F یادداشت، M تلفظ، Esc خروج از تمرکز یا تمام‌صفحه. در آموزبرگ: فاصله برگرداندن، ← و → جابه‌جایی، K آشنا، S سخت.</p><button class="chip" id="prefReset" type="button">بازگشت به تنظیمات پیش‌فرض</button><button class="btn p" id="prefClose" type="button">بستن</button></dialog>
+<dialog id="prefs" dir="rtl"><h2>⚙ تنظیمات</h2><div class="grp"><h3>🎨 ظاهر</h3><label>حالت نمایش</label><select id="prefMode"><option value="system">همگام با سیستم</option><option value="light">روشن</option><option value="dark">تاریک</option></select><label>رنگ برنامه</label><select id="prefColor"><option value="">بنفش</option><option value="theme-ocean">اقیانوسی</option><option value="theme-rose">رز</option><option value="theme-forest">جنگلی</option></select></div><div class="grp"><h3>🔤 کارت</h3><label>اندازهٔ نوشتهٔ کارت</label><input id="prefFont" type="range" min="80" max="160" step="10"><output class="prefValue" id="fontVal"></output><label>ارتفاع کارت</label><input id="prefHeight" type="range" min="160" max="440" step="20"><output class="prefValue" id="heightVal"></output></div><div class="grp"><h3>🔊 صدا</h3><div class="chips" id="soundRow"></div></div><div class="chips"><button class="chip" id="focusBtn" type="button">حالت تمرکز</button><button class="chip" id="fullBtn" type="button">تمام‌صفحه</button></div><p class="sub">میان‌برها: ۱ تا ۴ پاسخ، Enter پرسش بعد، F یادداشت، M تلفظ، Esc خروج از تمرکز یا تمام‌صفحه. در آموزبرگ: فاصله برگرداندن، ← و → جابه‌جایی، K آشنا، S سخت.</p><button class="chip" id="prefReset" type="button">بازگشت به تنظیمات پیش‌فرض</button><button class="btn p" id="prefClose" type="button">بستن</button></dialog>
 <script>
 (function(){
 const el=id=>document.getElementById(id), root=document.documentElement;
@@ -754,6 +754,7 @@ if(!['','theme-ocean','theme-rose','theme-forest'].includes(pref.color))pref.col
 pref.font=Math.max(80,Math.min(160,Number(pref.font)||100));
 pref.height=Math.max(160,Math.min(440,Number(pref.height)||240));
 function apply(){if(pref.mode==='system')root.removeAttribute('data-theme');else root.dataset.theme=pref.mode;['theme-ocean','theme-rose','theme-forest'].forEach(c=>root.classList.remove(c));if(pref.color)root.classList.add(pref.color);root.style.setProperty('--cardscale',String(pref.font/100));root.style.setProperty('--cardheight',pref.height+'px');el('prefMode').value=pref.mode;el('prefColor').value=pref.color;el('prefFont').value=pref.font;el('prefHeight').value=pref.height;el('theme').textContent='⚙ تنظیمات';el('fontVal').textContent=pref.font+'٪';el('heightVal').textContent=pref.height+' px';}
+el('soundRow').append(el('cSnd'),el('cAuto'));el('theme').setAttribute('aria-label','تنظیمات');
 apply();el('theme').onclick=()=>el('prefs').showModal();el('prefClose').onclick=()=>el('prefs').close();
 ['prefMode','prefColor','prefFont','prefHeight'].forEach(id=>el(id).oninput=()=>{pref={mode:el('prefMode').value,color:el('prefColor').value,font:+el('prefFont').value,height:+el('prefHeight').value};write('fc-ui-prefs',pref);apply()});
 function focus(on){document.body.classList.toggle('focus',on);el('focusBtn').textContent=on?'خروج از تمرکز':'حالت تمرکز';}
@@ -766,7 +767,7 @@ let noteWord=null;function openNote(){const w=current();if(!w)return;noteWord=w;
 el('noteToggle').onclick=()=>{if(!el('noteBody').hidden){el('noteBody').hidden=true;return}openNote()};
 el('noteText').oninput=()=>{if(!noteWord)return;const n=read('fc-notes',{});if(el('noteText').value.trim())n[noteWord]=el('noteText').value;else delete n[noteWord];write('fc-notes',n);el('noteStatus').textContent='ذخیره شد'};
 setInterval(()=>{if(!el('noteBody').hidden&&current()!==noteWord)el('noteBody').hidden=true},300);
-const records=document.createElement('div');records.id='recordsBox';el('pStats').parentElement.appendChild(records);
+const records=document.createElement('div');records.id='recordsBox';el('masteryList').parentElement.appendChild(records);setTimeout(()=>draw(),0);el('accountOpen').addEventListener('click',()=>draw());
 const labels={mc:'چهارگزینه‌ای',learned:'آشناشده‌ها',rev:'برعکس',syn:'مترادف',sprint:'۶۰ ثانیه',wrong:'اشتباه‌ها',exam:'جامع'};
 function record(mode,value){const r=read('fc-records',{});if(value>(r[mode]||0)){r[mode]=value;write('fc-records',r)} }
 function draw(){const r=read('fc-records',{}), k=cards.filter(c=>known[c.q]).length, g=read('fc-goal',{}), remaining=cards.length-k, rate=g.n||0;records.replaceChildren();const h=document.createElement('b');h.textContent='🏆 بهترین رکورد آزمون‌ها';records.append(h);for(const [m,label] of Object.entries(labels)){const p=document.createElement('div');p.textContent=label+': '+(r[m]===undefined?'هنوز ثبت نشده':fa(r[m])+(m==='exam'?'٪':' درست'));records.append(p)}const p=document.createElement('p');p.textContent='⏳ زمان تقریبی اتمام: '+(remaining===0?'تمام شد':rate?'حدود '+fa(Math.ceil(remaining/rate))+' روز با سرعت امروز':'پس از شروع مطالعه برآورد می‌شود');records.append(p)}
@@ -1069,5 +1070,34 @@ select,textarea{width:100%;padding:10px 12px}
 @media(max-width:380px){.hero{padding-left:100px}.ring{left:16px;width:68px;height:68px;margin-top:-34px}}
 </style>
 <script>(function(){var h=document.querySelector('.hero'),b=document.getElementById('bar');if(!h||!b)return;var r=document.createElement('div');r.className='ring';r.setAttribute('aria-hidden','true');r.innerHTML='<b></b>';h.append(r);function u(){var p=Math.round(parseFloat(b.style.width)||0);r.style.setProperty('--p',p);r.firstChild.textContent=p.toLocaleString('fa-IR')+'٪'}new MutationObserver(u).observe(b,{attributes:true,attributeFilter:['style']});u()})()</script>
+<style id="v31y">
+.hero{min-height:0;padding:12px 16px 10px;padding-left:76px;margin-bottom:10px;border-right-width:6px}
+.hero::before{inset:4px}.hero::after{display:none}
+.hero h1{font-size:1.45rem}.hero .sub{margin:2px 0 0;font-size:.78rem}
+.hero #theme{float:left!important;margin:2px 0 0;margin-inline-end:0;width:36px;height:36px;padding:0;border-radius:50%;font-size:0}
+.hero #theme::before{content:"⚙";font-size:1.1rem}
+.ring{left:14px;top:50%;width:50px;height:50px;margin-top:-25px}.ring::before{inset:5px}.ring b{font-size:.72rem}
+#qm:not(.hid):not([hidden]){display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:2px 0 8px}
+#qm .chip{flex:none;min-height:0;padding:8px 16px;border-radius:14px;box-shadow:none}
+#vQ>.qbox{padding:24px 16px}
+.profile-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.profile-nav button{min-height:50px;padding:6px 2px;border-radius:14px;font-size:.7rem;line-height:1.5;box-shadow:none}
+#accountForm,#profileForm,#profileCompact,#vP .qbox,#profileExtras>details,#profileExtras details{padding:12px;border-radius:16px;margin-top:8px}
+#recordsBox>div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+#recordsBox p{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+#secTitle{font-size:1.15rem;margin:16px 0 6px}
+.letters{display:flex;overflow-x:auto;gap:6px;padding:8px;border-bottom-width:1px;border-bottom-color:var(--border);scrollbar-width:none}
+.let{flex:0 0 46px;min-height:46px;padding:2px;border-radius:12px;border-right-width:1px}
+.let small{display:none}.let.on{border-right-color:transparent}
+#help,#rvMenu{padding:8px 14px;border-radius:14px;font-size:.88rem}
+.foot{padding:10px;border-radius:16px;margin-top:16px}
+#prefs .grp{border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+#prefs h2{text-align:center;margin:0 0 12px;font-size:1.3rem}
+#prefs h3{margin:0 0 6px;font-size:.95rem;color:var(--accent)}
+#prefs label{margin:8px 0 4px;font-size:.85rem}
+#prefs input[type=range]{width:100%;accent-color:var(--accent);padding:0;border:0}
+#soundRow{margin:0}#soundRow .chip{flex:1;padding:10px;border-radius:14px}
+#prefClose{width:100%;padding:12px;border-radius:14px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700}
+</style>
 </body>
 </html>
