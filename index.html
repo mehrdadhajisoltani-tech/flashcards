@@ -1493,3 +1493,27 @@ draw();setInterval(function(){if(!document.hidden)draw()},2000);
 @keyframes duPop{50%{transform:scale(1.05)}}@keyframes duShake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){#duel *{animation:none!important}}
 </style>
+
+<style id="competition-fold-style">
+#competitionFolds{display:grid;gap:8px;margin:12px 0;direction:rtl}
+#competitionFolds details{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+#competitionFolds summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:space-between}
+#competitionFolds summary::-webkit-details-marker{display:none}
+#competitionFolds summary::after{content:'▾';color:var(--accent);transition:transform .2s}
+#competitionFolds details[open] summary::after{transform:rotate(180deg)}
+#competitionFolds .foldContent{padding:0 12px 12px}
+#competitionFolds #challengeBox{margin:0}
+</style>
+<script>
+(function(){
+var ch=document.getElementById('ch'), box=document.getElementById('challengeBox');
+if(!ch||!box)return;
+var folds=document.createElement('div');folds.id='competitionFolds';
+function fold(label){var d=document.createElement('details'),s=document.createElement('summary'),c=document.createElement('div');s.textContent=label;c.className='foldContent';d.append(s,c);folds.append(d);return c}
+var level=fold('⭐ سطح'),challenge=fold('🎯 چالش');
+level.parentElement.open=true;challenge.parentElement.open=false;
+ch.prepend(folds);challenge.append(box);
+function update(){var xp=document.getElementById('xpBox');if(xp&&level.innerHTML!==xp.innerHTML)level.innerHTML=xp.innerHTML}
+update();setInterval(update,2000);
+})();
+</script>
