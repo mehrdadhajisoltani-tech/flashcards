@@ -151,7 +151,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 
 <button type="button" class="btn p" id="rvBox" style="width:100%;margin-bottom:10px" hidden>🎁 جعبهٔ شانس رو باز کن</button>
 
-<details id="rvMenu" hidden><summary>⚔️ امکانات دوئل</summary><div class="chips" id="rvTools" hidden><button type="button" class="chip" id="rvKori">📣 کُری بخون</button><button type="button" class="chip" id="rvHalf">🃏 تقلب ۵۰-۵۰</button><button type="button" class="chip" id="rvShield">🛡 سپر</button><button type="button" class="chip" id="rvBomb">💣 دوبرابر</button><button type="button" class="chip" id="rvDuel" aria-pressed="false">⏱ دوئل ۸ ثانیه</button><button type="button" class="chip" id="rvShare">📤 نتیجهٔ دوئل</button><button type="button" class="chip" id="rvReset">♻️ دوئل از نو</button><button type="button" class="chip" id="rvMatch">🧩 نبرد جفت‌یابی</button></div><div class="chips" id="rvBadges" style="justify-content:center" hidden></div></details>
+<div id="rvMenu" hidden><div class="chips" id="rvTools" hidden style="display:none!important"><button type="button" class="chip" id="rvKori">📣 کُری بخون</button><button type="button" class="chip" id="rvHalf">🃏 تقلب ۵۰-۵۰</button><button type="button" class="chip" id="rvShield">🛡 سپر</button><button type="button" class="chip" id="rvBomb">💣 دوبرابر</button><button type="button" class="chip" id="rvDuel" aria-pressed="false">⏱ دوئل ۸ ثانیه</button><button type="button" class="chip" id="rvShare">📤 نتیجهٔ دوئل</button><button type="button" class="chip" id="rvReset">♻️ دوئل از نو</button><button type="button" class="chip" id="rvMatch">🧩 نبرد جفت‌یابی</button></div><div class="chips" id="rvBadges" style="justify-content:center" hidden></div></div>
 <p class="sub" id="rvDare" role="status" hidden></p>
 <div class="tabs"><button class="tab on" id="tS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14"/></svg><span>آموزبرگ</span></button><button class="tab" id="tQ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-4 9 3 3 5-6"/></svg><span>آزمون</span></button><button class="tab" id="accountOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>نمایهٔ من</span></button></div>
 <details id="help"><summary>❓ راهنمای برنامه</summary><h3>⌨️ کار با کارت‌ها</h3><ul><li>روی کارت بزنید تا برگردد</li><li>کشیدن به چپ و راست یا کلیدهای ← →</li><li>فاصله: برگرداندن</li><li>K: آشنا شدم</li><li>S: سخت</li></ul><h3>📚 آموزبرگ</h3><ul><li><b>کارت:</b> برای دیدن چم روی آن بزنید. با «پیش» و «پس» یا کشیدن کارت جابه‌جا شوید.</li><li><b>آشنا شدم:</b> واژه در فهرست آشناها ثبت می‌شود.</li><li><b>تا این واژه آشنا شدم:</b> همهٔ واژه‌ها از ابتدای فهرست تا واژهٔ روی کارت (به ترتیب الفبا) یک‌جا آشنا می‌شوند. واژه را می‌توانید با جست‌وجو پیدا کنید.</li><li><b>سخت:</b> واژه ستاره می‌گیرد تا جداگانه تمرینش کنید.</li><li><b>آموزبرگ هوشمند:</b> فقط واژه‌های تازه یا آن‌هایی که وقت دوره‌شان رسیده را نشان می‌دهد.</li><li><b>فقط ناآشنا:</b> واژه‌های آشنا را پنهان می‌کند.</li><li><b>سخت‌ها:</b> فقط واژه‌های ستاره‌دار.</li><li><b>بُر زدن:</b> ترتیب کارت‌ها را تصادفی می‌کند.</li><li><b>پخش خودکار تلفظ:</b> با رفتن به کارت دیگر، واژه خوانده می‌شود.</li><li><b>صدا:</b> صدای دکمه‌ها و پاسخ‌ها را روشن یا خاموش می‌کند.</li><li><b>هدف امروز (در رقابت تک‌نفره):</b> با زدن روی آن، هدف را ۵، ۱۰ یا ۲۰ واژه کنید.</li><li><b>بازگردانی:</b> آخرین «آشنا شدم»، «تا این واژه» یا «سخت» را برمی‌گرداند.</li></ul><h3>🎯 آزمون</h3><ul><li><b>چهارگزینه‌ای:</b> چم درست واژه را انتخاب کنید.</li><li><b>آشناشده‌ها:</b> آزمون فقط از واژه‌هایی که با آن‌ها آشنا شده‌اید.</li><li><b>برعکس:</b> چم فارسی را می‌بینید و واژهٔ انگلیسی را انتخاب می‌کنید.</li><li><b>مترادف:</b> مترادف انگلیسی واژه را پیدا کنید.</li><li><b>۶۰ ثانیه:</b> در یک دقیقه هرچه بیشتر پاسخ دهید.</li><li><b>اشتباه‌ها:</b> واژه‌هایی که غلط پاسخ داده‌اید.</li><li><b>چالش:</b> در همهٔ آزمون‌ها روشن می‌شود؛ پاسخ درست امتیاز شما و پاسخ نادرست امتیاز حریف است.</li><li><b>آزمون جامع:</b> ۲۰ پرسش از چم و مترادف، با کارنامه.</li><li><b>پاسخ غلط:</b> واژه «سخت» علامت می‌خورد و از آشناها خارج می‌شود.</li></ul><h3>👤 نمایهٔ من</h3><ul><li><b>حساب کاربری:</b> با ورود، پیشرفت شما در فضای ابری ذخیره می‌شود.</li><li><b>آمار:</b> پیشرفت، نمودار، تاریخچه، مدال‌ها و تسلط بر واژه‌ها.</li></ul></details>
@@ -222,7 +222,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <div class="colophon"><p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p><p class="pub">ناشر: کتاب آوا</p></div>
-<p class="ver">نسخه ۳.۲</p>
+<p class="ver">نسخه ۳.۲.۱</p>
 </footer>
 <dialog id="secDlg" dir="rtl" onclick="if(event.target===this||event.target.closest('.let:not(:disabled)'))this.close()"><section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section></dialog>
 </main>
@@ -361,15 +361,15 @@ clearTimeout(ut);delete b.dataset.w;b.textContent="📍 تا این واژه آ�
 st.q="";$("q").value="";var nl=list(),j=nl.findIndex(function(x){return x>n});st.i=j<0?0:j;st.flip=false;renderStudy();renderMedals()};
 var rvOn=false,rvMe=0,rvHer=0,rvT,rvLast="";
 var JOKES={
-right:["عه! درست گفتی؟ حتماً شانسی بود 😒","باشه باشه، یکی تو بردی. جوگیر نشو!","داری خطرناک می‌شی خانم وکیل…","این یکی آسون بود، حساب نیست!","نکنه شب‌ها یواشکی واژه می‌خونی؟ 🤨","اعتراض دارم! این امتیاز باید بررسی بشه ⚖️","خب حالا، دیوان عالی که فتح نکردی!"],
-wrong:["ای وای! دادگاه تجدیدنظر هم نجاتت نمی‌ده 😂","این امتیاز با احترام به حساب من واریز شد 💰","واژه گفت: ببخشید، ما همدیگه رو می‌شناسیم؟","قاضی چکش زد: محکوم به دوباره خوندن! 🔨","نگران نباش، منم بار اول… نه، من بلد بودم 😌","فورس ماژور بود؟ نه بابا، اشتباه خودت بود!","مدرک علیه شما کافیه 🕵️"],
+right:["اوه! یه امتیاز گرفتی، جشن بگیریم؟ 😂","فقط یک امتیاز؟ من با یه غلطت دوتا می‌گیرم 😌","این یکی رو بلدی؟ بقیه‌شو ببینیم! 👀","اعتراض ندارم… فعلاً ⚖️","یه قدم به قهرمانی، دو قدم به استرس! 🔥","عه! درست گفتی؟ حتماً شانسی بود 😒","باشه باشه، یکی تو بردی. جوگیر نشو!","داری خطرناک می‌شی خانم وکیل…","این یکی آسون بود، حساب نیست!","نکنه شب‌ها یواشکی واژه می‌خونی؟ 🤨","اعتراض دارم! این امتیاز باید بررسی بشه ⚖️","خب حالا، دیوان عالی که فتح نکردی!"],
+wrong:["دو امتیاز برای من! با تشکر از همکاری شما 😂","این شد دفاعیه؟ دو امتیاز تقدیم دادگاه! ⚖️","تو یه غلط کردی، من دو امتیاز گرفتم؛ معاملهٔ خوبیه 😎","ممنون بابت دو امتیاز رایگان! 💅","پرونده به نفع آب‌باریکی مختومه شد 🔨","ای وای! دادگاه تجدیدنظر هم نجاتت نمی‌ده 😂","این امتیاز با احترام به حساب من واریز شد 💰","واژه گفت: ببخشید، ما همدیگه رو می‌شناسیم؟","قاضی چکش زد: محکوم به دوباره خوندن! 🔨","نگران نباش، منم بار اول… نه، من بلد بودم 😌","فورس ماژور بود؟ نه بابا، اشتباه خودت بود!","مدرک علیه شما کافیه 🕵️"],
 known:["«آشنا شدم»؟ تو آزمون معلوم می‌شه! 👀","فقط آشنا شدی یا شماره هم رد و بدل کردین؟ 😄","ادعا ثبت شد؛ منتظر ادله هستیم ⚖️","یکی‌یکی داری جمعشون می‌کنی، دارم نگران می‌شم!"],
 bulk:["یک‌جا؟! این که آشنایی نیست، مهمونی عمومیه! 🎉","این‌همه آشنا؟ پارتی‌بازی تا کجا 😏"],
 star:["ستاره زدی؟ یعنی تسلیم؟ ⭐","این واژه حریفت شده، نه؟ 😄"],
 undo:["پس گرفتی؟ در دادگاه حرف پس گرفته نمی‌شه! 😆","دیدم‌ها! پشیمون شدی 👀"],
 win:["قبول… این دور رو تو بردی. ولی جنگ ادامه داره! 😤","استاد! فقط به کسی نگو شکستم دادی 🙈"],
 lose:["هه هه! تاج قهرمانی سر جاشه، سر من 👑","برو آموزبرگ، من همین‌جا منتظرم ☕","نزدیک بود… نه، اصلاً نزدیک نبود 😂"]};
-function rvScore(){setTimeout(rvExtra);document.documentElement.classList.toggle("arena",rvOn);$("rvScore").innerHTML="<div><bdi>خانم آب‌باریکی: "+fa(rvHer)+"</bdi> ⚔️ <bdi>سازنده: "+fa(rvMe)+"</bdi></div><small>دورهای برده — خانم آب‌باریکی: "+fa(rvHerW)+"، سازنده: "+fa(rvMeW)+" · لقب: "+rvTitle()+"</small>";if(!rvOn)$("rvDare").hidden=true;$("rvScore").hidden=$("rvTug").hidden=$("rvTools").hidden=!rvOn;tug()}
+function rvScore(){setTimeout(rvExtra);document.documentElement.classList.toggle("arena",rvOn);$("rvScore").innerHTML="<div><bdi>خانم آب‌باریکی: "+fa(rvHer)+"</bdi> ⚔️ <bdi>سازنده: "+fa(rvMe)+"</bdi></div><small>دورهای برده — خانم آب‌باریکی: "+fa(rvHerW)+"، سازنده: "+fa(rvMeW)+" · حالت سخت 🔥</small>";if(!rvOn)$("rvDare").hidden=true;$("rvScore").hidden=$("rvTug").hidden=!rvOn;$("rvTools").hidden=true;tug()}
 var rvRun=0,rvHerW=0,rvMeW=0,rvBT;
 function burst(e){for(var i=0;i<22;i++){var s=document.createElement("span");s.className="pc";s.textContent=e[i%e.length];s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),3000)}}
 function big(t){var b=$("rvBig");b.hidden=true;void b.offsetWidth;b.textContent=t;b.hidden=false;clearTimeout(rvBT);rvBT=setTimeout(function(){b.hidden=true},1800)}
@@ -379,7 +379,7 @@ else if(k==="wrong"){rvRun=Math.min(rvRun,0)-1;burst(["😂","🤣","🐢","🍅
 else if(k==="win")burst(["🏆","🎉","👑","🎊"]);else if(k==="lose")burst(["☕","😎","👑"]);else if(k==="bulk"||k==="known")burst(["📚","⭐"]);
 if(k!=="right"&&k!=="wrong")return;
 if(rvRun===3)big("🔥 سه‌تا پشت‌سرهم! آتیشی شدی");else if(rvRun===5){big("🚀 پنج‌تا! یکی زنگ بزنه آتش‌نشانی");SFX.win()}else if(rvRun===-3)big("🐢 سه‌تا غلط! چایی بیارم خدمتتون؟");
-if(rvHer>=10||rvMe>=10){var her=rvHer>=10;if(her)rvHerW++;else rvMeW++;big(her?"🏆 این دور مال خانم آب‌باریکی! سازنده رفت تو فکر…":"👑 این دور مال سازنده! انتقام بگیر اگه می‌تونی");SFX.win();burst(her?["🏆","🌸","🎉"]:["👑","😎","🎺"]);$("rvDare").textContent="🎡 حکم این دور برای "+(her?"سازنده":"خانم آب‌باریکی")+": "+DARES[Math.floor(Math.random()*DARES.length)];$("rvDare").hidden=false;rvHer=0;rvMe=0;rvPower()}
+if(rvHer>=10||rvMe>=10){var her=rvHer>=10;if(her)rvHerW++;else rvMeW++;big(her?"👑 خانم آب‌باریکی برد! اعتراض وارد نیست 😏":"🏆 تو بردی! خانم آب‌باریکی درخواست تجدیدنظر داد 😂");SFX.win();burst(her?["🏆","🌸","🎉"]:["👑","😎","🎺"]);$("rvDare").hidden=true;rvHer=0;rvMe=0;rvRun=0;rvPower()}
 rvScore()}
 var rvSh=false,rvX2=false,rvD=false,rvDI;
 var DARES=["یک چای مهمان کن ☕","سه واژه را با صدای گویندهٔ اخبار بخوان 🎙","یک جملهٔ حقوقی انگلیسی بساز ✍️","پنج دقیقه کُری خواندن ممنوع 🤐","رسماً بگو: «حق با حریف بود» 🙇","سخت‌ترین واژهٔ امروزت را هجی کن 🔤"];
@@ -388,12 +388,18 @@ function rvTitle(){return rvHerW>=5?"قاضی دیوان عالی":rvHerW>=3?"و
 var rvS={right:0,best:0,box:0,saves:0};
 function rvLoad(){var d={};try{d=JSON.parse(localStorage.getItem("fc-duel"))||{}}catch(e){}rvHer=+d.h||0;rvMe=+d.m||0;rvHerW=+d.hw||0;rvMeW=+d.mw||0;rvS={right:+d.right||0,best:+d.best||0,box:+d.box||0,saves:+d.saves||0}}
 function rvExtra(){var d=rvHer-rvMe,f=d>=5?["😱","سازنده: این دیگه کیه؟!"]:d>0?["😟","سازنده عرق کرده…"]:d===0?["🤨","مساویه. حواسم بهت هست"]:d>-5?["😏","سازنده نیشخند می‌زنه"]:["😎","سازنده داره چای می‌خوره"];
-$("rvFace").innerHTML=f[0]+"<small>"+f[1]+"</small>";$("rvFace").hidden=$("rvBadges").hidden=$("rvMenu").hidden=!rvOn;$("rvBox").hidden=!rvOn||!rvS.box;
+$("rvFace").innerHTML=f[0]+"<small>"+f[1]+" · درست: ۲+ سازنده | غلط: ۱+ حریف | تا ۱۰ امتیاز</small>";$("rvFace").hidden=!rvOn;$("rvBadges").hidden=true;$("rvMenu").hidden=true;$("rvBox").hidden=true;
 var B=[["🩸 اولین ضربه",rvS.right>=1],["🔥 پنج‌تای پیاپی",rvS.best>=5],["🌪 ده‌تای پیاپی",rvS.best>=10],["💯 ۱۰۰ پاسخ درست",rvS.right>=100],["🛡 نجات‌یافته",rvS.saves>=1],["👑 سه دور برده",rvHerW>=3]];
 $("rvBadges").innerHTML=B.map(function(b){return '<span class="chip'+(b[1]?" on":"")+'">'+(b[1]?"":"🔒 ")+b[0]+"</span>"}).join("");
 if(rvOn)try{localStorage.setItem("fc-duel",JSON.stringify({h:rvHer,m:rvMe,hw:rvHerW,mw:rvMeW,right:rvS.right,best:rvS.best,box:rvS.box,saves:rvS.saves}))}catch(e){}}
 function rvTimer(){clearInterval(rvDI);if(qz.mode!=="sprint")$("tm").textContent="";if(!rvOn||!rvD||qz.mode==="sprint"||!qz.cur)return;var q=qz.cur,n=8;$("tm").textContent="⏱ "+fa(n);rvDI=setInterval(function(){if(qz.cur!==q||qz.done||!rvOn||!rvD||st.view!=="quiz"||qz.mode==="sprint"){clearInterval(rvDI);return}n--;$("tm").textContent="⏱ "+fa(n);if(n<=0){clearInterval(rvDI);answer(false,null);big("⏰ وقت تمام! سازنده خمیازه کشید")}},1000)}
-function rv(k){if(!rvOn||chOn)return;var pts=(k==="right"||k==="wrong")&&rvX2?2:1,saved=false;if(k==="right")rvHer+=pts;if(k==="wrong"){if(rvSh){saved=true;rvSh=false}else rvMe+=pts}if(k==="right"||k==="wrong")rvX2=false;if(saved)rvS.saves++;if(k==="right"){rvS.right++;if(rvS.right%4===0)rvS.box=1;rvS.best=Math.max(rvS.best,Math.max(rvRun,0)+1)}rvScore();fx(k);var a=JOKES[k],t;do{t=a[Math.floor(Math.random()*a.length)]}while(t===rvLast&&a.length>1);rvLast=t;var e=$("rvToast");e.textContent=saved?"🛡 سپر نجاتت داد! امتیازی به سازنده نرسید":t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
+function rv(k){if(!rvOn||chOn)return;
+// Only quiz answers affect the match. A correct answer earns the creator two points;
+// a mistake gives the rival one. No free points for marking cards.
+if(k!=="right"&&k!=="wrong")return;
+var ok=k==="right";if(ok){rvMe+=2;rvS.right++;rvS.best=Math.max(rvS.best,Math.max(rvRun,0)+1)}else rvHer+=1;
+rvScore();fx(k);var a=JOKES[k],t;do{t=a[Math.floor(Math.random()*a.length)]}while(t===rvLast&&a.length>1);rvLast=t;
+var e=$("rvToast");e.textContent=(ok?"+۲ برای سازنده · ":"+۱ برای آب‌باریکی · ")+t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
 $("rvBtn").onclick=function(){rvOn=!rvOn;rvRun=0;rvLoad();rvPower();rvSh=false;rvX2=false;rvD=false;$("rvDuel").setAttribute("aria-pressed","false");clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;this.setAttribute("aria-pressed",String(rvOn));this.textContent=rvOn?"🏳️ خاموش کردن حالت رقابت":"🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true;$("rvModal").hidden=!rvOn;if(rvOn){SFX.win();$("rvGo").focus()}};
 var taps=0,tapT;$("title").onclick=function(){taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0},600);
 if(taps<5)return;taps=0;var b=$("rvBtn");if(!b.hidden&&rvOn)b.click();b.hidden=!b.hidden};
@@ -1242,5 +1248,37 @@ draw(load());
 #vQ #modes button,#vQ #rankBtn{margin:0;padding:6px 8px!important;min-height:34px!important;font-size:.76rem!important;border-radius:12px!important;border-width:1px!important;line-height:1.4}
 #vQ #rankBtn{width:100%}
 </style>
+<style id="arena-revamp">
+#rvMenu{display:none!important}
+#rvBox{display:none!important}
+#rvToast{font-weight:800;border-radius:18px;box-shadow:0 8px 32px #0005}
+.arena-flash{position:fixed;inset:0;pointer-events:none;z-index:9998;animation:arenaFlash .65s ease-out forwards}
+.arena-flash.good{background:radial-gradient(ellipse at center,transparent 35%,#facc1566)}
+.arena-flash.bad{background:radial-gradient(ellipse at center,transparent 30%,#ef444477)}
+@keyframes arenaFlash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+#rvBig{animation:arenaPop .3s ease-out}
+@keyframes arenaPop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.arena-flash{display:none}#rvBig{animation:none}}
+</style>
+<script>
+(function(){
+var toast=document.getElementById('rvToast'),last='',timer;
+var good=['اعتراض وارد نیست! امتیاز مال توئه ⚖️','اوه! وکیل داره خطرناک می‌شه 🔥','سازنده: من فقط داشتم گرم می‌کردم! 😅','این یکی رو خوب اومدی، ولی زود خوشحال نشو 😏','خانم آب‌باریکی پرونده رو برد! 🏆','یکی به سازنده بگه چایی‌ش سرد شد ☕','ای بابا، نکنه واقعاً بلدی؟ 😂','مدرک علیه سازنده تکمیل شد! 📚'];
+var bad=['اعتراض رد شد! این امتیاز مال سازنده‌ست 😂','قاضی گفت: بیشتر مطالعه کن! ⚖️','واژه فرار کرد، سازنده گرفتش! 🏃','سازنده: ممنون بابت امتیاز رایگان 😎','این یکی رو تجدیدنظر می‌خوای؟ 🤭','پرونده باخت موقتاً مختومه شد! 🔨','آروم‌تر، امتیازها رو داری می‌بخشی! 🎁','سازنده: من هنوز چایم رو هم نخوردم ☕'];
+function pick(a){var v;do{v=a[Math.floor(Math.random()*a.length)]}while(v===last&&a.length>1);last=v;return v}
+var original=window.answer;
+if(typeof original==='function'){
+ window.answer=function(ok,b){
+ var before=typeof qz!=='undefined'&&qz.done;
+ var result=original.apply(this,arguments);
+ if(!before&&typeof qz!=='undefined'&&qz.done&&document.documentElement.classList.contains('arena')){
+ var flash=document.createElement('div');flash.className='arena-flash '+(ok?'good':'bad');document.body.appendChild(flash);setTimeout(function(){flash.remove()},700);
+ if(toast){toast.textContent=pick(ok?good:bad);toast.hidden=false;clearTimeout(timer);timer=setTimeout(function(){toast.hidden=true},2800)}
+ }
+ return result;
+ };
+}
+})();
+</script>
 </body>
 </html>
