@@ -135,6 +135,20 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 .lbNote{font-size:.75rem;opacity:.75;margin:8px 0}
 </style>
 <style>#rvClock{position:relative;margin:0 0 6px;text-align:center;height:25px;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:700}#rvClock[hidden]{display:none!important}#rvClock span{position:relative;z-index:1}#rvClock i{position:absolute;bottom:0;left:0;height:4px;background:var(--accent);width:100%}#rvClock.urgent i{background:var(--bad)} </style>
+<style id="glass-ui-v1">
+/* Glass surfaces: preserve semantic colors and interactive states. */
+:root{--glass-fill:rgba(255,255,255,.48);--glass-edge:rgba(255,255,255,.82);--glass-shadow:0 8px 26px rgba(48,45,115,.13);--glass-blur:18px}
+:root[data-theme="dark"]{--glass-fill:rgba(35,34,65,.58);--glass-edge:rgba(190,190,255,.25);--glass-shadow:0 8px 28px rgba(0,0,0,.32)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass-fill:rgba(35,34,65,.58);--glass-edge:rgba(190,190,255,.25);--glass-shadow:0 8px 28px rgba(0,0,0,.32)}}
+body{background-image:radial-gradient(ellipse at 12% 15%,rgba(137,155,255,.27),transparent 42%),radial-gradient(ellipse at 90% 65%,rgba(222,141,248,.22),transparent 45%),linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed}
+.tabs,.chip,input,select,textarea,button:not(.on):not(.primary):not(.danger),.card,.qbox,.panel,.modal,.modal-content,.sheet,.dialog,details,.face,.front,.back,.stat,.stat-card,.profile-card,.option,.opt,.btn,.menu,.toolbar,.badge{background-color:var(--glass-fill);border-color:var(--glass-edge);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-edge);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(155%);backdrop-filter:blur(var(--glass-blur)) saturate(155%)}
+button,.chip,.tab,.btn{transition:box-shadow .2s,filter .2s,transform .15s,background-color .2s}
+button:active,.chip:active,.btn:active{transform:scale(.97)}
+button:hover,.chip:hover,.btn:hover{filter:brightness(1.05)}
+.tab.on,.chip.on,button.primary,.btn.primary{box-shadow:0 5px 18px rgba(100,83,230,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tabs,.card,.qbox,.panel,.modal,.sheet,details,.face{background-color:var(--surface)}}
+@media(prefers-reduced-motion:reduce){button,.chip,.tab,.btn{transition:none}}
+</style>
 </head>
 <body>
 <main>
@@ -404,7 +418,7 @@ if(k!=="right"&&k!=="wrong")return;
 var ok=k==="right";if(ok){rvHer+=1;rvS.right++;rvS.best=Math.max(rvS.best,Math.max(rvRun,0)+1);}else {rvMe+=window.rvTimedOut?1:2;}
 rvScore();fx(k);var a=JOKES[k],t;do{t=a[Math.floor(Math.random()*a.length)]}while(t===rvLast&&a.length>1);rvLast=t;
 var e=$("rvToast");e.textContent=(ok?"+۱ برای خانم آب‌باریکی · ":window.rvTimedOut?"+۱ برای سازنده · ":"+۲ برای سازنده · ")+t;e.hidden=false;clearTimeout(rvT);rvT=setTimeout(function(){e.hidden=true},3200)}
-$("rvBtn").onclick=function(){rvOn=!rvOn;rvRun=0;rvLoad();rvPower();rvSh=false;rvX2=false;rvD=false;$("rvDuel").setAttribute("aria-pressed","false");clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;this.setAttribute("aria-pressed",String(rvOn));this.textContent=rvOn?"🏳️ خاموش کردن حالت رقابت":"🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true;$("rvModal").hidden=!rvOn;if(rvOn){SFX.win();$("rvGo").focus()}else{$("rvClock").hidden=true}};
+$("rvBtn").onclick=function(){if(!rvOn){$("rvModal").hidden=false;$("rvGo").focus();return}rvOn=false;rvRun=0;clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;$("rvClock").hidden=true;this.setAttribute("aria-pressed","false");this.textContent="🥊 خانم آب‌باریکی هستم";rvScore();$("rvToast").hidden=true};
 var taps=0,tapT;$("title").onclick=function(){taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0},600);
 if(taps<5)return;taps=0;var b=$("rvBtn");if(!b.hidden&&rvOn)b.click();b.hidden=!b.hidden};
 var KORI=["من با چشم بسته هم تو رو می‌برم! 😎","واژه‌ها طرف منن، تلاش نکن 📚","وکیل بگیر، لازمت می‌شه ⚖️","اگه بردی، اسمت رو قاب می‌کنم… اگه! 🖼️","من A رو قورت دادم، تو هنوز تو Abandon موندی 😂","دستت می‌لرزه؟ طبیعیه، جلوی قهرمانی 👑"];
@@ -437,6 +451,7 @@ mgShow();$("mg").hidden=false;mgT=setInterval(function(){mgSec++;mgShow()},1000)
 $("rvGo").onclick=function(){
 $("rvModal").hidden=true;
 if(!cards.some(function(c){return known[c.q]})){big("📚 اول چند واژه را آشنا کن، بعد بیا دوئل!");rvOn=false;$("rvBtn").setAttribute("aria-pressed","false");$("rvBtn").textContent="🥊 خانم آب‌باریکی هستم";rvScore();return}
+rvOn=true;rvRun=0;rvLoad();rvPower();rvSh=false;rvX2=false;rvD=false;$("rvDuel").setAttribute("aria-pressed","false");clearInterval(rvDI);$("rvDare").hidden=true;$("rvBig").hidden=true;$("rvBtn").setAttribute("aria-pressed","true");$("rvBtn").textContent="🏳️ خاموش کردن حالت رقابت";rvScore();$("rvToast").hidden=true;SFX.win();
 // Select the learned-word quiz before entering it; refresh starts the five-second clock.
 $("qm").querySelector('[data-m="learned"]').click();view("quiz");
 };
