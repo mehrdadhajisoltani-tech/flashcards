@@ -962,9 +962,9 @@ $("modes").append(multi);$("modes").after(rb,box);
 function tab(t){if(!$("ch").hidden)$("chBtn").click();v.classList.toggle("tq",t===tq);v.classList.toggle("tr",t===tr);v.classList.toggle("noq",t!==tq);
 [tq,tr].forEach(function(x){x.setAttribute("aria-selected",String(x===t))});box.hidden=true;}
 tq.onclick=function(){tab(tq)};tr.onclick=function(){tab(tr)};
-function lvl(x){return "سطح "+fa(Math.floor(x/100))}
+function lvl(x){return "سطح "+fa(Math.floor(x/50))}
 function draw(){var r={};try{r=JSON.parse(localStorage.getItem("fc-records"))||{}}catch(e){}var t=+r.xpV2||0,ol=el("ol"),note=el("p","","");
-box.replaceChildren(el("h3","","جدول سطح"),el("p","","سطح شما: "+fa(Math.floor(t/100))),note,ol);
+box.replaceChildren(el("h3","","جدول سطح"),el("p","","سطح شما: "+fa(Math.floor(t/50))),note,ol);
 var off=false;try{off=localStorage.getItem("fc-hide-board")==="1"}catch(e){}
 var sw=el("button","",off?"🙈 حضور من در جدول: خاموش":"👁 حضور من در جدول: روشن");sw.className="chip";sw.onclick=function(){try{localStorage.setItem("fc-hide-board",off?"0":"1")}catch(e){}draw()};note.before(sw);
 if(off){note.textContent="امتیاز تازه‌ای از شما ارسال نمی‌شود. برای دیدن جدول، روشنش کنید.";return}
@@ -1476,9 +1476,9 @@ window.fcTitleHtml=function(){var p=read("fc-points"),t=Object.keys(p).reduce(fu
 return '<p>⚖️ عنوان حقوقی: <b>'+T[i][1]+'</b></p><small>امتیاز آزمونک: '+n(t)+(nx?' · '+n(nx[0]-t)+' امتیاز تا '+nx[1]:' · بالاترین عنوان')+'</small><ul class="titles">'+T.map(function(x,j){return '<li class="'+(j===i?'now':'')+'"><span>'+(j<=i?'✅ ':'🔒 ')+x[1]+'</span><span>'+n(x[0])+'</span></li>'}).join("")+'</ul>'};
 var box=document.createElement("div");box.id="xpBox";var at=document.getElementById("tdList");if(!at)return;at.parentElement.after(box);
 var was="";
-function draw(){streakXp();var x=xp(),l=Math.floor(x/100),steps="";for(var j=Math.max(0,l-1);j<=l+3;j++)steps+='<li class="'+(j===l?'now':'')+'"><span>'+(j<=l?'✅ ':'🔒 ')+'سطح '+n(j)+'</span><span>'+n(j*100)+' XP</span></li>';
-var h='<b>⭐ سطح '+n(l)+' · '+n(x)+' XP</b><div class="prog"><div style="width:'+(x%100)+'%"></div></div><small>'+n(100-x%100)+' XP تا سطح '+n(l+1)+'</small><ul>'+steps+'</ul><small>راه کسب XP: هر چالش روزانه ۲۰ · هر روز پیاپی ۱۰ · هدف روزانه ۳۰ · دونفره: برد ۵۰، مساوی ۲۵، باخت ۱۰</small>';if(h!==was)box.innerHTML=was=h}
-draw();setInterval(function(){if(!document.hidden)draw()},2000);
+function draw(){streakXp();var x=xp(),l=Math.floor(x/50),steps="";for(var j=Math.max(0,l-1);j<=l+3;j++)steps+='<li class="'+(j===l?'now':'')+'"><span>'+(j<=l?'✅ ':'🔒 ')+'سطح '+n(j)+'</span><span>'+n(j*50)+' XP</span></li>';
+var h='<b>⭐ سطح '+n(l)+' · '+n(x)+' XP</b><div class="prog"><div style="width:'+(x%50)+'%"></div></div><small>'+n(50-x%50)+' XP تا سطح '+n(l+1)+'</small><ul>'+steps+'</ul><small>راه کسب XP: هر چالش روزانه ۲۰ · هر روز پیاپی ۱۰ · هدف روزانه ۳۰ · دونفره: برد ۵۰، مساوی ۲۵، باخت ۱۰</small>';if(h!==was)box.innerHTML=was=h}
+draw();
 })();
 </script>
 </body>
@@ -1506,14 +1506,17 @@ draw();setInterval(function(){if(!document.hidden)draw()},2000);
 </style>
 <script>
 (function(){
-var ch=document.getElementById('ch'), box=document.getElementById('challengeBox');
-if(!ch||!box)return;
+var v=document.getElementById('vQ'), box=document.getElementById('challengeBox'), xp=document.getElementById('xpBox');
+if(!v||!box||!xp)return;
 var folds=document.createElement('div');folds.id='competitionFolds';
-function fold(label){var d=document.createElement('details'),s=document.createElement('summary'),c=document.createElement('div');s.textContent=label;c.className='foldContent';d.append(s,c);folds.append(d);return c}
+function fold(label){var d=document.createElement('details'),s=document.createElement('summary'),c=document.createElement('div');s.textContent=label;c.className='foldContent';d.append(s,c);folds.append(d);return [d,c]}
 var level=fold('⭐ سطح'),challenge=fold('🎯 چالش');
-level.parentElement.open=true;challenge.parentElement.open=false;
-ch.prepend(folds);challenge.append(box);
-function update(){var xp=document.getElementById('xpBox');if(xp&&level.innerHTML!==xp.innerHTML)level.innerHTML=xp.innerHTML}
-update();setInterval(update,2000);
+level[0].open=true;challenge[0].open=true;
+var tabs=document.getElementById('qTabs');if(tabs)tabs.after(folds);else v.prepend(folds);
+level[1].append(xp);challenge[1].append(box);
+var style=document.createElement('style');style.textContent='#vQ:not(.tr) #competitionFolds{display:none!important} #vQ.tr #competitionFolds #challengeBox{display:block!important} #competitionFolds #xpBox{border:0;margin:0;padding:4px}';document.head.append(style);
+var guide=document.createElement('div');guide.className='sub';guide.innerHTML='<b>راه‌های افزایش امتیاز سطح</b><p>هر چالش روزانه: ۲۰ امتیاز<br>هر روز پیاپی: ۱۰ امتیاز<br>هدف روزانه: ۳۰ امتیاز<br>رقابت دونفره: برد ۵۰، مساوی ۲۵ و باخت ۱۰ امتیاز</p><p>هر ۵۰ امتیاز تجربه، یک سطح بالاتر می‌روی.</p>';challenge[1].append(guide);
+function render(){var r={};try{r=JSON.parse(localStorage.getItem('fc-records'))||{}}catch(e){}var x=+r.xpV2||0,l=Math.floor(x/50),n=function(v){return v.toLocaleString('fa-IR')};var h='<b>سطح: '+n(l)+' · امتیاز: '+n(x)+'</b><p class="sub">'+n(50-x%50)+' امتیاز تا سطح بعدی</p>';if(xp.innerHTML!==h)xp.innerHTML=h}
+render();setInterval(render,500);
 })();
 </script>
