@@ -231,7 +231,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="rvToast" role="status" hidden></div>
 <div id="rvBig" role="status" hidden></div>
 <div id="mg" role="dialog" aria-modal="true" aria-label="نبرد جفت‌یابی" hidden><div class="qbox"><p id="mgInfo" role="status"></p><div id="mgGrid"></div><button type="button" class="btn" id="mgClose" style="width:100%;margin-top:10px">بستن</button></div></div>
-<div id="rvModal" role="dialog" aria-modal="true" hidden><div class="qbox"><p>😏 هه! فکر می‌کردی می‌تونی منو شکست بدی؟ کور خوندی!<br>برو تو قسمت آزمون ببینم چند مرده حلاجی.</p><button type="button" class="btn p" id="rvGo">بریم آزمون 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
+<div id="rvModal" role="dialog" aria-modal="true" aria-label="راهنمای رقابت" hidden><div class="qbox"><p style="font-size:2rem;margin:0">🥊😏</p><h3>چالش خانم آب‌باریکی</h3><p>«فکر کردی می‌تونی منو ببری؟ بزن بریم ببینیم چند مرده حلاجی!»</p><p style="text-align:right;line-height:1.9">⏱ برای هر سؤال ۵ ثانیه وقت داری.<br>⚡ زمان از لحظه‌ای شروع می‌شه که «بزن بریم» رو بزنی.<br>📚 آزمون از واژه‌های آشناشده‌ست.<br>✅ پاسخ درست: ۱ امتیاز برای خانم آب‌باریکی<br>❌ پاسخ غلط: ۲ امتیاز برای سازنده<br>⌛ پایان وقت: ۱ امتیاز برای سازنده<br>🏆 اولین نفر با ۲۰ امتیاز برنده است.</p><button type="button" class="btn p" id="rvGo">بزن بریم 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
 <script src="words-a.js"></script>
 <script>
 var KEY="flashcards-v2";
@@ -434,7 +434,12 @@ if(a.dataset.i===b.dataset.i){a.disabled=b.disabled=true;SFX.know();if(--mgLeft=
 $("mgInfo").textContent=won?"🎉 "+fa(mgSec)+" ثانیه! دو امتیاز مال تو. سازنده پکر شد":"🐌 "+fa(mgSec)+" ثانیه… یک امتیاز رسید به سازنده";burst(won?["🧩","🎉","✨"]:["🐌","😂"]);if(won)SFX.win();else SFX.bad()}}
 else{mgSec+=3;mgShow();SFX.bad()}};g.appendChild(b)});
 mgShow();$("mg").hidden=false;mgT=setInterval(function(){mgSec++;mgShow()},1000)};
-$("rvGo").onclick=function(){$("rvModal").hidden=true;view("quiz");rvTimer()};
+$("rvGo").onclick=function(){
+$("rvModal").hidden=true;
+if(!cards.some(function(c){return known[c.q]})){big("📚 اول چند واژه را آشنا کن، بعد بیا دوئل!");rvOn=false;$("rvBtn").setAttribute("aria-pressed","false");$("rvBtn").textContent="🥊 خانم آب‌باریکی هستم";rvScore();return}
+// Select the learned-word quiz before entering it; refresh starts the five-second clock.
+$("qm").querySelector('[data-m="learned"]').click();view("quiz");
+};
 $("rvLater").onclick=function(){$("rvModal").hidden=true};
 var chOn=false,chS={y:0,f:0,w:0,l:0},chUsed=false;
 try{var cs=JSON.parse(localStorage.getItem("fc-challenge"));if(cs)chS={y:+cs.y||0,f:+cs.f||0,w:+cs.w||0,l:+cs.l||0}}catch(e){}
