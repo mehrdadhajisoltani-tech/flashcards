@@ -233,7 +233,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <div class="colophon"><p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p><p class="pub">ناشر: کتاب آوا</p></div>
-<p class="ver">نسخه ۳.۳.۳</p>
+<p class="ver">نسخه ۱.۰.۰ (۳.۲.۳)</p><p class="ver"><a href="https://t.me/me_hji" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">✉️ ارتباط با ما در تلگرام</a></p>
 </footer>
 <dialog id="secDlg" dir="rtl" onclick="if(event.target===this||event.target.closest('.let:not(:disabled)'))this.close()"><section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section></dialog>
 </main>
@@ -241,7 +241,13 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="rvBig" role="status" hidden></div>
 <div id="mg" role="dialog" aria-modal="true" aria-label="نبرد جفت‌یابی" hidden><div class="qbox"><p id="mgInfo" role="status"></p><div id="mgGrid"></div><button type="button" class="btn" id="mgClose" style="width:100%;margin-top:10px">بستن</button></div></div>
 <div id="rvModal" role="dialog" aria-modal="true" aria-label="راهنمای رقابت" hidden><div class="qbox"><p style="font-size:2rem;margin:0">🥊😏</p><h3>چالش خانم آب‌باریکی</h3><p>«فکر کردی می‌تونی منو ببری؟ بزن بریم ببینیم چند مرده حلاجی!»</p><p style="text-align:right;line-height:1.9">📝 در «آزمونک‌ها» هر نوعی را خواستی انتخاب کن و جواب بده. محدودیت زمانی نداری.<br>📚 آزمون از واژه‌های آشناشده‌ست.<br>✅ پاسخ درست: ۱ امتیاز برای خانم آب‌باریکی<br>❌ پاسخ غلط: ۲ امتیاز برای سازنده<br>🏆 اولین نفر با ۲۰ امتیاز برنده است.</p><button type="button" class="btn p" id="rvGo">بزن بریم 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
-<script src="words-a.js"></script>
+<script>
+/* words come from private storage after approval; nothing public */
+function fcRunWords(t){var x=document.createElement("script");x.textContent=t;document.head.appendChild(x);x.remove();return !!(window.WORDS_A&&WORDS_A.raw)}
+window.fcHasWords=false;
+try{var fcW=sessionStorage.getItem("fc-words");if(fcW)window.fcHasWords=fcRunWords(fcW)}catch(e){}
+if(!window.fcHasWords)window.WORDS_A={raw:"…|…",pron:"",syn:""};
+</script>
 <script>
 var KEY="flashcards-v2";
 var RAW=WORDS_A.raw;
@@ -481,7 +487,7 @@ if(known[c.q]&&!st.only&&!st.smart)go(1);else renderStudy()};
 $("star").onclick=function(){var l=list();if(!l.length)return;rememberStudy();var c=cards[l[st.i]];if(hard[c.q])delete hard[c.q];else{hard[c.q]=1;SFX.star();rv("star")}saveH();renderStudy()};
 var rt;$("reset").onclick=function(){var b=this;if(b.dataset.s){try{var backup={};for(var j=0;j<localStorage.length;j++){var key=localStorage.key(j);if(key.indexOf("fc-")===0&&key!=="fc-deleted-backup")backup[key]=localStorage.getItem(key)}localStorage.setItem("fc-deleted-backup",JSON.stringify(backup));}catch(e){b.textContent="پشتیبان ساخته نشد؛ پاک نشد";delete b.dataset.s;return;}undoState=null;$("undoStudy").disabled=true;known={};hard={};save();saveH();delete b.dataset.s;b.textContent="پاک کردن پیشرفت";clearTimeout(rt);qz.n=0;qz.score=0;qz.streak=0;refresh();return}
 b.dataset.s=1;b.textContent="مطمئنید؟ دوباره بزنید";rt=setTimeout(function(){delete b.dataset.s;b.textContent="پاک کردن پیشرفت"},3500)};
-document.addEventListener("keydown",function(e){if(["INPUT","TEXTAREA","BUTTON"].includes(e.target.tagName)||st.view!=="study")return;
+document.addEventListener("keydown",function(e){if(["INPUT","TEXTAREA","BUTTON","SELECT"].includes(e.target.tagName)||document.querySelector("dialog[open]")||e.ctrlKey||e.metaKey||e.altKey||st.view!=="study")return;
 if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
 else if(e.key===" "){e.preventDefault();var f=$("fl");if(f){st.flip=!st.flip;f.classList.toggle("on");SFX.flip()}}
 else if(e.key==="k"||e.key==="K")$("mark").click();else if(e.key==="s"||e.key==="S")$("star").click()});
@@ -589,19 +595,30 @@ gate.innerHTML=`<div style="background:white;border-radius:20px;padding:22px;wid
 <div id="gateAdmin" hidden><h3>مدیریت دسترسی</h3><button class="chip" id="gateClose">بازگشت به برنامه</button><button class="chip" id="gateRefresh">به‌روزرسانی</button><div id="gateList"></div></div></div>`;
 document.body.appendChild(gate);
 const gm=$a('gateMsg'), gf=$a('gateForm'), gl=$a('gateLogout'), ga=$a('gateAdmin');
-let gateVersion=0;
+let gateVersion=0,approvedUid=null;
 function gateMessage(t){gm.textContent=t;}
+async function fcFetchWords(){
+ gateMessage('در حال دریافت واژه‌ها…');
+ const {data,error:e}=await client.storage.from('words').download('words-a.js');
+ if(e||!data){gateMessage('دریافت واژه‌ها ناموفق بود. اینترنت را بررسی و صفحه را تازه کنید.');return;}
+ const t=await data.text();
+ try{if(!fcRunWords(t))throw 0;sessionStorage.setItem('fc-words',t);}catch(x){gateMessage('فایل واژه‌ها خوانده نشد؛ با مدیر تماس بگیرید.');return;}
+ location.reload();
+}
+function fcDropWords(){try{sessionStorage.removeItem('fc-words')}catch(x){}}
 async function accessCheck(u){
  const v=++gateVersion;
- gate.style.display='grid';ga.hidden=true;const mb=$a('manageAccess');if(mb)mb.hidden=true;gf.hidden=!!u;gl.hidden=!u;
- if(!u){gateMessage('برای استفاده وارد شوید یا درخواست ثبت‌نام بدهید.');return false;}
+ const quiet=!!u&&approvedUid===u.id;
+ if(!quiet){approvedUid=null;gate.style.display='grid';ga.hidden=true;const mb=$a('manageAccess');if(mb)mb.hidden=true;gf.hidden=!!u;gl.hidden=!u;}
+ if(!u){fcDropWords();gateMessage('برای استفاده وارد شوید یا درخواست ثبت‌نام بدهید.');return false;}
  if(!client){gateMessage('اتصال به سرویس برقرار نشد.');return false;}
- gateMessage('در حال بررسی دسترسی…');
+ if(!quiet)gateMessage('در حال بررسی دسترسی…');
  const {data,error:e}=await client.rpc('fc_access_status');
  if(v!==gateVersion)return false;
- if(e){gateMessage('بررسی دسترسی ناموفق بود. صفحه را تازه کنید.');return false;}
- if(data?.status!=='approved'){gateMessage(data?.status==='blocked'?'دسترسی شما مسدود شده است.':'در انتظار تأیید مدیر هستید. پس از تأیید صفحه را تازه کنید.');return false;}
- gate.style.display='none';
+ if(e){if(quiet)return true;gateMessage('بررسی دسترسی ناموفق بود. صفحه را تازه کنید.');return false;}
+ if(data?.status!=='approved'){fcDropWords();approvedUid=null;gate.style.display='grid';gf.hidden=true;gl.hidden=false;ga.hidden=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());gateMessage(data?.status==='blocked'?'دسترسی شما مسدود شده است.':'در انتظار تأیید مدیر هستید. پس از تأیید صفحه را تازه کنید.');return false;}
+ if(!window.fcHasWords){await fcFetchWords();return false;}
+ approvedUid=u.id;if(!quiet)gate.style.display='none';if(window.fcOpenInvite)window.fcOpenInvite();
  startAdminExtras();
  if(data.is_admin){const b=$a('manageAccess');if(b)b.hidden=false;}
  return true;
@@ -631,19 +648,21 @@ $a('gateRefresh').onclick=async()=>{await listAccess();await loadAdminExtras();}
 $a('gateClose').onclick=()=>{gate.style.display='none';};
 gl.onclick=async()=>{if(client){await client.auth.signOut();location.reload();}};
 gf.onsubmit=async e=>{e.preventDefault();await gateAuth(false);};
+const gateForgot=document.createElement('button');gateForgot.type='button';gateForgot.className='chip';gateForgot.textContent='فراموشی رمز';$a('gateSignup').after(' ',gateForgot);
+gateForgot.onclick=async()=>{const m=$a('gateEmail');if(!client||!m.value||!m.checkValidity()){gateMessage('اول ایمیل خود را درست وارد کنید.');return;}const {error:e}=await client.auth.resetPasswordForEmail(m.value.trim(),{redirectTo:location.origin+location.pathname});gateMessage(e?'ارسال ناموفق بود؛ کمی بعد دوباره امتحان کنید.':'اگر این ایمیل حساب داشته باشد، لینک بازیابی برایش فرستاده می‌شود.');};
 $a('gateSignup').onclick=async()=>{if(gf.reportValidity())await gateAuth(true);};
 async function gateAuth(signup){
  if(!client){gateMessage('اتصال برقرار نشد.');return;}
  const email=$a('gateEmail').value.trim(),password=$a('gatePass').value;
  gateMessage('در حال انجام…');
  const {data,error:e}=signup?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});
- if(e){gateMessage(e.message);return;}
+ if(e){const m=e.message||'';gateMessage(/invalid login/i.test(m)?'ایمیل یا رمز عبور نادرست است.':/not confirmed/i.test(m)?'ابتدا ایمیل خود را با لینک ارسال‌شده تأیید کنید.':/already registered/i.test(m)?'این ایمیل قبلاً ثبت شده است.':/rate limit|seconds/i.test(m)?'تعداد تلاش‌ها زیاد است؛ کمی بعد دوباره امتحان کنید.':/fetch|network/i.test(m)?'اتصال برقرار نشد. اینترنت را بررسی کنید.':'انجام نشد: '+m);return;}
  $a('gatePass').value='';
  if(signup&&!data.session)gateMessage('لینک تأیید را در ایمیل بررسی کنید؛ سپس منتظر تأیید مدیر بمانید.');
 }
 
 async function showUser(u){
- if(!await accessCheck(u))return;
+ if(!await accessCheck(u)){if(!u){user=null;syncReady=false;syncUser=null;}return;}
  if(!u)return;
 
  user=u||null;
@@ -705,7 +724,7 @@ if(client){
 }
 })();
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
 <script>
 (function(){
  const stats=document.getElementById('accountStats'), extras=document.getElementById('profileExtras');
@@ -846,7 +865,7 @@ function gone(){if(!foe)return;sfx("bye");clearInterval(tk);playing=false;clearI
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
 leave();host=isHost;code=c;me=Math.random().toString(36).slice(2);$("duLobby").hidden=true;msg("در حال اتصال…");
-ch=client.channel("duel-"+c,{config:{presence:{key:me}}});
+ch=client.channel("duel-"+c,{config:{private:true,presence:{key:me}}});
 var on=function(e,f){ch.on("broadcast",{event:e},function(m){f(m.payload)})};
 on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.id});return}if(foe)return;foe={id:p.id,name:String(p.name).slice(0,30),un:String(p.un||"").slice(0,50)};sfx("join");start()});
 on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs,p.mode);run()});
@@ -872,7 +891,7 @@ $("duClose").onclick=function(){$("duel").close()};
 $("duel").addEventListener("close",leave);
 $("duel").addEventListener("keydown",function(e){if(e.key!=="Escape")e.stopPropagation();if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.tagName==="INPUT")return;var m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code),b=m&&$("duOpts").children[m[1]-1];if(b&&!b.disabled){e.preventDefault();b.click()}});
 $("duCode").addEventListener("keydown",function(e){if(e.key==="Enter")$("duJoin").click()});
-var inv=new URLSearchParams(location.search).get("duel");if(inv){$("duCode").value=inv.slice(0,5);$("duel").showModal()}
+var inv=new URLSearchParams(location.search).get("duel");if(inv){$("duCode").value=inv.slice(0,5).toUpperCase();window.fcOpenInvite=function(){window.fcOpenInvite=null;$("duel").showModal()}}
 })();
 </script>
 <style>
@@ -1449,6 +1468,12 @@ function out(e){var r=d.getBoundingClientRect();return e.target===d&&(e.clientX<
 d.addEventListener("pointerdown",function(e){down=out(e)});
 d.addEventListener("click",function(e){if(down&&out(e))d.close();down=false})})();
 </script>
+<style id="layout-fixes">
+#prefs label:has(>input[type=checkbox]){display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;cursor:pointer}
+#prefs label>input[type=checkbox]{width:22px!important;height:22px;min-height:0!important;margin:0!important;flex:none;order:2;accent-color:var(--accent)}
+#vQ.tr #modes{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#vQ.tr #modes #duOpen,#vQ.tr #modes #soonMulti{height:52px!important;min-height:52px!important;padding:5px!important}
+</style>
 </body>
 </html>
 
