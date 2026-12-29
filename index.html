@@ -1332,7 +1332,7 @@ function xp(){return +read("fc-records").xpV2||0}
 function put(r){try{localStorage.setItem("fc-records",JSON.stringify(r))}catch(e){}}
 window.fcXp=function(v){var r=read("fc-records");r.xpV2=(+r.xpV2||0)+v;put(r);draw()};
 function streakXp(){var d=read("fc-days"),t=new Date(),r=read("fc-records"),id=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d.n>=2&&d.last===t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate()&&r.xpDay!==id){r.xpDay=id;r.xpV2=(+r.xpV2||0)+10;put(r)}}
-var T=[[0,"کارآموز قضایی"],[50,"دادیار"],[150,"بازپرس"],[350,"دادرس علی‌البدل"],[700,"رئیس دادگاه"],[1200,"مستشار تجدیدنظر"],[2000,"مستشار دیوان عالی"],[3000,"رئیس شعبهٔ دیوان عالی"]];
+var T=[[0,"کارآموز وکالت"],[50,"وکیل پایه‌دو"],[150,"وکیل پایه‌یک"],[350,"مشاور ارشد حقوقی"],[700,"وکیل برجسته"],[1200,"وکیل دیوان عالی"],[2000,"عضو هیئت‌مدیرهٔ کانون وکلا"],[3000,"رئیس کانون وکلا"]];
 window.fcTitleHtml=function(){var p=read("fc-points"),t=Object.keys(p).reduce(function(a,k){return k==="duel"?a:a+(+p[k]||0)},0),i=0;T.forEach(function(x,j){if(t>=x[0])i=j});var nx=T[i+1];
 return '<p>⚖️ عنوان حقوقی: <b>'+T[i][1]+'</b></p><small>امتیاز آزمونک: '+n(t)+(nx?' · '+n(nx[0]-t)+' امتیاز تا '+nx[1]:' · بالاترین عنوان')+'</small><ul class="titles">'+T.map(function(x,j){return '<li class="'+(j===i?'now':'')+'"><span>'+(j<=i?'✅ ':'🔒 ')+x[1]+'</span><span>'+n(x[0])+'</span></li>'}).join("")+'</ul>'};
 var box=document.createElement("div");box.id="xpBox";var at=document.getElementById("tdList");if(!at)return;at.parentElement.after(box);
