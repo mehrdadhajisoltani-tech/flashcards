@@ -170,7 +170,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 
 <p id="accMsg" role="status" style="font-size:.85rem"></p>
 <details id="infoBox"><summary>✏️ ویرایش اطلاعات</summary><form id="profileForm" hidden>
-<label>ایمیل</label><input id="infoEmail" dir="ltr" readonly><label>نام</label><input id="accName" maxlength="100">
+<label>ایمیل</label><input id="infoEmail" dir="ltr" readonly><input id="accName" type="hidden">
 <label>نام کاربری</label><input id="accUsername" maxlength="50">
 <div class="row"><button class="btn p" type="submit">ذخیره نمایه</button><button class="btn" type="button" id="cancelProfile">انصراف</button></div>
 </form></details>
@@ -497,7 +497,11 @@ gate.id='accessGate';gate.style.cssText='position:fixed;inset:0;z-index:21474836
 gate.innerHTML=`<div style="background:white;border-radius:20px;padding:22px;width:min(420px,100%);box-sizing:border-box;box-shadow:0 8px 32px #0002" dir="rtl">
 <button type="button" class="chip" id="gateX" style="float:left" aria-label="بستن">✕</button><h2>نام نویسی در واژگان حقوقی</h2><p style="line-height:2;text-align:justify">دوست عزیز، استفاده از واژگان حقوقی تنها برای کسانی مجاز است که نسخۀ قانونی کتاب «1100 واژۀ ضروری» محمود رمضانی را تهیه کرده‌اند؛ چراکه از نظر اخلاقی، عرفی و قانونی، حق استفاده با دارندگان قانونی کتاب است.</p><p id="gateMsg">برای نام نویسی، ایمیل و رمز عبور دلخواه خود را وارد کنید.</p>
 <form id="gateForm"><label>ایمیل</label><input id="gateEmail" type="email" required dir="ltr" style="width:100%;padding:10px;box-sizing:border-box"><label>رمز عبور</label><input id="gatePass" type="password" minlength="6" required dir="ltr" style="width:100%;padding:10px;box-sizing:border-box"><p><button class="btn p" type="submit">ورود</button><button class="btn" type="button" id="gateSignup">نام نویسی</button></p></form>
-<button class="chip" id="gateLogout" hidden>خروج</button>
+<details class="privacy" style="margin:10px 0;line-height:2;text-align:right" dir="rtl"><summary style="cursor:pointer;font-weight:600">🔒 حریم خصوصی</summary><p><b>تعهد ما:</b> فقط اطلاعاتی را می‌گیریم که برای کار برنامه لازم است.</p>
+<p><b>چه می‌گیریم؟</b> ایمیل و رمز عبور برای ورود، و پیشرفت یادگیری برای همگام‌سازی. نام کاربری اختیاری است. شمارهٔ تلفن، نشانی و موقعیت مکانی نمی‌پرسیم.</p>
+<p><b>امکانات اختیاری:</b> جدول رقابت تا روشنش نکنید خاموش است. دوستان، رقابت و گزارش خطا فقط با استفادهٔ خودتان اطلاعاتی می‌فرستند.</p>
+<p><b>چه کسی می‌بیند؟</b> مدیر برنامه ایمیل، وضعیت حساب، زمان استفاده و گزارش‌ها را می‌بیند. اطلاعات در سرویس Supabase نگهداری می‌شود. برای نمایش قلم و اجرای برنامه از Google Fonts و jsDelivr هم استفاده می‌شود که مانند هر سایتی نشانی اینترنتی (IP) شما را دریافت می‌کنند.</p>
+<p><b>اختیار با شماست:</b> از «نمایهٔ من» می‌توانید حساب خود را حذف کنید. اگر مشکلی بود، از راه تلگرام به ما پیام دهید.</p></details><button class="chip" id="gateLogout" hidden>خروج</button>
 <div id="gateAdmin" hidden><h3>مدیریت دسترسی</h3><button class="chip" id="gateClose">بازگشت به برنامه</button><button class="chip" id="gateRefresh">به‌روزرسانی</button><div id="gateList"></div></div></div>`;
 document.body.appendChild(gate);
 const gs=document.createElement('style');gs.textContent='#accessGate{background:rgba(16,20,48,.72)!important}#accessGate>div{border-top:5px solid #c9a44c;box-shadow:0 20px 60px #0006!important}#accessGate h2{color:#1b2148;font-size:1.15rem;margin-top:6px}#accessGate label{display:block;margin:10px 0 4px}#accessGate input{border:1px solid #c9cbe0;border-radius:12px;font:inherit;background:#fff;color:#202034}#accessGate form .btn{width:100%;margin-bottom:8px}';document.head.appendChild(gs);
@@ -547,11 +551,23 @@ async function accessCheck(u){
 let extrasStarted=false;
 const noticeBar=document.createElement('div');noticeBar.className='qbox';noticeBar.hidden=true;noticeBar.setAttribute('role','status');document.querySelector('main').prepend(noticeBar);
 async function touchActivity(){if(!client)return;const {data,error:e}=await client.rpc('fc_touch');if(e)return;const t=[data?.notice,data?.personal].filter(Boolean).join(' · ');noticeBar.textContent=t;noticeBar.hidden=!t;}
-function startAdminExtras(){if(extrasStarted)return;extrasStarted=true;touchActivity();setInterval(()=>{if(!document.hidden)touchActivity()},120000);}
+function startAdminExtras(){if(extrasStarted)return;extrasStarted=true;touchActivity();}
 const adminExtras=document.createElement('div');adminExtras.innerHTML=`<hr><h3>تنظیمات مدیریت</h3><p id="adminActivity"></p><label>سقف کاربران تأییدشده (خالی = بدون سقف)</label><input id="adminCap" type="number" min="1"><label>اطلاعیهٔ عمومی</label><textarea id="adminNotice" maxlength="1000" rows="2"></textarea><button class="chip" id="adminSave" type="button">ذخیره تنظیمات</button><p id="adminStatus" role="status"></p><h3>گزارش خطاها</h3><div id="adminReports"></div>`;ga.appendChild(adminExtras);
 async function loadAdminExtras(){const {data,error:e}=await client.rpc('fc_admin_info');if(e){$a('adminActivity').textContent='برای این امکانات، SQL مدیریت را اجرا کنید.';return;}$a('adminActivity').textContent='کاربران فعال در ۱۵ دقیقهٔ اخیر: '+data.active;$a('adminCap').value=data.max_users??'';$a('adminNotice').value=data.notice||'';const box=$a('adminReports');box.replaceChildren();for(const r of data.reports||[]){const p=document.createElement('p');p.textContent=r.created_at+' — '+r.message;box.append(p);}if(!box.childNodes.length)box.textContent='گزارشی نیست.';}
 $a('adminSave').onclick=async()=>{const v=$a('adminCap').value;if(v&&(!Number.isInteger(+v)||+v<1)){$a('adminStatus').textContent='سقف معتبر وارد کنید.';return;}const {error:e}=await client.rpc('fc_admin_config_set',{cap:v?+v:null,announcement:$a('adminNotice').value});$a('adminStatus').textContent=e?e.message:'ذخیره شد.';};
 const reportButton=document.createElement('button');reportButton.className='chip';reportButton.type='button';reportButton.textContent='گزارش خطا';$a('profileExtras').append(reportButton);
+const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='chip';delBtn.textContent='🗑 حذف حساب من';$a('profileExtras').append(delBtn);
+let delArmed;
+delBtn.onclick=async()=>{
+ if(!client||!user){message('برای حذف حساب ابتدا وارد شوید.');return;}
+ if(!delArmed){delBtn.textContent='حساب و پیشرفت برای همیشه پاک شود؟ دوباره بزنید';delArmed=setTimeout(()=>{delArmed=null;delBtn.textContent='🗑 حذف حساب من';},5000);return;}
+ clearTimeout(delArmed);delArmed=null;syncReady=false;clearTimeout(syncTimer);
+ const {error:e}=await client.rpc('fc_delete_me');
+ if(e){syncReady=true;delBtn.textContent='🗑 حذف حساب من';message('حذف انجام نشد؛ از راه تلگرام به ما پیام دهید.');return;}
+ await client.auth.signOut({scope:'local'});
+ Object.keys(localStorage).filter(k=>k.startsWith('fc-')||k==='app-words').forEach(k=>localStorage.removeItem(k));
+ location.reload();
+};
 reportButton.onclick=async()=>{const msg=prompt('شرح خطا را بدون اطلاعات شخصی بنویسید:');if(!msg)return;const {error:e}=await client.rpc('fc_report_error',{msg});alert(e?e.message:'گزارش ثبت شد.');};
 const manage=document.createElement('button');manage.id='manageAccess';manage.className='chip';manage.textContent='⚙ مدیریت دسترسی';manage.hidden=true;
 $a('accountDialog').append(manage);
@@ -599,7 +615,7 @@ async function showUser(u){
  const {data,error:e}=await client.from('profiles').select('full_name,username').eq('id',uid).maybeSingle();
  if(!user||user.id!==uid)return;
  if(e){error(e);return;}
- $a('accName').value=data?.full_name||'';
+ $a('accName').value='';
  $a('accUsername').value=data?.username||'';friendsLoad();
  if(!data)message('نمایه پیدا نشد؛ با مدیر برنامه تماس بگیرید.');
 }
@@ -766,7 +782,7 @@ $("duHalf").onclick=function(){if(!playing||mine)return;var r=qs[i].r,n=0;Array.
 $("duX2").onclick=function(){if(!playing)return;x2=true;this.disabled=true;sfx("power");$("duLive").textContent="💥 پاسخ درست بعدی ۲ امتیاز"};
 $("duSh").onclick=function(){if(!playing)return;sh=true;this.disabled=true;sfx("power");$("duLive").textContent="🛡 غلط بعدی به حریف امتیاز نمی‌دهد"};
 Object.keys(MODES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=MODES[k];b.setAttribute("aria-pressed",String(k===pick));b.onclick=function(){pick=k;Array.prototype.forEach.call($("duModes").children,function(x){x.setAttribute("aria-pressed",String(x===b))})};$("duModes").appendChild(b)});
-function name(){return($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30)}
+function name(){return($("accUsername").value||"بازیکن").trim().slice(0,30)}
 function send(e,p){if(ch)ch.send({type:"broadcast",event:e,payload:p||{}})}
 function clear(){clearTimeout(timer);if(mode!=="sprint")clearInterval(tk);bar(0);$("duLive").textContent="";$("duOpts").replaceChildren();$("duQ").textContent=""}
 function leave(){clearTimeout(wait);clearInterval(tk);clear();playing=false;if(ch){send("bye");window.fcClient.removeChannel(ch);ch=null}foe=null;$("duTug").hidden=$("duReact").hidden=$("duPow").hidden=true;$("duScore").textContent="";$("duAgain").hidden=$("duInvite").hidden=true;$("duLobby").hidden=false;clearInterval(clock);$("duPick").hidden=false;msg("")}
@@ -854,11 +870,11 @@ tq.onclick=function(){tab(tq)};tr.onclick=function(){tab(tr)};
 function lvl(x){return "سطح "+fa(fcLevelOf(x))}
 function draw(){var r={};try{r=JSON.parse(localStorage.getItem("fc-records"))||{}}catch(e){}var t=+r.xpV2||0,ol=el("ol"),note=el("p","","");
 box.replaceChildren(el("h3","","جدول سطح"),el("p","","سطح شما: "+fa(fcLevelOf(t))),note,ol);
-var off=false;try{off=localStorage.getItem("fc-hide-board")==="1"}catch(e){}
+var off=false;try{off=localStorage.getItem("fc-hide-board")!=="0"}catch(e){}
 var sw=el("button","",off?"🙈 حضور من در جدول: خاموش":"👁 حضور من در جدول: روشن");sw.className="chip";sw.onclick=function(){try{localStorage.setItem("fc-hide-board",off?"0":"1")}catch(e){}draw()};note.before(sw);
 if(off){note.textContent="امتیاز تازه‌ای از شما ارسال نمی‌شود. برای دیدن جدول، روشنش کنید.";return}
 var c=window.fcClient;if(!c){note.textContent="جدول همگانی در دسترس نیست.";return}
-var nm=($("accName").value||$("accUsername").value||"بازیکن").trim().slice(0,30);
+var nm=($("accUsername").value||"بازیکن").trim().slice(0,30);
 c.rpc("fc_level_board",{p_xp:t,p_name:nm}).then(function(r){if(r.error){note.textContent=r.error.code==="PGRST202"?"جدول همگانی هنوز فعال نشده است.":"دریافت جدول ناموفق بود.";return}
 if(!(r.data||[]).some(function(x){return x.is_me}))note.textContent="برای ثبت در جدول وارد حساب شوید.";
 (r.data||[]).forEach(function(x){ol.append(row(fa(x.pos)+". "+x.name+(x.is_me?" (شما)":""),lvl(x.xp)))})})}
@@ -1379,6 +1395,8 @@ footer.foot .footer-links a{display:inline-block!important;margin:0!important;wh
 #vS .row:has(#say){display:flex!important;align-items:stretch!important;gap:8px!important}
 #vS .row:has(#say) #prev,#vS .row:has(#say) #say,#vS .row:has(#say) #next{box-sizing:border-box!important;flex:1 1 0!important;min-width:0!important;width:0!important;height:38px!important;min-height:38px!important;max-height:38px!important;padding:5px 7px!important;border-radius:10px!important;font-size:.74rem!important;line-height:1.35!important;font-weight:500!important}
 </style>
+
+<script>(function(){var d=document.querySelector('#accessGate .privacy'),f=document.querySelector('main');if(d&&f){var c=d.cloneNode(true);c.className='privacy qbox';f.appendChild(c);}})();</script>
 </body>
 </html>
 
