@@ -233,7 +233,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div class="hint"><button class="chip" id="reset">پاک کردن پیشرفت</button></div>
 <footer class="foot">
 <div class="colophon"><p>منبع: ۱۱۰۰ واژهٔ متون حقوقی، محمود رمضانی</p><p class="pub">ناشر: کتاب آوا</p></div>
-<p class="ver">نسخه ۱.۰.۰ (۳.۲.۳)</p><p class="ver"><a href="https://t.me/me_hji" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">✉️ ارتباط با ما در تلگرام</a> <span aria-hidden="true"> | </span> <a href="https://github.com/mehrdadhajisoltani-tech/flashcards" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">💻 منبع کد در گیت‌هاب</a></p>
+<p class="ver"><a href="https://t.me/me_hji" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">✉️ ارتباط با ما در تلگرام</a> <span aria-hidden="true"> | </span> <a href="https://github.com/mehrdadhajisoltani-tech/flashcards" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">💻 منبع کد در گیت‌هاب</a></p><p class="ver">نسخه ۱.۰.۰ (۳.۲.۳)</p>
 </footer>
 <dialog id="secDlg" dir="rtl" onclick="if(event.target===this||event.target.closest('.let:not(:disabled)'))this.close()"><section id="sections" aria-labelledby="secTitle"><h2 id="secTitle">بخش‌های واژگان</h2><div class="letters" dir="ltr"><button type="button" class="let on" id="secA"><b>A</b><small>فعال</small></button><button type="button" class="let" disabled><b>B</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>C</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>D</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>E</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>F</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>G</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>H</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>I</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>J</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>K</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>L</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>M</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>N</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>O</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>P</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Q</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>R</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>S</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>T</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>U</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>V</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>W</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>X</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Y</b><small>به‌زودی</small></button><button type="button" class="let" disabled><b>Z</b><small>به‌زودی</small></button></div></section></dialog>
 </main>
@@ -241,6 +241,10 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <div id="rvBig" role="status" hidden></div>
 <div id="mg" role="dialog" aria-modal="true" aria-label="نبرد جفت‌یابی" hidden><div class="qbox"><p id="mgInfo" role="status"></p><div id="mgGrid"></div><button type="button" class="btn" id="mgClose" style="width:100%;margin-top:10px">بستن</button></div></div>
 <div id="rvModal" role="dialog" aria-modal="true" aria-label="راهنمای رقابت" hidden><div class="qbox"><p style="font-size:2rem;margin:0">🥊😏</p><h3>چالش خانم آب‌باریکی</h3><p>«فکر کردی می‌تونی منو ببری؟ بزن بریم ببینیم چند مرده حلاجی!»</p><p style="text-align:right;line-height:1.9">📝 در «آزمونک‌ها» هر نوعی را خواستی انتخاب کن و جواب بده. محدودیت زمانی نداری.<br>📚 آزمون از واژه‌های آشناشده‌ست.<br>✅ پاسخ درست: ۱ امتیاز برای خانم آب‌باریکی<br>❌ پاسخ غلط: ۲ امتیاز برای سازنده<br>🏆 اولین نفر با ۲۰ امتیاز برنده است.</p><button type="button" class="btn p" id="rvGo">بزن بریم 🥊</button><button type="button" class="btn" id="rvLater">فعلاً نه</button></div></div>
+<script>
+// Fisher–Yates shuffle: unbiased in-place random ordering.
+function fcShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+</script>
 <script>
 /* words come from private storage after approval; nothing public */
 function fcRunWords(t){var x=document.createElement("script");x.textContent=t;document.head.appendChild(x);x.remove();return !!(window.WORDS_A&&WORDS_A.raw)}
@@ -318,7 +322,7 @@ var c=fresh[Math.floor(Math.random()*fresh.length)],opts,right,g=0;used[wk(c)]=1
 if(syn){var mine=c.s.split("; "),t=mine[Math.floor(Math.random()*mine.length)];right={q:t,a:t};opts=[right];var ws=cards.filter(function(x){return x.s&&x!==c});
 while(opts.length<4&&g++<300){var d=ws[Math.floor(Math.random()*ws.length)],its=d.s.split("; "),u=its[Math.floor(Math.random()*its.length)];if(mine.indexOf(u)<0&&opts.every(function(x){return x.q!==u}))opts.push({q:u,a:u})}}
 else{right=c;opts=[c];while(opts.length<4&&g++<300){var d2=cards[Math.floor(Math.random()*cards.length)];if(d2!==c&&opts.every(function(x){return x.a!==d2.a&&x.q!==d2.q}))opts.push(d2)}}
-opts.sort(function(){return Math.random()-.5});qz.cur={c:c,opts:opts,right:right,syn:syn};qz.done=false;renderQuiz()}
+fcShuffle(opts);qz.cur={c:c,opts:opts,right:right,syn:syn};qz.done=false;renderQuiz()}
 function renderQuiz(){var q=qz.cur;if(!q){newQ();return}stats();$("pos").textContent="";qline();
 var pf=qz.mode==="rev",w=$("qword");
 w.textContent=pf?q.c.a:q.c.q;w.className="qw "+(pf?"fa":"en");$("qph").textContent=pf?"":(q.c.p||"");
@@ -366,8 +370,8 @@ if(ok){qz.score++;qz.streak++;if(qz.streak>qz.best)qz.best=qz.streak;SFX.good()}
 var bs=$("opts").children;for(var i=0;i<bs.length;i++){if(q.opts[i]===q.right)bs[i].classList.add("right")}if(!ok&&btn)btn.classList.add("wrong");
 qline();rv(ok?"right":"wrong");
 if(qz.mode==="sprint")setTimeout(function(){if(!qz.over)newQ()},650);else $("qnext").style.visibility="visible"}
-function startSprint(){clearInterval(qz.tid);qz.n=0;qz.score=0;qz.streak=0;qz.left=60;qz.over=false;$("tm").textContent="⏱ "+fa(60);qz.tid=setInterval(function(){qz.left--;$("tm").textContent="⏱ "+fa(Math.max(qz.left,0));if(qz.left<=0){clearInterval(qz.tid);endSprint()}},1000);newQ()}
-function endSprint(){addHist({sp:1,s:qz.score,n:qz.n});
+function startSprint(){clearInterval(qz.tid);qz.n=0;qz.score=0;qz.streak=0;qz.left=60;qz.over=false;var deadline=Date.now()+60000;$("tm").textContent="⏱ "+fa(60);qz.tid=setInterval(function(){qz.left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$("tm").textContent="⏱ "+fa(qz.left);if(qz.left<=0){clearInterval(qz.tid);endSprint()}},200);newQ()}
+function endSprint(){if(qz.over)return;qz.over=true;addHist({sp:1,s:qz.score,n:qz.n});
 qz.over=true;shareRow();rv(qz.score>=15?"win":"lose");SFX.win();$("qword").className="qw fa";$("qword").textContent="زمان تمام شد! ⏱";$("qph").textContent="";$("opts").classList.remove("hid");
 $("opts").innerHTML='<div class="qbox" dir="auto">'+fa(qz.score)+" پاسخ درست از "+fa(qz.n)+'</div>';$("qnext").textContent="دوباره";$("qnext").style.visibility="visible"}
 function target(){var n=0;try{n=+localStorage.getItem("fc-target")}catch(e){}return n===5||n===20?n:10}
@@ -444,9 +448,9 @@ var mgT,mgSec=0,mgLeft=0,mgSel=null;
 function mgStop(){clearInterval(mgT);$("mg").hidden=true}
 function mgShow(){$("mgInfo").textContent="⏱ "+fa(mgSec)+" ثانیه · زیر ۳۰ ثانیه برنده‌ای!"}
 $("mgClose").onclick=mgStop;
-$("rvMatch").onclick=function(){var pool=cards.slice().sort(function(){return Math.random()-.5}),pick=[],seen={};
+$("rvMatch").onclick=function(){var pool=fcShuffle(cards.slice()),pick=[],seen={};
 pool.forEach(function(c){if(pick.length<6&&!seen[c.a]){seen[c.a]=1;pick.push(c)}});
-var tiles=[];pick.forEach(function(c,i){tiles.push([i,c.q],[i,c.a])});tiles.sort(function(){return Math.random()-.5});
+var tiles=[];pick.forEach(function(c,i){tiles.push([i,c.q],[i,c.a])});fcShuffle(tiles);
 var g=$("mgGrid");g.innerHTML="";mgSec=0;mgLeft=6;mgSel=null;clearInterval(mgT);clearInterval(rvDI);
 tiles.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="opt";b.dir="auto";b.textContent=t[1];b.dataset.i=t[0];
 b.onclick=function(){if(mgSel===b){b.classList.remove("sel");mgSel=null;return}if(!mgSel){mgSel=b;b.classList.add("sel");return}
@@ -791,7 +795,7 @@ function current(){const l=list();return l.length?cards[l[st.i]]?.q:null}
 let noteWord=null;function openNote(){const w=current();if(!w)return;noteWord=w;el('noteBody').hidden=false;el('noteText').value=read('fc-notes',{})[w]||'';el('noteText').focus()}
 el('noteToggle').onclick=()=>{if(!el('noteBody').hidden){el('noteBody').hidden=true;return}openNote()};
 el('noteText').oninput=()=>{if(!noteWord)return;const n=read('fc-notes',{});if(el('noteText').value.trim())n[noteWord]=el('noteText').value;else delete n[noteWord];write('fc-notes',n);el('noteStatus').textContent='ذخیره شد'};
-setInterval(()=>{if(!el('noteBody').hidden&&current()!==noteWord)el('noteBody').hidden=true},300);
+setInterval(()=>{if(!document.hidden&&!el('noteBody').hidden&&current()!==noteWord)el('noteBody').hidden=true},300);
 const records=document.createElement('div');records.id='recordsBox';el('masteryList').parentElement.appendChild(records);setTimeout(()=>draw(),0);el('accountOpen').addEventListener('click',()=>draw());
 const labels={mc:'چهارگزینه‌ای',learned:'آشناشده‌ها',rev:'برعکس',syn:'مترادف',sprint:'۶۰ ثانیه',wrong:'اشتباه‌ها',exam:'جامع'};
 function record(mode,value){const r=read('fc-records',{});if(value>(r[mode]||0)){r[mode]=value;write('fc-records',r)} }
@@ -865,13 +869,13 @@ function run(){sfx("start");if(mode==="sprint"){ticks(60,5);endAt=Date.now()+600
 function show(n){i=n;mine=theirs=false;clear();var last=n===qs.length-1&&mode!=="sprint";if(mode!=="sprint"){msg(MODES[mode]+" · "+(last?"🔥 پرسش سرنوشت‌ساز! ":"")+"پرسش "+fa(n+1)+" از "+fa(qs.length)+(mode==="fast"?" · "+"❤️".repeat(lives):" · ۷ ثانیه"));bar(7);ticks(7,3);if(last)sfx("final")}var q=qs[n];$("duQ").textContent=q.q;t0=Date.now();$("duel").classList.toggle("duFinal",last);
 q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=function(){answer(o,b)};$("duOpts").appendChild(b)});
 if(mode==="sprint")return;
-if(host){send("q",{n:n});timer=setTimeout(function(){if(!mine)answer(null);clearTimeout(timer);next()},7500)}else timer=setTimeout(function(){answer(null)},7000)}
+if(host){send("q",{n:n});timer=setTimeout(function(){if(!mine)answer(null);clearTimeout(timer);next()},7000)}else timer=setTimeout(function(){answer(null)},7000)}
 function answer(o,b){if(mine||!playing)return;mine=true;var q=qs[i],ok=o===q.r,p=ok?(x2?2:1):0,g=ok||sh?0:o===null?1:2;if(ok)x2=false;else sh=false;row3=ok?row3+1:0;if(!ok&&mode==="fast")lives--;if(mode!=="sprint")clearInterval(tk);sfx(ok?(row3>=3?"combo":"ok"):o===null?"time":"no");sc+=p;gifts+=g;$("duLive").textContent=ok?(row3>=3?"🔥 "+fa(row3)+" پاسخ پیاپی! +۱ امتیاز":"⚡ درست! +"+fa(p)+" امتیاز"):!g?"🛡 سپر نجاتت داد!":o===null?"⏰ وقت تموم شد! +۱ برای حریف":"💥 اشتباه! +۲ برای حریف";
 Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if(x.textContent===q.r)x.className="ok"});if(b&&!ok)b.className="no";
 $("duel").classList.remove("duHit","duMiss");void $("duel").offsetWidth;$("duel").classList.add(ok?"duHit":"duMiss");board();send("ans",{n:i,sc:sc,gifts:gifts,h:lives});if(mode==="sprint"){timer=setTimeout(function(){if(i+1<qs.length){mine=false;show(i+1)}},900);return}msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
 function next(){if(!playing)return;if(i+1<qs.length&&!(mode==="fast"&&(lives<=0||foeLives<=0)))show(i+1);else{send("end",{sc:sc,gifts:gifts});end()}}
-function end(){playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");clearInterval(tk);setTimeout(function(){sfx(w>l?"win":w<l?"lose":"draw")},450);if(w>l&&window.confetti)window.confetti();if(window.fcXp){var gx=w>l?50:w<l?10:25;fcXp(gx);$("duLive").textContent="⭐ +"+fa(gx)+" XP"}$("duPow").hidden=true;if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=$("duPick").hidden=!host}
+function end(){if(!playing||!foe)return;playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");clearInterval(tk);setTimeout(function(){sfx(w>l?"win":w<l?"lose":"draw")},450);if(w>l&&window.confetti)window.confetti();if(window.fcXp){var gx=w>l?50:w<l?10:25;fcXp(gx);$("duLive").textContent="⭐ +"+fa(gx)+" XP"}$("duPow").hidden=true;if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=$("duPick").hidden=!host}
 function gone(){if(!foe)return;sfx("bye");clearInterval(tk);playing=false;clearInterval(clock);clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
