@@ -1541,3 +1541,35 @@ render();setInterval(render,500);
 #vQ #modes #chBtn,#vQ #modes #duOpen,#vQ #modes #soonMulti,#vQ #rankBtn{width:100%!important;height:42px!important;min-height:42px!important;box-sizing:border-box!important;margin:0!important;font-size:.9rem!important;padding:5px 10px!important;line-height:1.3!important}
 #vQ #rankBtn{margin:6px 0!important}
 </style>
+
+<script id="section-button-sounds">
+(function(){
+  if(typeof tone!=="function")return;
+  var original=tone, serial=0;
+  tone=function(){serial++;return original.apply(this,arguments)};
+  var sounds={study:[440,554],quiz:[523,659],profile:[392,494],settings:[330,440],duel:[294,392],guide:[494,587],general:[440,523]};
+  function section(el){
+    if(el.id==='tS')return 'study';
+    if(el.id==='tQ')return 'quiz';
+    if(el.id==='accountOpen')return 'profile';
+    if(el.closest('#duel'))return 'duel';
+    if(el.closest('#prefs, #theme, #soundRow'))return 'settings';
+    if(el.closest('#help'))return 'guide';
+    if(el.closest('#vQ'))return 'quiz';
+    if(el.closest('#vP, #accountStats'))return 'profile';
+    if(el.closest('#vS, #cSmart, #cOnly, #cHard, #cShuf, #cAuto'))return 'study';
+    return 'general';
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target || !e.target.closest)return;
+    var el=e.target.closest('button, [role="button"], summary, input[type="button"], input[type="submit"], .chip, .tab');
+    if(!el || el.disabled || el.getAttribute('aria-disabled')==='true' || el.id==='cSnd' || el.id==='duMute')return;
+    var before=serial, kind=section(el);
+    setTimeout(function(){
+      if(!snd || serial!==before)return;
+      var p=sounds[kind];
+      tone(p[0],0,.055,'sine',.065);tone(p[1],.045,.075,'triangle',.055);
+    },0);
+  },true);
+})();
+</script>
