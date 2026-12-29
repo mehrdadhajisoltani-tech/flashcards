@@ -455,12 +455,18 @@ function saveCloud(){if(!syncReady||!syncUser)return pending;const uid=syncUser,
 }
 Storage.prototype.setItem=function(k,v){const r=originalSet.call(this,k,v);if(this===localStorage&&progressKeys.includes(k))schedule();return r;};
 Storage.prototype.removeItem=function(k){const r=originalRemove.call(this,k);if(this===localStorage&&progressKeys.includes(k))schedule();return r;};
+let loadTries=0;
 async function loadCloud(uid){
  const gen=++generation;syncReady=false;syncUser=uid;clearTimeout(syncTimer);
  setSync('در حال دریافت پیشرفت…');
  const {data,error:e}=await client.from('user_progress').select('progress').eq('user_id',uid).maybeSingle();
  if(gen!==generation)return;
- if(e){setSync('دریافت پیشرفت ناموفق بود؛ '+(e.message||'اتصال را بررسی کنید.'));return;}
+ if(e){
+   const net=!navigator.onLine||/fetch|network|load failed/i.test(e.message||'');
+   setSync(net?'آفلاین هستید؛ پیشرفت روی دستگاه ذخیره می‌شود و بعد همگام خواهد شد.':'همگام‌سازی فعلاً ممکن نیست (کد '+(e.code||'نامشخص')+'). پیشرفت روی دستگاه باقی است.');
+   if(loadTries++<3)setTimeout(()=>{if(gen===generation&&navigator.onLine)loadCloud(uid).catch(error);},5000*loadTries);
+   return;}
+ loadTries=0;
  if(data&&data.progress&&typeof data.progress==='object'){
    const cloud=data.progress, owner=localStorage.getItem('fc-sync-uid');
    const merged=(owner&&owner!==uid)?cloud:mergeProgress(snapshot(),cloud,getBase(uid),dayKey(new Date()));
