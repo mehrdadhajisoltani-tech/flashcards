@@ -437,7 +437,7 @@ function getBase(uid){try{if(localStorage.getItem('fc-sync-uid')===uid)return JS
 function setBase(uid,data){try{originalSet.call(localStorage,'fc-sync-uid',uid);originalSet.call(localStorage,'fc-sync-base',JSON.stringify(data));}catch(e){}}
 function error(e){message(e && e.message ? e.message : 'خطا در اتصال؛ دوباره تلاش کنید.');}
 // Cloud progress: only the signed-in user's row is accessed.
-const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal','fc-mastery','fc-last-card','fc-rare-streak','fc-notes','fc-records','fc-points'];
+const progressKeys=['fc-known-v3','fc-hard-v1','fc-srs','fc-hist','fc-wrong','fc-stats','fc-days','fc-medals','fc-exam','fc-goal','fc-mastery','fc-last-card','fc-rare-streak','fc-notes','fc-records','fc-points','fc-ui-prefs'];
 const originalSet=Storage.prototype.setItem;
 const originalRemove=Storage.prototype.removeItem;
 let syncUser=null, syncReady=false, syncTimer=null, pending=Promise.resolve(), generation=0;
@@ -806,7 +806,7 @@ Array.prototype.forEach.call($("duOpts").children,function(x){x.disabled=true;if
 $("duel").classList.remove("duHit","duMiss");void $("duel").offsetWidth;$("duel").classList.add(ok?"duHit":"duMiss");board();send("ans",{n:i,sc:sc,gifts:gifts,h:lives});if(mode==="sprint"){timer=setTimeout(function(){if(i+1<qs.length){mine=false;show(i+1)}},900);return}connection("🟡 پاسخ شما ثبت شد؛ منتظر حریف");msg("منتظر حریف…");check()}
 function check(){if(host&&mine&&theirs){clearTimeout(timer);timer=setTimeout(next,1200)}}
 function next(){if(!playing)return;if(i+1<qs.length&&!(mode==="fast"&&(lives<=0||foeLives<=0)))show(i+1);else{send("end",{sc:sc,gifts:gifts});end()}}
-function end(){if(!playing||!foe)return;localReady=remoteReady=false;playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");clearInterval(tk);setTimeout(function(){sfx(w>l?"win":w<l?"lose":"draw")},450);if(w>l&&window.confetti)window.confetti();if(window.fcXp){var gx=w>l?50:w<l?10:25;fcXp(gx);$("duLive").textContent="⭐ +"+fa(gx)+" XP"}$("duPow").hidden=true;if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=false;$("duPick").hidden=!host}
+function end(){if(!playing||!foe)return;localReady=remoteReady=false;playing=false;clearInterval(clock);clear();board();var a=sc+foeGifts,b=fsc+gifts,w=a,l=b;if(mode==="fast"&&(lives>0)!==(foeLives>0)){w=lives>0?1:0;l=1-w}$("duel").classList.remove("duFinal","duHit","duMiss");msg(w>l?"🏆 قهرمان میدان شدی!":w<l?"😏 این بار حریف برد؛ درخواست تجدیدنظر بده!":"🤝 مساوی؛ دور بعدی تعیین‌کننده است!");clearInterval(tk);setTimeout(function(){sfx(w>l?"win":w<l?"lose":"draw")},450);if(w>l&&window.confetti)window.confetti();if(window.fcXp){var gx=w>l?50:w<l?10:25;fcXp(gx);$("duLive").textContent="⭐ +"+fa(gx)+" XP"}$("duPow").hidden=true;$("duMsg").textContent+=" · امتیاز شما: "+fa(a)+" | حریف: "+fa(b);if(window.fcH2H&&foe)$("duMsg").textContent+=fcH2H(foe.name,a,b);if(host&&foe&&foe.un&&window.fcResult)fcResult(foe.un,a,b,w>l?1:w<l?-1:0);if(window.fcPts&&w>=l)fcPts("duel",w>l?20:10);$("duAgain").hidden=false;$("duPick").hidden=!host}
 function gone(){if(!foe)return;sfx("bye");clearInterval(tk);playing=false;clearInterval(clock);clear();foe=null;$("duAgain").hidden=true;msg("حریف از اتاق رفت. خارج شو و اتاق تازه بساز.")}
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
@@ -821,17 +821,23 @@ on("ans",function(p){if(!playing||!foe||!p||!Number.isFinite(p.sc)||!Number.isFi
 on("end",function(p){if(!host&&playing){fsc=+p.sc||0;foeGifts=+p.gifts||0;end()}});
 on("emo",function(p){if(foe)sfx("emo");if(foe)$("duLive").textContent=foe.name+": "+String(p.e).slice(0,12)});
 on("bye",gone);
-ch.on("presence",{event:"leave"},function(e){if(foe&&(host?e.key===foe.id:e.key===foe.key))gone()});
+var grace=null;
+ch.on("presence",{event:"leave"},function(e){if(foe&&(host?e.key===foe.id:e.key===foe.key)){connection("🟡 اتصال حریف قطع شد؛ ۳۰ ثانیه فرصت بازگشت");clearTimeout(grace);grace=setTimeout(function(){if(ch===mineCh&&foe)gone()},30000)}});
+ch.on("presence",{event:"join"},function(e){if(foe&&(e.key===foe.id||e.key===foe.key)){clearTimeout(grace);connection("🟢 حریف متصل است")}});
 ch.on("presence",{event:"join"},function(e){if(!host&&foe&&e.newPresences[0]&&e.newPresences[0].host)foe.key=e.key});
 ch.on("presence",{event:"sync"},function(){if(host||!foe)return;var st=ch.presenceState();Object.keys(st).forEach(function(k){if(st[k][0].host)foe.key=k})});
 on("rematch",function(p){if(!foe||playing||!p||p.to!==me||p.id!==foe.id)return;remoteReady=true;if(host&&localReady){start();return}msg("حریف درخواست بازی مجدد دارد؛ برای تأیید دکمه را بزنید.");$("duAgain").hidden=false;});
+var pingSent=0,pingTimer=null;
+on("ping",function(p){if(p&&p.id!==me)send("pong",{to:p.id,stamp:p.stamp})});
+on("pong",function(p){if(p&&p.to===me&&p.stamp===pingSent&&pingSent){var ms=Date.now()-pingSent;status.title="رفت و برگشت تا حریف: "+ms+" ms";var el=$("duLatency");if(el)el.textContent="رفت‌وبرگشت تا حریف: "+ms+" ms";}});
+var latency=document.createElement("small");latency.id="duLatency";status.after(latency);
 var mineCh=ch;ch.subscribe(function(st){if(ch!==mineCh)return;
-if(st==="SUBSCRIBED"){connection("🟢 اتصال به سرور برقرار است");ch.track({host:host});if(host){msg("کد اتاق: "+code+" · منتظر حریف…");$("duInvite").hidden=false}else{send("join",{id:me,name:name(),un:$("accUsername").value.trim()});wait=setTimeout(function(){leave();msg("اتاقی با این کد پیدا نشد.")},8000)}}
-else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){connection("🔴 اتصال اتاق قطع شد");clearTimeout(wait);msg("اتصال برقرار نشد. اینترنت و دسترسی به Supabase را بررسی کن و دوباره تلاش کن.");$("duLobby").hidden=false;$("duInvite").hidden=true; if(ch===mineCh){ch=null;client.removeChannel(mineCh).catch(function(){})}}})}
+if(st==="SUBSCRIBED"){connection("🟢 اتصال به سرور برقرار است");ch.track({host:host});if(pingTimer)clearInterval(pingTimer);var ping=function(){if(ch!==mineCh){clearInterval(pingTimer);return}pingSent=Date.now();send("ping",{id:me,stamp:pingSent})};ping();pingTimer=setInterval(ping,10000);if(host){msg("کد اتاق: "+code+" · منتظر حریف…");$("duInvite").hidden=false}else{send("join",{id:me,name:name(),un:$("accUsername").value.trim()});wait=setTimeout(function(){leave();msg("اتاقی با این کد پیدا نشد.")},8000)}}
+else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){connection("🔴 اتصال اتاق قطع شد؛ تلاش برای اتصال مجدد");clearTimeout(wait);if(!playing){msg("اتصال برقرار نشد. اینترنت را بررسی کن یا از اتاق خارج شو و دوباره تلاش کن.");$("duLobby").hidden=false;$("duInvite").hidden=true;} }})}
 open.onclick=function(){if(!$("duel").open)$("duel").showModal()};
 $("duHost").onclick=function(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";for(var k=0;k<5;k++)c+=a[Math.floor(Math.random()*a.length)];connect(c,true)};
 $("duJoin").onclick=function(){var c=$("duCode").value.trim().toUpperCase();if(c.length!==5){msg("کد ۵ نویسه‌ای را وارد کن.");return}connect(c,false)};
-$("duInvite").onclick=function(){var u=location.origin+location.pathname+"?duel="+code,t="بیا رقابت دونفرهٔ واژگان حقوقی! کد اتاق: "+code;if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t+"\n"+u).then(function(){msg("دعوت کپی شد. کد: "+code)},function(){msg("کد اتاق: "+code)});else msg("کد اتاق: "+code)};
+$("duInvite").onclick=async function(){var u=location.origin+location.pathname+"?duel="+code,t="بیا رقابت دونفرهٔ واژگان حقوقی! کد اتاق: "+code;try{if(navigator.share){await navigator.share({text:t,url:u});return}}catch(e){}try{if(navigator.clipboard){await navigator.clipboard.writeText(t+"\n"+u);msg("دعوت کپی شد. کد: "+code);return}}catch(e){}window.prompt("پیوند دعوت را کپی کنید:",t+"\n"+u);};
 var lastEmo=0;Array.prototype.forEach.call($("duReact").children,function(b){b.onclick=function(){if(foe&&Date.now()-lastEmo>1500){lastEmo=Date.now();send("emo",{e:b.textContent})}}});
 $("duAgain").onclick=function(){if(!foe||playing||localReady)return;localReady=true;send("rematch",{to:foe.id,id:me});$("duAgain").hidden=true;if(host&&remoteReady){start();return}msg("درخواست بازی مجدد فرستاده شد؛ منتظر تأیید حریف…");};
 $("duClose").onclick=function(){$("duel").close()};
