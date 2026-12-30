@@ -1433,7 +1433,43 @@ btn[1].onclick=function(){set('fc-bk-later',String(Date.now()));b.remove()};
 #duel{max-height:90vh!important;max-height:90dvh!important;overflow-y:auto!important;overscroll-behavior:contain}
 @media(max-width:480px){#duel{width:calc(100% - 12px)!important;padding:0 12px 12px!important}#duel h2{margin:0 -12px 10px!important;padding:12px!important}#duel #duOpts button{overflow-wrap:anywhere;white-space:normal}#duel #duReact{flex-wrap:wrap}#duel #duScore{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></body>
+</style>
+<script>
+(function(){
+var list=document.getElementById('frList');
+if(!list || !window.fcFriends)return;
+var old=window.fcFriends, box=document.createElement('div');
+box.id='fcArchiveList'; list.after(box);
+var seq=0;
+window.fcFriends=async function(){
+ var n=++seq; box.replaceChildren();
+ await old.apply(this,arguments);
+ try{
+ var c=window.fcClient;if(!c)return;
+ var session=await c.auth.getSession();if(!session.data.session)return;
+ var r=await c.rpc('fc_archived_friends');if(n!==seq||r.error||!Array.isArray(r.data)||!r.data.length)return;
+ var h=document.createElement('h4');h.textContent='آرشیو رقابت‌ها';box.append(h);
+ r.data.forEach(function(f){
+ var d=document.createElement('details'),t=document.createElement('summary');
+ t.textContent=(f.username||'دوست')+' — برد '+(f.wins||0)+' · باخت '+(f.losses||0)+' · مساوی '+(f.draws||0);
+ d.append(t);
+ var games=f.games;
+ if(typeof games==='string'){try{games=JSON.parse(games)}catch(e){games=[]}}
+ if(Array.isArray(games))games.forEach(function(g){
+ if(!g||typeof g!=='object')return;
+ var p=document.createElement('p');
+ var date=g.at?new Date(g.at):null;
+ p.textContent=(date&&!isNaN(date.getTime())?date.toLocaleDateString('fa-IR')+' — ':'')+
+ (g.mine!=null&&g.theirs!=null?'شما '+g.mine+'، حریف '+g.theirs:'نتیجهٔ ثبت‌شده');
+ d.append(p);
+ });
+ box.append(d);
+ });
+ }catch(e){console.warn('Archive load failed',e)}
+};
+})();
+</script>
+</body>
 </html>
 
 <style>
