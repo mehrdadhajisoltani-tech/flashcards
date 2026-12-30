@@ -162,7 +162,7 @@ main{padding-top:18px}h1{font-size:1.35rem;letter-spacing:-.02em}.sub{margin-bot
 <details id="help"><summary>❓ راهنمای برنامه</summary><h3>⌨️ کار با کارت‌ها</h3><ul><li>روی کارت بزنید تا برگردد</li><li>کشیدن به چپ و راست یا کلیدهای ← →</li><li>فاصله: برگرداندن</li><li>K: آشنا شدم</li><li>S: سخت</li></ul><h3>📚 آموزبرگ</h3><ul><li><b>کارت:</b> برای دیدن چم روی آن بزنید. با «پیش» و «پس» یا کشیدن کارت جابه‌جا شوید.</li><li><b>آشنا شدم:</b> واژه در فهرست آشناها ثبت می‌شود.</li><li><b>تا این واژه آشنا شدم:</b> همهٔ واژه‌ها از ابتدای فهرست تا واژهٔ روی کارت (به ترتیب الفبا) یک‌جا آشنا می‌شوند. واژه را می‌توانید با جست‌وجو پیدا کنید.</li><li><b>سخت:</b> واژه ستاره می‌گیرد تا جداگانه تمرینش کنید.</li><li><b>آموزبرگ هوشمند:</b> فقط واژه‌های تازه یا آن‌هایی که وقت دوره‌شان رسیده را نشان می‌دهد.</li><li><b>فقط ناآشنا:</b> واژه‌های آشنا را پنهان می‌کند.</li><li><b>سخت‌ها:</b> فقط واژه‌های ستاره‌دار.</li><li><b>بُر زدن:</b> ترتیب کارت‌ها را تصادفی می‌کند.</li><li><b>پخش خودکار تلفظ:</b> با رفتن به کارت دیگر، واژه خوانده می‌شود.</li><li><b>صدا:</b> صدای دکمه‌ها و پاسخ‌ها را روشن یا خاموش می‌کند.</li><li><b>هدف امروز (در رقابت تک‌نفره):</b> با زدن روی آن، هدف را ۵، ۱۰ یا ۲۰ واژه کنید.</li><li><b>بازگردانی:</b> آخرین «آشنا شدم»، «تا این واژه» یا «سخت» را برمی‌گرداند.</li></ul><h3>🎯 آزمون</h3><ul><li><b>چهارگزینه‌ای:</b> چم درست واژه را انتخاب کنید.</li><li><b>تیک آشناشده‌ها:</b> آزمون را به واژه‌های آشنا محدود می‌کند.</li><li><b>برعکس:</b> چم فارسی را می‌بینید و واژهٔ انگلیسی را انتخاب می‌کنید.</li><li><b>مترادف:</b> مترادف انگلیسی واژه را پیدا کنید.</li><li><b>۶۰ ثانیه:</b> در یک دقیقه هرچه بیشتر پاسخ دهید.</li><li><b>اشتباه‌ها:</b> واژه‌هایی که غلط پاسخ داده‌اید.</li><li><b>چالش:</b> در همهٔ آزمون‌ها روشن می‌شود؛ پاسخ درست امتیاز شما و پاسخ نادرست امتیاز حریف است.</li><li><b>آزمون جامع:</b> ۵۰ پرسش از چم و مترادف، با کارنامه.</li><li><b>پاسخ غلط:</b> واژه «سخت» علامت می‌خورد و از آشناها خارج می‌شود.</li></ul><h3>👤 نمایهٔ من</h3><ul><li><b>حساب کاربری:</b> با ورود، پیشرفت شما در فضای ابری ذخیره می‌شود.</li><li><b>آمار:</b> پیشرفت، نمودار، تاریخچه، مدال‌ها و تسلط بر واژه‌ها.</li></ul></details>
 <div id="studyMeta"><div class="prog"><div id="bar"></div></div>
 <div class="meta"><span id="kn"></span><span id="pos"></span></div>
-</div><div class="chips"><button class="chip" id="cSmart">🧠 آموزبرگ هوشمند</button><button class="chip" id="cOnly">فقط ناآشنا</button><button class="chip" id="cHard">⭐ سخت‌ها</button><button class="chip" id="cShuf">🔀 بُر زدن</button><button class="chip" id="cAuto" aria-pressed="false">🗣 پخش خودکار تلفظ</button><button class="chip on" id="cSnd">🔔 صدا</button></div>
+</div><div class="chips"><button class="chip" id="cToday">📅 مرور امروز</button><button class="chip" id="cSmart">🧠 آموزبرگ هوشمند</button><button class="chip" id="cOnly">فقط ناآشنا</button><button class="chip" id="cHard">⭐ سخت‌ها</button><button class="chip" id="cShuf">🔀 بُر زدن</button><button class="chip" id="cAuto" aria-pressed="false">🗣 پخش خودکار تلفظ</button><button class="chip on" id="cSnd">🔔 صدا</button></div>
 <section id="accountDialog" class="hid" dir="rtl"><h2 id="profHead"><span>👤 نمایهٔ من</span><button type="button" id="profSet" aria-label="تنظیمات" onclick="document.getElementById('theme').click()">⚙</button><button type="button" id="ibOpen" aria-label="پیام‌ها و اعلان‌ها">💬<b id="ibN" hidden></b></button></h2><form id="accountForm">
 <label>ایمیل</label><input id="accEmail" type="email" required autocomplete="email" dir="ltr">
 <label>رمز عبور</label><input id="accPass" type="password" minlength="6" required autocomplete="current-password" dir="ltr">
@@ -262,7 +262,7 @@ function list(){var q=st.q.trim().toLowerCase(),l=[];
 // Card numbers are one-based in the original vocabulary list.
 var digits=q.replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)});
 if(/^\d+$/.test(digits)){var n=Number(digits);return n>=1&&n<=cards.length?[n-1]:[]}
-cards.forEach(function(c,n){if(st.only&&known[c.q])return;if(st.hard&&!hard[c.q])return;if(st.smart&&!due(c))return;if(q&&c.q.toLowerCase().indexOf(q)<0&&c.a.indexOf(q)<0&&(c.s||"").toLowerCase().indexOf(q)<0)return;l.push(n)});if(st.order)l.sort(function(a,b){return st.order[a]-st.order[b]});else if(st.smart)l.sort(function(a,b){return ((srs[cards[a].q]||{b:-1}).b)-((srs[cards[b].q]||{b:-1}).b)});return l}
+cards.forEach(function(c,n){if(st.today&&!st.today[c.q])return;if(st.only&&known[c.q])return;if(st.hard&&!hard[c.q])return;if(st.smart&&!due(c))return;if(q&&c.q.toLowerCase().indexOf(q)<0&&c.a.indexOf(q)<0&&(c.s||"").toLowerCase().indexOf(q)<0)return;l.push(n)});if(st.order)l.sort(function(a,b){return st.order[a]-st.order[b]});else if(st.smart)l.sort(function(a,b){return ((srs[cards[a].q]||{b:-1}).b)-((srs[cards[b].q]||{b:-1}).b)});return l}
 function stats(){var k=0;cards.forEach(function(c){if(known[c.q])k++});$("bar").style.width=(k/cards.length*100)+"%";$("kn").textContent=fa(k)+" از "+fa(cards.length)+" واژه یاد گرفته شده";$("cSmart").textContent="🧠 آموزبرگ هوشمند ("+fa(cards.filter(due).length)+")"}
 function chips(){$("cOnly").classList.toggle("on",st.only);$("cShuf").classList.toggle("on",!!st.order);$("cHard").classList.toggle("on",st.hard);$("cAuto").classList.toggle("on",auto);$("cAuto").setAttribute("aria-pressed",String(auto));$("cSnd").classList.toggle("on",snd);$("cSmart").classList.toggle("on",st.smart)}
 function side(t,en,c){return '<div dir="auto" class="'+(en?"en":"fa")+'">'+esc(t)+'</div>'+(en&&c.p?'<div class="ph" dir="ltr">'+esc(c.p)+'</div>':"")}
@@ -368,6 +368,11 @@ function rv(){}function rvTimer(){}var rvOn=false,rvSh=false,rvX2=false,rvD=fals
 $("secA").onclick=function(){view("study");window.scrollTo({top:0,behavior:"smooth"})};
 $("tS").onclick=function(){view("study")};$("tQ").onclick=function(){view("quiz")};
 $("cOnly").onclick=function(){st.only=!st.only;st.i=0;st.flip=false;chips();refresh()};
+$("cToday").onclick=function(){
+if(st.today){st.today=null}else{var t={},n=0;cards.forEach(function(c){var x=srs[c.q];if(hard[c.q]||(x&&(x.b===0||due(c)))){t[c.q]=1;n++}});
+for(var i=0;i<cards.length&&n<20;i++){var c=cards[i];if(!t[c.q]&&!srs[c.q]&&!known[c.q]){t[c.q]=1;n++}}
+st.today=t;st.only=st.hard=st.smart=false;st.order=null;st.q="";var q=$("q");if(q)q.value=""}
+this.classList.toggle("on",!!st.today);st.i=0;st.flip=false;chips();refresh()};
 $("cSmart").onclick=function(){st.smart=!st.smart;st.i=0;st.flip=false;chips();refresh()};
 $("cHard").onclick=function(){st.hard=!st.hard;st.i=0;st.flip=false;chips();refresh()};
 $("cAuto").onclick=function(){auto=!auto;try{localStorage.setItem("fc-auto",auto?"1":"0")}catch(e){}chips()};
@@ -1381,6 +1386,30 @@ footer.foot .footer-links a{display:inline-block!important;margin:0!important;wh
 
 <script>(function(){var d=document.querySelector('#accessGate .privacy'),f=document.querySelector('main');if(d&&f){var c=d.cloneNode(true);c.className='privacy qbox';f.appendChild(c);}})();</script>
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(function(){})}catch(e){}</script>
+<script>(function(){
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+$('bkGet').addEventListener('click',function(){set('fc-bk-last',String(Date.now()))});
+if(!window.fcHasWords)return;
+if(!get('fc-intro')){
+ var o=document.createElement('div');o.id='intro';o.dir='rtl';o.setAttribute('role','dialog');
+ o.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(16,20,48,.72);display:grid;place-items:center;padding:16px;overflow:auto';
+ o.innerHTML='<div class="qbox" style="max-width:420px;line-height:2;background:#fff;color:#1b2148"><h2 style="margin-top:0">سه نکته برای شروع</h2><p>✓ <b>آشنا شدم:</b> واژه‌ای را که بلد شدید علامت بزنید.</p><p>☆ <b>سخت:</b> واژه‌های دشوار را نشان کنید تا دوباره مرور شوند.</p><p>📝 <b>آزمون:</b> از بخش پایین، خودتان را محک بزنید.</p><button type="button" class="btn p" style="width:100%">متوجه شدم</button></div>';
+ document.body.appendChild(o);o.querySelector('button').onclick=function(){set('fc-intro','1');o.remove()};
+}
+function anon(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k))return !!JSON.parse(get(k)).user.is_anonymous}}catch(e){}return false}
+var count=0;try{count=Object.keys(JSON.parse(get('fc-srs')||'{}')).length}catch(e){}
+try{count=Math.max(count,Object.keys(known).length)}catch(e){}
+var last=+get('fc-bk-last')||0,later=+get('fc-bk-later')||0,week=6048e5;
+if(!anon()||count<10||Date.now()-last<week||Date.now()-later<864e5*3)return;
+var b=document.createElement('div');b.className='qbox';b.id='bkRemind';
+b.innerHTML='<p style="margin-top:0">💾 پیشرفت شما فقط روی همین دستگاه است. کد پشتیبان را کپی و در یادداشت‌های گوشی ذخیره کنید.</p><button type="button" class="btn p">کپی کد پشتیبان</button> <button type="button" class="chip">بعداً</button>';
+$('card').parentNode.insertBefore(b,$('card'));
+var btn=b.querySelectorAll('button');
+btn[0].onclick=function(){$('bkGet').click();setTimeout(function(){var v=$('bk').value;b.innerHTML='<p>کد ساخته شد. اگر خودکار کپی نشده، متن کادر زیر را کامل کپی کنید. برای بازیابی: نمایهٔ من ← پشتیبان‌گیری از پیشرفت ← بازیابی از کد.</p><textarea readonly rows="3" dir="ltr" style="width:100%"></textarea>';var t=b.querySelector('textarea');t.value=v;t.onfocus=function(){t.select()}},300)};
+btn[1].onclick=function(){set('fc-bk-later',String(Date.now()));b.remove()};
+})();</script>
 </body>
 </html>
 
