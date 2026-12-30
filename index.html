@@ -800,7 +800,7 @@ function gone(){if(!foe)return;sfx("bye");clearInterval(tk);playing=false;clearI
 function connect(c,isHost){
 var client=window.fcClient;if(!client){msg("اتصال آنلاین در دسترس نیست. اینترنت را بررسی کن.");return}
 leave();host=isHost;code=c;me=Math.random().toString(36).slice(2);$("duLobby").hidden=true;msg("در حال اتصال…");
-ch=client.channel("duel-"+c,{config:{private:true,presence:{key:me}}});
+ch=client.channel("duel-"+c,{config:{private:false,presence:{key:me}}});
 var on=function(e,f){ch.on("broadcast",{event:e},function(m){f(m.payload)})};
 on("join",function(p){if(!host)return;if(foe&&foe.id!==p.id){send("full",{to:p.id});return}if(foe)return;foe={id:p.id,name:String(p.name).slice(0,30),un:String(p.un||"").slice(0,50)};sfx("join");start()});
 on("start",function(p){if(host||p.to!==me)return;clearTimeout(wait);foe={id:p.hid,key:p.hid,name:String(p.name).slice(0,30)};begin(p.qs,p.mode);run()});
